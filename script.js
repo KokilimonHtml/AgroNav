@@ -162,9 +162,10 @@ if (registerForm) {
    SUPABASE ФОРМА ЗА ВХОД (LOGIN)
    ========================================= */
 const loginForm = document.querySelector("#loginForm");
-const registerLink = document.querySelector(".auth-footer a");
-if (registerLink && new URLSearchParams(window.location.search).get("redirect") === "game.html") {
-    registerLink.href = "register.html?redirect=game.html";
+// Пази целта за пренасочване при преминаване между вход и регистрация
+const authSwitchLink = document.querySelector(".auth-footer a");
+if (authSwitchLink && new URLSearchParams(window.location.search).get("redirect") === "game.html") {
+    authSwitchLink.href = (loginForm ? "register.html" : "login.html") + "?redirect=game.html";
 }
 
 if (loginForm) {
@@ -173,27 +174,37 @@ if (loginForm) {
         const message = document.querySelector("#loginMessage");
         const email = document.querySelector("#email").value.trim();
         const password = document.querySelector("#password").value;
+        const setMessage = (text, isError) => {
+            if (!message) return;
+            message.textContent = text;
+            message.style.color = isError ? "var(--danger)" : "var(--success)";
+        };
 
-        if (message) message.textContent = "Проверяване...";
         if (!email || !password) {
-            if (message) message.textContent = "Моля, въведи имейл и парола.";
+            setMessage("Моля, въведи имейл и парола.", true);
             return;
         }
         if (typeof supabaseClient === "undefined") {
-            if (message) message.textContent = "Грешка: Supabase не е зареден.";
+            setMessage("Грешка: Supabase не е зареден.", true);
             return;
         }
-        const { data, error } = await supabaseClient.auth.signInWithPassword({ email: email, password: password });
+        setMessage("Проверяване...", false);
+        try {
+            const { data, error } = await supabaseClient.auth.signInWithPassword({ email: email, password: password });
 
-        if (error) {
-            if (message) message.textContent = "Грешка при вход: " + error.message;
-            return;
+            if (error) {
+                setMessage("Грешка при вход: " + error.message, true);
+                return;
+            }
+            if (!data.user) {
+                setMessage("Входът не беше успешен.", true);
+                return;
+            }
+            setMessage("Входът е успешен. Зареждане...", false);
+            handlePostAuthRedirect();
+        } catch (error) {
+            console.error("Login error:", error);
+            setMessage("Няма връзка със сървъра. Опитай отново.", true);
         }
-        if (!data.user) {
-            if (message) message.textContent = "Входът не беше успешен.";
-            return;
-        }
-        if (message) message.textContent = "Входът е успешен. Зареждане...";
-        handlePostAuthRedirect();
     });
 }

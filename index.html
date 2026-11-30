@@ -1,93 +1,406 @@
 <!DOCTYPE html>
 <html lang="bg">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>AgroNav - Начало</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%232A3F2A'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-family='Arial,sans-serif' font-size='28' font-weight='700' fill='%23F0EEE8'%3EAG%3C/text%3E%3C/svg%3E">
+    <title>AgroNav — Дигиталният компас в земеделието</title>
+    <meta name="description" content="Управлявай лехите си, следи времето и получавай AI съвети за културите си.">
+    <meta name="theme-color" content="#F0EEE8">
+    <script>document.documentElement.classList.add('js');</script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
 
     <div class="logo-back-wrap">
-        <a href="#" class="global-logo" style="font-family:var(--font-heading); font-size:22px; font-weight:700; color:var(--accent); text-decoration:none;">AG</a>
-        <button type="button" class="btn-back-game" id="btn-back" style="padding: 5px 12px; font-size: 12px; border-radius: 20px;">← Назад</button>
-    </div> 
-    <nav class="top-nav">
+        <a href="#" class="global-logo" aria-label="AgroNav — начало">AG</a>
+    </div>
+
+    <nav class="top-nav" aria-label="Основна навигация">
         <a href="index.html" class="nav-link active">Начало</a>
+        <a href="#features" class="nav-link nav-hide-sm">Функции</a>
         <a href="#testimonials" class="nav-link">Мнения</a>
         <a href="#contacts" class="nav-link">Контакти</a>
-        <a href="pages/login.html" class="nav-link">Вход / Регистрация</a>
+        <a href="pages/login.html" class="nav-link">Вход</a>
     </nav>
 
-    <main class="hero-section">
-        <div class="hero-date">Дигитален компас в земеделието</div>
-        <h1 class="hero-title">Agro<span>Nav</span></h1>
-        <p class="hero-subtitle">Управлявай лехите си, следи времето и отглеждай културите си с лекота. Твоето земеделско приключение започва тук.</p>
-        <a href="pages/login.html" class="btn-primary" style="font-size: 16px; padding: 0 40px; height: 50px;">● Влез в профила</a>
-        <div class="decor-line"></div>
+    <main>
+        <section class="hero-section">
+            <div class="hero-glow" aria-hidden="true"></div>
+
+            <div class="hero-badge"><span class="dot"></span>Дигитален компас в земеделието</div>
+            <h1 class="hero-title">Agro<span>Nav</span></h1>
+            <p class="hero-subtitle">Управлявай лехите си, следи времето и получавай AI съвети за културите си —
+                спокойно и на едно място.</p>
+
+            <div class="hero-actions">
+                <a href="pages/register.html" class="btn-primary btn-lg">
+                    Започни безплатно
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"
+                        stroke-linejoin="round" width="18" height="18" aria-hidden="true">
+                        <line x1="5" y1="12" x2="19" y2="12"></line>
+                        <polyline points="12 5 19 12 12 19"></polyline>
+                    </svg>
+                </a>
+                <a href="pages/login.html" class="btn-secondary btn-lg">Влез в профила</a>
+            </div>
+
+            <div class="hero-preview" aria-hidden="true">
+                <div class="float-chip chip-a">
+                    <span class="chip-icon">💧</span>
+                    <div><b>Поливане</b><small>след 2 дни</small></div>
+                </div>
+                <div class="float-chip chip-b">
+                    <span class="chip-icon">🌱</span>
+                    <div><b>Домати</b><small>фаза: цъфтеж</small></div>
+                </div>
+
+                <div class="preview-window">
+                    <div class="preview-bar">
+                        <span></span><span></span><span></span>
+                        <div class="preview-url">agronav · моята градина</div>
+                    </div>
+                    <div class="preview-body">
+                        <div class="preview-main">
+                            <div class="preview-head">
+                                <div><small>Моята градина</small><b>Задната леха</b></div>
+                                <div class="preview-pill">3 култури</div>
+                            </div>
+                            <div class="preview-crops">
+                                <div class="preview-crop"><span
+                                        class="pc-icon">🍅</span><b>Домати</b><small>Цъфтеж</small>
+                                    <div class="pc-bar"><i style="--w:62%"></i></div>
+                                </div>
+                                <div class="preview-crop"><span
+                                        class="pc-icon">🥕</span><b>Моркови</b><small>Вегетация</small>
+                                    <div class="pc-bar"><i style="--w:38%"></i></div>
+                                </div>
+                                <div class="preview-crop"><span
+                                        class="pc-icon">🌶️</span><b>Пипер</b><small>Плододаване</small>
+                                    <div class="pc-bar"><i style="--w:81%"></i></div>
+                                </div>
+                            </div>
+                            <div class="preview-ai">
+                                <div class="ai-dot"></div>
+                                <p><b>AI съвет:</b> Полей доматите утре рано сутрин — следобед се очакват 29°C и слаб
+                                    вятър.</p>
+                            </div>
+                        </div>
+                        <div class="preview-weather">
+                            <small>Днес</small>
+                            <div class="pw-temp">21°</div>
+                            <div class="pw-cond">Предимно слънчево</div>
+                            <div class="pw-days">
+                                <div><small>Пт</small><span>☀️</span><b>23°</b></div>
+                                <div><small>Сб</small><span>⛅</span><b>20°</b></div>
+                                <div><small>Нд</small><span>🌧️</span><b>16°</b></div>
+                                <div><small>Пн</small><span>☀️</span><b>22°</b></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="marquee" aria-hidden="true">
+            <div class="marquee-track" data-marquee></div>
+        </div>
+
+        <section id="features" class="section-container">
+            <div class="section-head reveal">
+                <span class="eyebrow">Защо AgroNav</span>
+                <h2 class="section-title">Всичко за градината ти — <em>на едно място</em></h2>
+                <p class="section-sub">Време, култури, съвети и малко забавление. Създадено за домашни градини и
+                    професионални стопанства.</p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card spotlight reveal" style="--d:0ms">
+                    <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <circle cx="12" cy="12" r="4"></circle>
+                            <path
+                                d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41">
+                            </path>
+                        </svg></div>
+                    <h3>Точна прогноза</h3>
+                    <p>Следи реалното време и 7-дневната прогноза директно за твоето населено място. Планирай дейностите
+                        си без изненади.</p>
+                </div>
+                <div class="feature-card spotlight reveal" style="--d:120ms">
+                    <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M12 3l1.9 5.8L20 10l-6.1 1.2L12 17l-1.9-5.8L4 10l6.1-1.2z"></path>
+                            <path d="M19 17l.8 2.2L22 20l-2.2.8L19 23l-.8-2.2L16 20l2.2-.8z"></path>
+                        </svg></div>
+                    <h3>AI препоръки</h3>
+                    <p>Изкуственият интелект анализира фазата на културите и климата, за да ти подскаже кога да поливаш
+                        и ториш.</p>
+                </div>
+                <div class="feature-card spotlight reveal" style="--d:240ms">
+                    <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <rect x="3" y="3" width="7" height="7" rx="1.5"></rect>
+                            <rect x="14" y="3" width="7" height="7" rx="1.5"></rect>
+                            <rect x="3" y="14" width="7" height="7" rx="1.5"></rect>
+                            <rect x="14" y="14" width="7" height="7" rx="1.5"></rect>
+                        </svg></div>
+                    <h3>Лехи и градини</h3>
+                    <p>Създавай няколко градини, подреждай културите по лехи и следи фазата на растеж на всяка от тях.
+                    </p>
+                </div>
+                <div class="feature-card spotlight reveal" style="--d:0ms">
+                    <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10z">
+                            </path>
+                            <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"></path>
+                        </svg></div>
+                    <h3>Каталог от 270+ култури</h3>
+                    <p>Зеленчуци, плодове, билки, цветя и зърнени — с периоди на засаждане и очаквано време до
+                        прибиране.</p>
+                </div>
+                <div class="feature-card spotlight reveal" style="--d:120ms">
+                    <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path
+                                d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2">
+                            </path>
+                            <path d="M18 14h-8M15 18h-5M10 6h8v4h-8z"></path>
+                        </svg></div>
+                    <h3>Аграрни новини</h3>
+                    <p>Актуална информация от аграрния свят, събрана на едно място и обновявана с едно докосване.</p>
+                </div>
+                <div class="feature-card spotlight reveal" style="--d:240ms">
+                    <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <line x1="6" y1="11" x2="10" y2="11"></line>
+                            <line x1="8" y1="9" x2="8" y2="13"></line>
+                            <line x1="15" y1="12" x2="15.01" y2="12"></line>
+                            <line x1="18" y1="10" x2="18.01" y2="10"></line>
+                            <path
+                                d="M17.32 5H6.68a4 4 0 0 0-3.98 3.59C2.6 9.42 2 14.46 2 16a3 3 0 0 0 3 3c1 0 1.5-.5 2-1l1.41-1.41A2 2 0 0 1 9.83 16h4.34a2 2 0 0 1 1.41.59L17 18c.5.5 1 1 2 1a3 3 0 0 0 3-3c0-1.54-.6-6.58-.7-7.26A4 4 0 0 0 17.32 5z">
+                            </path>
+                        </svg></div>
+                    <h3>Забавление</h3>
+                    <p>Не всичко е работа! Отпусни се с мини играта за събиране на реколта и трупай виртуални монети.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <section class="section-container section-band">
+            <div class="section-head reveal">
+                <span class="eyebrow">Как работи</span>
+                <h2 class="section-title">Три стъпки до <em>по-умна</em> градина</h2>
+            </div>
+            <div class="steps-grid">
+                <div class="step-card reveal" style="--d:0ms">
+                    <span class="step-num">01</span>
+                    <h3>Създай профил</h3>
+                    <p>Регистрирай се за минута и посочи населеното си място — прогнозата се настройва автоматично.</p>
+                </div>
+                <div class="step-card reveal" style="--d:120ms">
+                    <span class="step-num">02</span>
+                    <h3>Добави култури</h3>
+                    <p>Избери от каталога, въведи датата на засаждане и подреди всичко по градини и лехи.</p>
+                </div>
+                <div class="step-card reveal" style="--d:240ms">
+                    <span class="step-num">03</span>
+                    <h3>Следвай съветите</h3>
+                    <p>Получавай препоръки според времето и фазата на растеж — и знай кога е време за беритба.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="testimonials" class="section-container" style="padding-top: 40px;">
+        <div class="reviews">
+            <div class="reviews-copy reveal">
+                <span class="eyebrow">Мнения</span>
+                <h2 class="section-title">Какво казват <em>фермерите</em></h2>
+                <p class="reviews-lead">Истории от хора, които отглеждат с AgroNav — от балконски саксии до големи
+                    стопанства.</p>
+                <div class="reviews-rating">
+                    <strong>4,9</strong>
+                    <div class="testimonial-stars" aria-hidden="true">★★★★★</div>
+                    <span>средна оценка от потребители</span>
+                </div>
+                <ul class="reviews-points">
+                    <li><span class="rp-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M12 3l1.9 5.8L20 10l-6.1 1.2L12 17l-1.9-5.8L4 10l6.1-1.2Z" />
+                                <path d="M19 17l.8 2.2L22 20l-2.2.8L19 23l-.8-2.2L16 20l2.2-.8Z" />
+                            </svg></span>AI съвети според фазата на растеж</li>
+                    <li><span class="rp-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M12 2v2" />
+                                <path d="m4.93 4.93 1.41 1.41" />
+                                <path d="M20 12h2" />
+                                <path d="m19.07 4.93-1.41 1.41" />
+                                <path d="M15.947 12.65a4 4 0 0 0-5.925-4.128" />
+                                <path d="M13 22H7a5 5 0 1 1 4.9-6H13a3 3 0 0 1 0 6Z" />
+                            </svg></span>Прогноза точно за твоето място</li>
+                    <li><span class="rp-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path
+                                    d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z" />
+                                <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12" />
+                            </svg></span>Над 270 култури в каталога</li>
+                </ul>
+            </div>
+
+            <div class="reviews-stage" id="reviews-stage">
+                <div class="review-bubble" id="review-bubble" aria-roledescription="въртележка"
+                    aria-label="Мнения на потребители">
+                    <div class="rb-head">
+                        <span class="rb-quote"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path
+                                    d="M16 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2Z" />
+                                <path
+                                    d="M5 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2Z" />
+                            </svg></span>
+                        <div class="testimonial-stars" aria-label="5 от 5">★★★★★</div>
+                        <span class="rb-count" aria-hidden="true">01 / 06</span>
+                    </div>
+                    <div class="review-slides" aria-live="polite">
+                        <blockquote class="review-slide is-active">
+                            <p>„AgroNav промени начина, по който управлявам оранжерията си. AI анализът ми спести
+                                стотици левове от излишно торене и поливане!“</p>
+                            <footer><span class="rb-avatar" aria-hidden="true">ИП</span><span><strong>Иван
+                                        Петров</strong>Земеделски производител</span></footer>
+                        </blockquote>
+                        <blockquote class="review-slide">
+                            <p>„Най-накрая приложение, което не само показва времето, но и ми казва какво да правя в
+                                градината днес. Препоръчвам горещо!“</p>
+                            <footer><span class="rb-avatar" aria-hidden="true">МИ</span><span><strong>Мария
+                                        Иванова</strong>Домашна градина</span></footer>
+                        </blockquote>
+                        <blockquote class="review-slide">
+                            <p>„Вече не гадая кога да поливам. Отварям AgroNav сутрин и знам какво ме чака в градината.“
+                            </p>
+                            <footer><span class="rb-avatar" aria-hidden="true">ГД</span><span><strong>Георги
+                                        Димитров</strong>Земеделски производител</span></footer>
+                        </blockquote>
+                        <blockquote class="review-slide">
+                            <p>„Прогнозата за моето село е точна, а съветите са кратки и ясни. Точно това ми трябваше.“
+                            </p>
+                            <footer><span class="rb-avatar" aria-hidden="true">ЕС</span><span><strong>Елена
+                                        Стоянова</strong>Билкова градина</span></footer>
+                        </blockquote>
+                        <blockquote class="review-slide">
+                            <p>„Подредих три градини и над двайсет култури за една вечер. Всичко е спретнато и на
+                                място.“</p>
+                            <footer><span class="rb-avatar" aria-hidden="true">НТ</span><span><strong>Николай
+                                        Тодоров</strong>Оранжерийно производство</span></footer>
+                        </blockquote>
+                        <blockquote class="review-slide">
+                            <p>„Напомни ми за беритбата на пипера точно навреме. Малко нещо, което прави голяма
+                                разлика.“</p>
+                            <footer><span class="rb-avatar" aria-hidden="true">ДК</span><span><strong>Десислава
+                                        Колева</strong>Домашна градина</span></footer>
+                        </blockquote>
+                    </div>
+                    <div class="rb-foot">
+                        <div class="review-dots" role="group" aria-label="Избор на мнение"></div>
+                        <div class="rb-nav">
+                            <button type="button" data-review="prev" aria-label="Предишно мнение"><svg
+                                    viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                                    stroke-linecap="round" stroke-linejoin="round" width="16" height="16"
+                                    aria-hidden="true">
+                                    <path d="m15 18-6-6 6-6" />
+                                </svg></button>
+                            <button type="button" data-review="next" aria-label="Следващо мнение"><svg
+                                    viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                                    stroke-linecap="round" stroke-linejoin="round" width="16" height="16"
+                                    aria-hidden="true">
+                                    <path d="m9 18 6-6-6-6" />
+                                </svg></button>
+                        </div>
+                    </div>
+                    <div class="rb-progress" aria-hidden="true"><i></i></div>
+                </div>
+
+                <div class="review-stamp" aria-hidden="true">
+                    <svg class="stamp-ring" viewBox="0 0 160 160">
+                        <defs>
+                            <path id="stamp-circle-path" d="M80,80 m-64,0 a64,64 0 1,1 128,0 a64,64 0 1,1 -128,0">
+                            </path>
+                        </defs>
+                        <text>
+                            <textPath href="#stamp-circle-path" textLength="396" lengthAdjust="spacing">ОДОБРЕНО ОТ ФЕРМЕРИТЕ · AGRONAV ·</textPath>
+                        </text>
+                    </svg>
+                    <div class="stamp-core">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                            stroke-linecap="round" stroke-linejoin="round" width="18" height="18" aria-hidden="true">
+                            <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
+                            <path d="m9 11 3 3L22 4" />
+                        </svg>
+                        <strong>4,9</strong>
+                        <span>★★★★★</span>
+                    </div>
+                </div>
+
+                <div class="reviews-person" role="img" aria-label="Усмихнат градинар със саксия босилек"></div>
+            </div>
+        </div>
+    </section>
+
+        <section class="section-container">
+            <div class="cta-band on-dark reveal">
+                <span class="eyebrow">Започни безплатно</span>
+                <h2>Готов ли си за <em>по-умна</em> градина?</h2>
+                <p>Създай профил за минута и остави AgroNav да ти подсказва всеки ден.</p>
+                <div class="hero-actions">
+                    <a href="pages/register.html" class="btn-primary btn-lg">
+                        Регистрирай се
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                            stroke-linecap="round" stroke-linejoin="round" width="18" height="18" aria-hidden="true">
+                            <line x1="5" y1="12" x2="19" y2="12"></line>
+                            <polyline points="12 5 19 12 12 19"></polyline>
+                        </svg>
+                    </a>
+                    <a href="pages/login.html" class="btn-secondary btn-lg">Вече имам профил</a>
+                </div>
+            </div>
+        </section>
+
     </main>
-
-    <section id="testimonials" class="section-container" style="background: rgba(17, 41, 29, 0.4); border-top: 1px solid var(--border-glass); border-bottom: 1px solid var(--border-glass);">
-        <div style="max-width: 1200px; margin: 0 auto;">
-            <h2 class="section-title">Какво казват фермерите?</h2>
-            <div class="testimonials-grid">
-                <div class="testimonial-card">
-                    <p class="testimonial-text">"AgroNav промени начина, по който управлявам оранжерията си. AI анализът ми спести стотици левове от излишно торене и поливане!"</p>
-                    <div class="testimonial-author">
-                        <div class="testimonial-avatar">👨‍🌾</div>
-                        <div class="testimonial-info"><strong>Иван Петров</strong><span>Земеделски производител</span></div>
-                    </div>
-                </div>
-                <div class="testimonial-card">
-                    <p class="testimonial-text">"Най-накрая едно приложение, което не само показва времето, но и ми казва КАКВО да правя в градината днес. Препоръчвам горещо!"</p>
-                    <div class="testimonial-author">
-                        <div class="testimonial-avatar">👩‍🌾</div>
-                        <div class="testimonial-info"><strong>Мария Иванова</strong><span>Домашна градина</span></div>
-                    </div>
-                </div>
-                <div class="testimonial-card">
-                    <p class="testimonial-text">"Мини играта е страхотна за релакс след дълъг ден на полето. Събирам монети и си тествам рефлексите. Дизайнът е уникален!"</p>
-                    <div class="testimonial-author">
-                        <div class="testimonial-avatar">👨‍🔬</div>
-                        <div class="testimonial-info"><strong>Георги Димитров</strong><span>Земеделски производител</span></div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <section class="section-container">
-        <h2 class="section-title">Защо да избереш AGRONAV?</h2>
-        <div class="features-grid">
-            <div class="feature-card">
-                <div class="feature-icon">🌦️</div>
-                <h3>Точна Прогноза</h3>
-                <p>Следи реалното време и 7-дневната прогноза директно за твоето населено място. Планирай дейностите си без риск от изненади.</p>
-            </div>
-            <div class="feature-card">
-                <div class="feature-icon">🤖</div>
-                <h3>AI Препоръки</h3>
-                <p>Нашият изкуствен интелект анализира фазата на твоите култури и климата, за да ти даде съвет кога да поливаш и торя.</p>
-            </div>
-            <div class="feature-card">
-                <div class="feature-icon">🎮</div>
-                <h3>Забавление</h3>
-                <p>Не всичко е работа! Отпусни се с нашата мини игра за събиране на реколта и спечели виртуални монети.</p>
-            </div>
-        </div>
-    </section>
 
     <footer id="contacts" class="footer">
         <div class="footer-content">
             <div class="footer-col">
-                <h4>AGRONAV</h4>
+                <div class="footer-brand">
+                    <a href="#" class="global-logo" aria-label="AgroNav">AG</a>
+                    <h4>AgroNav</h4>
+                </div>
                 <p>Твоят дигитален партньор в земеделието. Създаден с любов към природата и технологиите.</p>
             </div>
             <div class="footer-col">
                 <h4>Контакти</h4>
-                <p>📞 +359 000 000 000</p>
-                <p>✉️ info@0000000000</p>
-                <p>📍 гр. 000000, ул. 0000000000 00</p>
+                <p><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round" width="16" height="16" aria-hidden="true"
+                        style="vertical-align:-3px; margin-right:8px;">
+                        <path
+                            d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z">
+                        </path>
+                    </svg>+359 000 000 000</p>
+                <p><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round" width="16" height="16" aria-hidden="true"
+                        style="vertical-align:-3px; margin-right:8px;">
+                        <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                        <polyline points="22,6 12,13 2,6"></polyline>
+                    </svg>info@0000000000</p>
+                <p><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round" width="16" height="16" aria-hidden="true"
+                        style="vertical-align:-3px; margin-right:8px;">
+                        <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                        <circle cx="12" cy="10" r="3"></circle>
+                    </svg>гр. 000000, ул. 0000000000 00</p>
             </div>
             <div class="footer-col">
                 <h4>Полезни връзки</h4>
@@ -98,6 +411,7 @@
         </div>
         <div class="footer-bottom">
             <p>&copy; 2026 AgroNav. Всички права запазени.</p>
+            <p>Направено с грижа за земята 🌱</p>
         </div>
     </footer>
 
@@ -105,16 +419,25 @@
     <script src="supabase.js"></script>
     <script src="theme.js"></script>
     <script>
-        document.querySelectorAll('.top-nav .nav-link').forEach(link => {
-            link.addEventListener('click', function() {
-                if (this.getAttribute('href').startsWith('#')) {
-                    document.querySelectorAll('.top-nav .nav-link').forEach(l => l.classList.remove('active'));
-                    this.classList.add('active');
-                }
+        const navLinks = document.querySelectorAll('.top-nav .nav-link');
+        const spyIds = ['features', 'testimonials', 'contacts'];
+
+        function updateActiveNav() {
+            let active = 'index.html';
+            const mid = window.innerHeight * 0.45;
+            spyIds.forEach(id => {
+                const el = document.getElementById(id);
+                if (el && el.getBoundingClientRect().top <= mid) active = '#' + id;
             });
-        });
+            const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 6;
+            if (atBottom) active = '#contacts';
+            else if (window.scrollY < 300) active = 'index.html';
+            navLinks.forEach(l => l.classList.toggle('active', l.getAttribute('href') === active));
+        }
+        window.addEventListener('scroll', updateActiveNav, { passive: true });
+        window.addEventListener('resize', updateActiveNav, { passive: true });
+        updateActiveNav();
     </script>
 </body>
-</html>
 
-<!-- супер е. сега, искам когато натисна бутона "нова" и се появи изкачащото меню да няма зелени (или съответно другите цветове) краища. -->
+</html>
