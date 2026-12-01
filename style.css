@@ -3334,11 +3334,18 @@ input:-webkit-autofill:focus {
 
 /* AI Анализ */
 .agro-recommendation {
-    margin-top: 20px;
+    margin-top: 25px;
     padding: 22px;
     border-radius: var(--radius-lg);
     border: 1px solid rgba(var(--accent-rgb), 0.22);
     background: linear-gradient(130deg, rgba(var(--accent-rgb), 0.08), rgba(var(--accent-2-rgb), 0.04)), var(--bg-input);
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.agro-recommendation > * + * {
+    margin-top: 8px;
 }
 
 .agro-status {
