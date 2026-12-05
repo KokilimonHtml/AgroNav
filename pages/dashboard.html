@@ -1857,6 +1857,11 @@
         <a href="../game.html" class="nav-link">Игра</a>
     </nav>
 
+		<!-- ОФЛАЙН БАНЕР -->
+<div id="offline-banner" style="display:none; background:#d97706; color:white; padding:15px 24px; text-align:center; font-weight:bold; font-size:15px; margin: 100px auto 100px auto; width: max-content; max-width: 95%; border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); z-index: 9999; box-sizing: border-box;">
+    ⚠️ Офлайн режим: Информацията може да е леко неточна. Производителността (Бързината) на приложението може да бъде забавена. AI съветите, съветника и прогнозата за времето са недостъпни.
+</div>
+
     <div class="dashboard-layout">
         <div class="left-col">
             <div class="dash-panel">
@@ -2438,6 +2443,10 @@
     <script src="../supabase.js"></script>
     <script src="../theme.js?v=7"></script>
     <script src="../crops-data.js"></script>
+	<script src="../offline-db.js"></script>
+	<script>
+    console.log("ТЕСТ: Dashboard.html се зареди успешно!");
+	</script>
 
     <script>
         /* --- Резервни диалози, ако theme.js не ги дефинира --- */
@@ -2867,36 +2876,78 @@
             const gardenNameInput = document.querySelector("#new-garden-name");
             const cityInput = document.querySelector("#new-garden-city");
 
-            async function initGardens() {
-                await profileReady;
-                if (typeof supabaseClient === "undefined") return;
+async function initGardens() {
+    console.log("▶ Стартиране на initGardens...");
+    await profileReady;
 
-                try {
-                    const { data: { session } } = await supabaseClient.auth.getSession();
-                    if (!session) return;
+    // 1. ОФЛАЙН ЛОГИКА
+if (!navigator.onLine) {
+    console.log("📡 Офлайн режим: Зареждане от SQLite...");
+    try {
+        if (window.offlineDB && typeof window.offlineDB.ready === "function") {
+            await window.offlineDB.ready();
+        }
+        const localGardens = window.offlineDB ? await window.offlineDB.getGardens() : [];
+        userGardens = localGardens || [];
 
-                    const { data: gardens } = await supabaseClient.from('gardens').select('id, name, city').eq('user_id', session.user.id).order('created_at', { ascending: true });
-                    userGardens = gardens || [];
+        const savedId = localStorage.getItem("selectedGardenId");
+        if (savedId && userGardens.some(g => g.id == savedId)) currentGardenId = savedId;
+        else if (userGardens.length > 0) currentGardenId = userGardens[0].id;
 
-                    if (userGardens.length === 0 && currentProfile?.location) {
-                        const { data: newGarden } = await supabaseClient.from('gardens').insert([{ name: 'Моята градина', city: currentProfile.location, user_id: session.user.id }]).select().single();
-                        if (newGarden) userGardens.push(newGarden);
-                    }
+        renderGardenHeader();
+        if (currentGardenId) renderCrops();
+        else if (gardenModal) gardenModal.style.display = "flex";
+        return;
+    } catch (err) {
+        console.error("❌ Грешка при офлайн зареждане:", err);
+        return;
+    }
+}
 
-                    const savedId = localStorage.getItem("selectedGardenId");
-                    if (savedId && userGardens.some(g => g.id == savedId)) currentGardenId = savedId;
-                    else if (userGardens.length > 0) currentGardenId = userGardens[0].id;
+    // 2. ОНЛАЙН ЛОГИКА
+    console.log("🌐 Онлайн режим: Свързване със Supabase...");
+    if (typeof supabaseClient === "undefined") return;
 
-                    if (currentGardenId) await supabaseClient.from('crops').update({ garden_id: currentGardenId }).eq('user_id', session.user.id).is('garden_id', null);
+    try {
+        const { data: { session } } = await supabaseClient.auth.getSession();
+        if (!session) return;
 
-                    renderGardenHeader();
-                    await loadWeatherForActiveGarden();
-                    if (currentGardenId) renderCrops();
-                    else if (gardenModal) gardenModal.style.display = "flex";
-                } catch (err) {
-                    console.error("Грешка при инициализация:", err);
-                }
-            }
+        await syncPendingCropsToSupabase();
+
+        const { data: gardens, error: dbError } = await supabaseClient.from('gardens').select('id, name, city').eq('user_id', session.user.id).order('created_at', { ascending: true });
+        
+        if (dbError) {
+            console.error("❌ Грешка от Supabase:", dbError);
+            return; 
+        }
+
+        userGardens = gardens || [];
+
+        if (userGardens.length === 0 && currentProfile?.location) {
+            const { data: newGarden } = await supabaseClient.from('gardens').insert([{ name: 'Моята градина', city: currentProfile.location, user_id: session.user.id }]).select().single();
+            if (newGarden) userGardens.push(newGarden);
+        }
+
+        const savedId = localStorage.getItem("selectedGardenId");
+        if (savedId && userGardens.some(g => g.id == savedId)) currentGardenId = savedId;
+        else if (userGardens.length > 0) currentGardenId = userGardens[0].id;
+
+        if (currentGardenId) {
+            await supabaseClient.from('crops').update({ garden_id: currentGardenId }).eq('user_id', session.user.id).is('garden_id', null);
+        }
+
+
+
+        renderGardenHeader();
+        await loadWeatherForActiveGarden();
+        if (currentGardenId) renderCrops();
+        else if (gardenModal) gardenModal.style.display = "flex";
+        
+        console.log("✅ initGardens приключи успешно!");
+    } catch (err) {
+        console.error("❌ Грешка при инициализация:", err);
+    }
+} // <--- ТОВА Е КРАЯТ НА ФУНКЦИЯТА
 
             function renderGardenHeader() {
                 const activeGarden = userGardens.find(g => g.id == currentGardenId) || userGardens[0];
@@ -2974,7 +3025,7 @@
             }
 
             async function loadCropsForGarden(gardenId) {
-                if (!gardenId || typeof supabaseClient === "undefined") return;
+                if (!gardenId) return;
                 const details = document.querySelector("#crop-details");
                 const agroPanel = document.querySelector("#agro-analysis-panel");
 
@@ -3001,18 +3052,157 @@
             closeModalBtn.addEventListener("click", closeGardenModal);
             cancelModalBtn.addEventListener("click", closeGardenModal);
 
-            saveGardenBtn.addEventListener("click", async () => {
-                const name = gardenNameInput.value.trim(); const city = cityInput.value.trim();
-                if (!name || !city) { await showAlert("Моля, въведете име и населено място.", "Грешка"); return; }
+   saveGardenBtn.addEventListener("click", async () => {
+    const name = gardenNameInput.value.trim(); 
+    const city = cityInput.value.trim();
+    
+    if (!name || !city) { 
+        await showAlert("Моля, въведете име и населено място.", "Грешка"); 
+        return; 
+    }
+
+    if (!navigator.onLine) {
+        try {
+            const result = await window.offlineDB.addGarden(name, city);
+            const offlineData = { 
+                id: result.lastInsertId, 
+                name: name.substring(0, 25), 
+                city: city 
+            };
+
+            closeGardenModal(); 
+            userGardens.push(offlineData); 
+            currentGardenId = offlineData.id;
+            localStorage.setItem("selectedGardenId", currentGardenId);
+            
+            renderGardenHeader();
+            loadCropsForGarden(currentGardenId);
+            
+            await showAlert("✅ Градината е създадена локално (Офлайн)!");
+            return; 
+            
+        } catch (err) {
+            console.error(err);
+            await showAlert("Грешка при офлайн запис.", "Грешка");
+            return;
+        }
+    }
+
+    const { data: { session } } = await supabaseClient.auth.getSession();
+    const { data, error } = await supabaseClient.from('gardens').insert([{ name: name.substring(0, 25), city: city, user_id: session.user.id }]).select().single();
+    
+    if (error || !data) { 
+        await showAlert("Градината не можа да бъде създадена. Опитай отново.", "Грешка"); 
+        return; 
+    }
+
+    closeGardenModal(); 
+    userGardens.push(data); 
+    currentGardenId = data.id;
+    localStorage.setItem("selectedGardenId", currentGardenId);
+    renderGardenHeader();
+    await loadWeatherForActiveGarden();
+    loadCropsForGarden(currentGardenId);
+});
+
+        let isSyncingPendingCrops = false;
+
+        async function syncPendingCropsToSupabase() {
+            if (!navigator.onLine || isSyncingPendingCrops) return 0;
+            if (typeof supabaseClient === "undefined" || !window.offlineDB || typeof window.offlineDB.getPendingCropsForSync !== "function") {
+                return 0;
+            }
+
+            isSyncingPendingCrops = true;
+            let syncedCount = 0;
+
+            try {
+                await window.offlineDB.ready();
+                const pendingCrops = await window.offlineDB.getPendingCropsForSync();
+                if (!pendingCrops || pendingCrops.length === 0) return 0;
+
                 const { data: { session } } = await supabaseClient.auth.getSession();
-                const { data, error } = await supabaseClient.from('gardens').insert([{ name: name.substring(0, 25), city: city, user_id: session.user.id }]).select().single();
-                if (error || !data) { await showAlert("Градината не можа да бъде създадена. Опитай отново.", "Грешка"); return; }
-                closeGardenModal(); userGardens.push(data); currentGardenId = data.id;
-                localStorage.setItem("selectedGardenId", currentGardenId);
-                renderGardenHeader();
-                await loadWeatherForActiveGarden();
-                loadCropsForGarden(currentGardenId);
-            });
+                const userId = session?.user?.id || currentUser?.id;
+                if (!userId) return 0;
+
+                // Зареждаме актуалните градини на потребителя, за да съпоставим garden_id
+                const { data: remoteGardens, error: gardensErr } = await supabaseClient
+                    .from("gardens")
+                    .select("id, name, city")
+                    .eq("user_id", userId)
+                    .order("created_at", { ascending: true });
+
+                if (gardensErr) throw gardensErr;
+                const validGardenIds = new Set((remoteGardens || []).map(g => String(g.id)));
+                const fallbackGardenId = currentGardenId && validGardenIds.has(String(currentGardenId))
+                    ? currentGardenId
+                    : (remoteGardens?.[0]?.id || null);
+
+                for (const item of pendingCrops) {
+                    const targetGardenId = validGardenIds.has(String(item.garden_id))
+                        ? item.garden_id
+                        : fallbackGardenId;
+
+                    if (!targetGardenId) continue;
+
+                    const cropNameClean = (item.crop_name || "").trim();
+                    if (!cropNameClean || !item.planting_date) continue;
+
+                    // Проверяваме дали културата вече съществува в Supabase за тази градина
+                    const { data: existingCrop, error: checkErr } = await supabaseClient
+                        .from("crops")
+                        .select("id")
+                        .eq("garden_id", targetGardenId)
+                        .eq("crop_name", cropNameClean)
+                        .maybeSingle();
+
+                    if (checkErr) throw checkErr;
+
+                    let remoteCropId = existingCrop?.id || null;
+
+                    if (!remoteCropId) {
+                        const { data: inserted, error: insertErr } = await supabaseClient
+                            .from("crops")
+                            .insert({
+                                user_id: userId,
+                                garden_id: targetGardenId,
+                                crop_name: cropNameClean,
+                                planting_date: item.planting_date
+                            })
+                            .select()
+                            .maybeSingle();
+
+                        if (insertErr) throw insertErr;
+                        remoteCropId = inserted?.id || null;
+                    }
+
+                    // Прехвърляме метаданните (сорт, разсад, среда, почва) към реалния ID в Supabase
+                    const cropKey = cropNameClean.toLowerCase().trim();
+                    const meta = {
+                        variety: item.variety || "",
+                        method: item.method || "seedling",
+                        environment: item.environment || "outdoor",
+                        soil: item.soil || "standard"
+                    };
+                    if (remoteCropId) {
+                        saveCropMeta(remoteCropId, meta, targetGardenId, cropKey);
+                    }
+                    deleteCropAiData(item.local_id, cropKey, item.garden_id);
+                    await window.offlineDB.removePendingCropSync(item.local_id);
+                    syncedCount++;
+                }
+
+                if (syncedCount > 0) {
+                    console.log(`✅ Синхронизирани ${syncedCount} офлайн култури към Supabase.`);
+                }
+            } catch (err) {
+                console.error("❌ Грешка при синхронизиране на офлайн култури:", err);
+            } finally {
+                isSyncingPendingCrops = false;
+            }
+
+            return syncedCount;
+        }
 
             initGardens();
         });
@@ -3404,21 +3594,76 @@
 
         async function renderCrops() {
             const cropsList = document.querySelector("#crops-list");
-            if (!cropsList || typeof supabaseClient === "undefined") return;
+            if (!cropsList) return;
             cropsList.innerHTML = "";
-            if (!currentGardenId) { cropsList.innerHTML = "<p style='text-align:center; grid-column:1/-1;'>Няма избрана градина.</p>"; return; }
+            if (!currentGardenId) {
+                cropsList.innerHTML = "<p style='text-align:center; grid-column:1/-1;'>Няма избрана градина.</p>";
+                return;
+            }
 
-            const { data: crops } = await supabaseClient.from("crops").select("id, crop_name, planting_date").eq("garden_id", currentGardenId).order("created_at", { ascending: true });
-            userCrops = crops || []; cropDates = {};
-            userCrops.forEach(c => { cropDates[c.crop_name.toLowerCase().trim()] = c.planting_date; });
+            let rawList = [];
 
-            // Автоматично почистване на стар AI кеш
+            // 1. ОФЛАЙН ЛОГИКА (само SQLite)
+            if (!navigator.onLine) {
+                console.log("📡 Офлайн: Зареждане на култури от SQLite...");
+                try {
+                    if (window.offlineDB && typeof window.offlineDB.ready === "function") {
+                        await window.offlineDB.ready();
+                    }
+                    const localCrops = window.offlineDB ? await window.offlineDB.getCropsByGarden(currentGardenId) : [];
+                    rawList = localCrops || [];
+                } catch (err) {
+                    console.error("❌ Грешка при офлайн зареждане на култури:", err);
+                    rawList = [];
+                }
+            }
+            // 2. ОНЛАЙН ЛОГИКА (само Supabase)
+            else {
+                if (typeof supabaseClient === "undefined") return;
+                try {
+                    const { data: crops, error } = await supabaseClient
+                        .from("crops")
+                        .select("id, garden_id, crop_name, planting_date")
+                        .eq("garden_id", currentGardenId)
+                        .order("created_at", { ascending: true });
+
+                    if (error) throw error;
+                    rawList = crops || [];
+                } catch (err) {
+                    console.error("❌ Грешка при зареждане на култури:", err);
+                    rawList = [];
+                }
+            }
+
+            // Премахване на дубликати по име на култура
+            const seenKeys = new Set();
+            userCrops = rawList.filter(item => {
+                const key = (item.crop_name || item.name || "").toLowerCase().trim();
+                if (!key || seenKeys.has(key)) return false;
+                seenKeys.add(key);
+                return true;
+            });
+
+            // ОБЩА ЧАСТ ЗА РЕНДЕРИРАНЕ (работи и онлайн, и офлайн)
+            cropDates = {};
+            userCrops.forEach(c => {
+                const cName = c.crop_name || c.name;
+                if (cName) {
+                    cropDates[cName.toLowerCase().trim()] = c.planting_date;
+                }
+            });
+
             cleanupStaleAiCaches();
 
-            if (userCrops.length === 0) { cropsList.innerHTML = "<p style='text-align:center; grid-column:1/-1; color:var(--text-muted);'>Няма добавени култури.</p>"; return; }
+            if (userCrops.length === 0) {
+                cropsList.innerHTML = "<p style='text-align:center; grid-column:1/-1; color:var(--text-muted);'>Няма добавени култури.</p>";
+                return;
+            }
 
             userCrops.forEach(cropRow => {
-                const cropKey = cropRow.crop_name.toLowerCase().trim();
+                const rawCropName = cropRow.crop_name || cropRow.name || "";
+                const cropKey = rawCropName.toLowerCase().trim();
+                if (!cropKey) return;
                 const meta = getCropMeta(cropRow.id, currentGardenId, cropKey);
 
                 let cropIcon = "";
@@ -3428,18 +3673,17 @@
                     if (found) cropIcon = found.icon;
                 }
 
-                const baseName = baseCropData[cropKey] ? baseCropData[cropKey].name : capitalizeFirst(cropRow.crop_name);
+                const baseName = baseCropData[cropKey] ? baseCropData[cropKey].name : capitalizeFirst(rawCropName);
                 const savedDate = cropRow.planting_date;
                 const cropCard = document.createElement("div");
                 cropCard.className = "crop-card";
-                cropCard.dataset.cropName = cropRow.crop_name;
+                cropCard.dataset.cropName = rawCropName;
                 cropCard.dataset.plantingDate = savedDate || "";
 
-                // Ако има кеширана AI прогноза за реколтата, я ползваме директно
                 const aiCache = getCropAiCache(cropRow.id, cropKey, currentGardenId);
                 const harvestStatus = hasUsableHarvestCache(aiCache, savedDate)
                     ? getAiHarvestStatus(savedDate, aiCache.minHarvestDays, aiCache.maxHarvestDays)
-                    : getHarvestStatus(cropRow.crop_name, savedDate);
+                    : getHarvestStatus(rawCropName, savedDate);
 
                 const iconEl = document.createElement("div");
                 iconEl.className = "crop-icon";
@@ -3458,7 +3702,7 @@
                 statusEl.textContent = harvestStatus.text;
                 cropCard.append(iconEl, nameEl, statusEl);
 
-                cropCard.addEventListener("click", () => openCropDetails(cropRow.id, cropRow.crop_name));
+                cropCard.addEventListener("click", () => openCropDetails(cropRow.id, rawCropName));
                 const analyzeButton = document.createElement("button");
                 analyzeButton.type = "button";
                 analyzeButton.className = "crop-ai-btn";
@@ -3479,7 +3723,7 @@
                 const cropName = cropCard.dataset.cropName;
                 const plantingDate = cropCard.dataset.plantingDate;
                 const cropKey = cropName ? cropName.toLowerCase().trim() : "";
-                const cropRow = userCrops.find(c => c.crop_name.toLowerCase().trim() === cropKey);
+                const cropRow = userCrops.find(c => (c.crop_name || c.name || '').toLowerCase().trim() === cropKey);
                 const aiCache = getCropAiCache(cropRow?.id, cropKey, currentGardenId);
                 const statusEl = cropCard.querySelector(".crop-status");
                 if (!statusEl) return;
@@ -3524,54 +3768,120 @@
         }
 
         document.querySelector("#add-crop-form").addEventListener("submit", async function (event) {
-            event.preventDefault();
-            const cropName = document.querySelector("#new-crop").value;
-            const plantingDate = document.querySelector("#new-crop-date").value;
-            if (!currentGardenId || !cropName || !plantingDate) { await showAlert("Моля, изберете култура и дата.", "Внимание"); return; }
+    event.preventDefault();
+    const cropName = document.querySelector("#new-crop").value;
+    const plantingDate = document.querySelector("#new-crop-date").value;
+    if (!currentGardenId || !cropName || !plantingDate) {
+        await showAlert("Моля, изберете култура и дата.", "Внимание");
+        return;
+    }
 
-            const { data: { user } } = await supabaseClient.auth.getUser();
-            const { data: existing } = await supabaseClient.from("crops").select("id").eq("garden_id", currentGardenId).eq("crop_name", cropName).maybeSingle();
-            if (existing) { await showAlert("Тази култура вече е добавена в тази градина.", "Внимание"); return; }
+    const variety = document.querySelector("#new-crop-variety")?.value.trim() || "";
+    const method = document.querySelector("#new-crop-method")?.value || "seedling";
+    const environment = document.querySelector("#new-crop-environment")?.value || "outdoor";
+    const soil = document.querySelector("#new-crop-soil")?.value || "standard";
+    const cropKey = cropName.toLowerCase().trim();
 
-            const variety = document.querySelector("#new-crop-variety")?.value.trim() || "";
-            const method = document.querySelector("#new-crop-method")?.value || "seedling";
-            const environment = document.querySelector("#new-crop-environment")?.value || "outdoor";
-            const soil = document.querySelector("#new-crop-soil")?.value || "standard";
+    // Помощна функция за изчистване на формата
+    const resetCropForm = () => {
+        document.querySelector("#new-crop").value = "";
+        document.querySelector("#new-crop-date").value = "";
+        const varietyInput = document.querySelector("#new-crop-variety");
+        if (varietyInput) varietyInput.value = "";
+        const selectedText = document.getElementById("crop-select-placeholder");
+        selectedText.textContent = "Избери култура";
+        selectedText.classList.remove("is-selected");
+        document.getElementById("ai-date-feedback").className = "ai-date-analysis";
+        document.getElementById("ai-date-feedback").textContent = "";
+        renderPlantingRecommendation();
+    };
 
-            const { data: insertedCrop, error: insertError } = await supabaseClient.from("crops").insert({
-                user_id: user.id,
+    // === 1. ОФЛАЙН РЕЖИМ ===
+    if (!navigator.onLine) {
+        const alreadyExists = userCrops.some(c => (c.crop_name || c.name || '').toLowerCase().trim() === cropKey);
+        if (alreadyExists) {
+            await showAlert("Тази култура вече е добавена в тази градина.", "Внимание");
+            return;
+        }
+
+        try {
+            const tempId = (window.crypto && typeof window.crypto.randomUUID === "function")
+                ? window.crypto.randomUUID()
+                : `offline-${Date.now()}`;
+
+            const newCrop = {
+                id: tempId,
                 garden_id: currentGardenId,
                 crop_name: cropName,
-                planting_date: plantingDate
-            }).select().maybeSingle();
+                planting_date: plantingDate,
+                variety,
+                method,
+                environment,
+                soil
+            };
 
-            if (insertError) {
-                console.error("Грешка при добавяне на култура:", insertError);
-                await showAlert("Културата не можа да бъде добавена. Опитай отново.", "Грешка");
-                return;
+            if (window.offlineDB) {
+                await window.offlineDB.addCrop(currentGardenId, newCrop);
+                if (typeof window.offlineDB.queueCropForSync === "function") {
+                    await window.offlineDB.queueCropForSync(newCrop);
+                }
             }
 
-            const cropId = insertedCrop?.id;
-            const cropKey = cropName.toLowerCase().trim();
-            saveCropMeta(cropId, { variety, method, environment, soil }, currentGardenId, cropKey);
-
-            document.querySelector("#new-crop").value = "";
-            document.querySelector("#new-crop-date").value = "";
-            const varietyInput = document.querySelector("#new-crop-variety");
-            if (varietyInput) varietyInput.value = "";
-            const selectedText = document.getElementById("crop-select-placeholder");
-            selectedText.textContent = "Избери култура";
-            selectedText.classList.remove("is-selected");
-            document.getElementById("ai-date-feedback").className = "ai-date-analysis";
-            document.getElementById("ai-date-feedback").textContent = "";
-            renderPlantingRecommendation();
-
+            saveCropMeta(tempId, { variety, method, environment, soil }, currentGardenId, cropKey);
+            resetCropForm();
             await renderCrops();
 
-            if (cropId) {
-                openCropDetails(cropId, cropName);
-            }
-        });
+            await showAlert("✅ Културата е добавена локално (Офлайн)!");
+            openCropDetails(tempId, cropName);
+            return;
+        } catch (err) {
+            console.error("Грешка при офлайн добавяне:", err);
+            await showAlert("Грешка при офлайн добавяне.", "Грешка");
+            return;
+        }
+    }
+
+    // === 2. ОНЛАЙН РЕЖИМ (SUPABASE) ===
+    const { data: { user } } = await supabaseClient.auth.getUser();
+    const { data: existing } = await supabaseClient
+        .from("crops")
+        .select("id")
+        .eq("garden_id", currentGardenId)
+        .eq("crop_name", cropName)
+        .maybeSingle();
+
+    if (existing) {
+        await showAlert("Тази култура вече е добавена в тази градина.", "Внимание");
+        return;
+    }
+
+    const { data: insertedCrop, error: insertError } = await supabaseClient
+        .from("crops")
+        .insert({
+            user_id: user.id,
+            garden_id: currentGardenId,
+            crop_name: cropName,
+            planting_date: plantingDate
+        })
+        .select()
+        .maybeSingle();
+
+    if (insertError) {
+        console.error("Грешка при добавяне на култура:", insertError);
+        await showAlert("Културата не можа да бъде добавена. Опитай отново.", "Грешка");
+        return;
+    }
+
+    const cropId = insertedCrop?.id;
+    saveCropMeta(cropId, { variety, method, environment, soil }, currentGardenId, cropKey);
+
+    resetCropForm();
+    await renderCrops();
+
+    if (cropId) {
+        openCropDetails(cropId, cropName);
+    }
+});
 
         function openCropDetails(cropId, cropNameFromDB) {
             const cropKey = cropNameFromDB.toLowerCase().trim();
@@ -3691,7 +4001,13 @@
 
             if (!cropId || !newDate) { await showAlert("Моля, въведи дата.", "Грешка"); return; }
 
-            await supabaseClient.from("crops").update({ planting_date: newDate }).eq("id", cropId);
+            if (!navigator.onLine) {
+                if (window.offlineDB && typeof window.offlineDB.updateCrop === "function") {
+                    await window.offlineDB.updateCrop(cropId, { planting_date: newDate, variety, method, environment, soil });
+                }
+            } else {
+                await supabaseClient.from("crops").update({ planting_date: newDate }).eq("id", cropId);
+            }
             cropDates[cropKey] = newDate;
 
             const meta = { variety, method, environment, soil };
@@ -3744,7 +4060,13 @@
             if (!cropId) return;
             if (!await showConfirm("Сигурни ли сте, че искате да изтриете тази култура?", "Изтриване")) return;
 
-            await supabaseClient.from("crops").delete().eq("id", cropId);
+            if (!navigator.onLine) {
+                if (window.offlineDB && typeof window.offlineDB.deleteCrop === "function") {
+                    await window.offlineDB.deleteCrop(cropId);
+                }
+            } else {
+                await supabaseClient.from("crops").delete().eq("id", cropId);
+            }
             deleteCropAiData(cropId, cropKey, currentGardenId);
             detailsEl.style.display = "none";
             document.querySelector("#agro-analysis-panel").style.display = "none";
@@ -4636,11 +4958,33 @@ const list = document.querySelector("#forecast-list"); list.innerHTML = "";
             }
         }
 
-        aiSendBtn.addEventListener("click", () => handleAiSendMessage());
+                aiSendBtn.addEventListener("click", () => handleAiSendMessage());
         aiUserInput.addEventListener("keydown", event => {
             if (event.key === "Enter" && !event.isComposing) handleAiSendMessage();
         });
-    </script>
-</body>
 
+
+    </script>
+	
+	
+	    <script>
+        function updateOnlineStatus() {
+            const banner = document.getElementById('offline-banner');
+            if (banner) {
+                banner.style.display = navigator.onLine ? 'none' : 'block';
+            }
+        }
+        window.addEventListener('online', async () => {
+            updateOnlineStatus();
+            const synced = await syncPendingCropsToSupabase();
+            if (synced > 0 && typeof initGardens === "function") {
+                await initGardens();
+            }
+        });
+        window.addEventListener('offline', updateOnlineStatus);
+        updateOnlineStatus();
+    </script>
+	
+
+</body>
 </html>
