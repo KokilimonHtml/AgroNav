@@ -34,6 +34,11 @@
             <a href="game.html" class="nav-link">Игра</a>
         </nav>
 
+			<!-- ОФЛАЙН БАНЕР ЗА НОВИНИ -->
+<div id="offline-banner" style="display:none; background:#b91c1c; color:white; padding:12px 24px; text-align:center; font-weight:bold; font-size:15px; margin: 100px auto 100px auto; width: max-content; max-width: 95%; border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); z-index: 9999; box-sizing: border-box;">
+    📡 Офлайн режим: Новините не могат да се заредят. Моля, свържете се с интернет.
+</div>
+
         <div class="layout-container">
             <header class="page-head">
                 <span class="eyebrow">Аграрен пулс</span>
@@ -135,6 +140,19 @@
             loadNews();
             document.getElementById("reload-news-btn").addEventListener("click", loadNews);
         </script>
-    </body>
+    
+		<script>
+    function updateOnlineStatus() {
+        const banner = document.getElementById('offline-banner');
+        if (banner) {
+            banner.style.display = navigator.onLine ? 'none' : 'block';
+        }
+    }
+    window.addEventListener('online', updateOnlineStatus);
+    window.addEventListener('offline', updateOnlineStatus);
+    updateOnlineStatus();
+</script>
+	
+	</body>
 
     </html>
