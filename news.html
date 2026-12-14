@@ -11,6 +11,46 @@
         <link rel="preconnect" href="https://fonts.googleapis.com">
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
         <link rel="stylesheet" href="style.css?v=7">
+        <style>
+            /* ===== Новини: подбрани, категории, запазени, резюме, харесване ===== */
+            .news-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0 0 34px; }
+            .news-chip { display: inline-flex; align-items: center; gap: 7px; height: 38px; padding: 0 16px; border-radius: 999px; cursor: pointer;
+                border: 1px solid var(--border-glass); background: var(--bg-card); color: var(--text-main); font: inherit; font-size: 13.5px; font-weight: 500;
+                transition: background .3s var(--ease), border-color .3s var(--ease), color .3s var(--ease); }
+            .news-chip:hover { border-color: rgba(var(--accent-rgb), .45); }
+            .news-chip[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--btn-text-color, #fff); }
+            .news-chip .n { font-size: 11.5px; opacity: .65; font-variant-numeric: tabular-nums; }
+            .news-chip.saved-chip { margin-left: auto; }
+            .news-chip svg { width: 15px; height: 15px; }
+            .news-section { margin: 0 0 46px; }
+            .news-section-head { margin: 0 0 18px; }
+            .news-section-label { margin: 0; font-family: var(--font-heading, inherit); font-weight: 300; font-size: clamp(26px, 3.4vw, 36px); letter-spacing: -.015em; line-height: 1.15; color: var(--text-main); }
+            .news-section-sub { margin: 6px 0 0; font-size: 13px; font-weight: 300; color: var(--text-muted); letter-spacing: .01em; }
+            .news-cat { font-size: 11px; font-weight: 400; letter-spacing: .09em; text-transform: uppercase; color: var(--text-muted); margin: 0 0 8px; }
+            .news-foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+            .news-round { display: flex; gap: 8px; position: relative; z-index: 3; }
+            .round-btn { width: 38px; height: 38px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; padding: 0;
+                border: 1px solid var(--border-glass); background: var(--bg-main); color: var(--text-muted); transition: color .3s var(--ease), border-color .3s var(--ease), background .3s var(--ease); }
+            .round-btn:hover { color: var(--accent); border-color: rgba(var(--accent-rgb), .55); }
+            .round-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+            .round-btn svg { width: 17px; height: 17px; }
+            .round-btn[aria-pressed="true"], .round-btn.is-open { color: var(--accent); border-color: var(--accent); background: rgba(var(--accent-rgb), .12); }
+            .round-btn.save[aria-pressed="true"] svg { fill: currentColor; animation: likePop .45s var(--ease-spring, ease) both; }
+            .round-btn.is-busy svg { animation: sumSpin .9s linear infinite; }
+            @keyframes likePop { 0% { transform: scale(.6); } 60% { transform: scale(1.25); } 100% { transform: scale(1); } }
+            @keyframes sumSpin { to { transform: rotate(360deg); } }
+            .news-summary { position: relative; z-index: 3; margin: 0 0 16px; padding: 14px 16px; border-radius: 14px; font-size: 13.5px; line-height: 1.5; cursor: auto;
+                background: rgba(var(--accent-rgb), .07); border: 1px solid rgba(var(--accent-rgb), .2); }
+            .news-summary ul { margin: 0; padding-left: 1.1em; }
+            .news-summary li { margin: 3px 0; }
+            .news-summary li::marker { color: var(--accent); }
+            .news-summary small { display: block; margin-top: 8px; font-size: 11.5px; color: var(--text-muted); }
+            .news-like-note { position: absolute; right: 0; bottom: 46px; white-space: nowrap; padding: 5px 10px; border-radius: 8px; font-size: 11.5px; background: var(--accent); color: var(--btn-text-color, #fff); opacity: 0; transform: translateY(4px); pointer-events: none; transition: all .3s var(--ease); }
+            .news-like-note.show { opacity: 1; transform: none; }
+            .news-more { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; margin-top: 26px; }
+            .news-hint { margin: 0; padding: 18px 20px; border: 1px dashed var(--border-strong, var(--border-glass)); border-radius: 16px; font-size: 13.5px; font-weight: 300; color: var(--text-muted); }
+            @media (max-width: 640px) { .news-chip.saved-chip { margin-left: 0; } .news-toolbar { gap: 6px; } .news-chip { height: 36px; padding: 0 13px; } }
+        </style>
     </head>
 
     <body>
@@ -43,10 +83,12 @@
             <header class="page-head">
                 <span class="eyebrow">Аграрен пулс</span>
                 <h1>Новини от <em>аграрния свят</em></h1>
-                <p>Актуална информация, събрана специално за теб.</p>
+                <p>Актуална информация от аграрния свят – на едно място.</p>
             </header>
 
-            <div id="news-grid" class="news-grid"></div>
+            <div class="news-toolbar" id="news-toolbar" role="group" aria-label="Категории новини"></div>
+            <p id="news-status" class="news-section-sub" style="margin:-18px 0 18px;min-height:18px" aria-live="polite"></p>
+            <div id="news-root"></div>
 
             <div class="text-center mt-40">
                 <button id="reload-news-btn" class="btn-secondary btn-lg">
@@ -80,6 +122,22 @@
                 return "току-що";
             }
 
+            /* Лого на сайта-източник: иконата (favicon) на домейна от връзката към статията.
+               Ако не се зареди – кръгче с първата буква на източника. */
+            function sourceHost(article, link) {
+                try { return new URL(link).hostname.replace(/^www\./, ''); } catch (e) { }
+                const m = String(article.source || '').match(/[a-z0-9-]+(\.[a-z0-9-]+)+/i);
+                return m ? m[0].toLowerCase() : '';
+            }
+
+            function sourceLogo(article, link) {
+                const host = sourceHost(article, link);
+                const letter = escapeHtml(String(article.source || host || 'A').trim().charAt(0));
+                if (!host) return `<span class="news-source-logo is-fallback" data-letter="${letter}" aria-hidden="true"></span>`;
+                const src = 'https://www.google.com/s2/favicons?domain=' + encodeURIComponent(host) + '&sz=64';
+                return `<span class="news-source-logo" data-letter="${letter}" aria-hidden="true"><img src="${src}" alt="" width="16" height="16" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentNode.classList.add('is-fallback')"></span>`;
+            }
+
             function skeletons(n) {
                 let html = '';
                 for (let k = 0; k < n; k++) {
@@ -93,49 +151,312 @@
                 return html;
             }
 
+            const ICON_HEART = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"/></svg>';
+            const ICON_LIST = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><circle cx="3.5" cy="6" r="1"/><circle cx="3.5" cy="12" r="1"/><circle cx="3.5" cy="18" r="1"/></svg>';
+            const ICON_MARK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>';
+
+
+            /* ---------- хранилище: localStorage + профил (user_metadata), без промяна в базата ---------- */
+            const KEY_SAVED = 'agronav-news-saved', KEY_CACHE = 'agronav-news-cache', KEY_SUM = 'agronav-news-summaries';
+            const readLS = (k, d) => { try { const v = JSON.parse(localStorage.getItem(k)); return v == null ? d : v; } catch (e) { return d; } };
+            const writeLS = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* пълно хранилище */ } };
+            const asBox = v => (v && Array.isArray(v.items) ? v : { ts: 0, items: [] });
+            let saved = asBox(readLS(KEY_SAVED, null));
+            let pendingMeta = {}, metaTimer = null;
+            function remoteSet(key, value) {
+                pendingMeta[key] = value; clearTimeout(metaTimer);
+                metaTimer = setTimeout(async () => {
+                    const data = pendingMeta; pendingMeta = {};
+                    try { if (typeof supabaseClient !== 'undefined' && navigator.onLine) await supabaseClient.auth.updateUser({ data }); } catch (e) { console.warn('Профилът не се синхронизира:', e); }
+                }, 900);
+            }
+            const commitSaved = () => { saved.ts = Date.now(); saved.items = saved.items.slice(0, 120); writeLS(KEY_SAVED, saved); remoteSet('news_saved', saved); };
+
+            /* ---------- категории ---------- */
+            const CATS = ['Сезонни съвети', 'Растителна защита', 'Субсидии и пазар', 'Нови технологии'];
+            const CAT_RE = [
+                ['Растителна защита', /болест|вредител|гъбич|пестицид|фунгицид|инсектицид|хербицид|\bмана\b|плесен|нашествие|карантин|растителна защита|заразяван|паразит|въшк|червей|нападение|охлюв|акарид|карантинен|ръжда|брашнест/],
+                ['Субсидии и пазар', /субсид|дфз|фонд.{0,8}земеделие|плащан|схем[аи]|евросредств|кандидатств|подпомаг|изкуп|борса|\bцен[аи]\b|цените|пазар|износ|внос|търг[ао]|евро\b|лева|лв\.|заем|кредит|данък|квот|мерки|програма за развитие|еврофонд|финансиран|тарифа/],
+                ['Нови технологии', /технолог|дрон|робот|изкуствен интелект|\bai\b|сензор|иновац|автоматиз|смарт|дигитал|приложение|сателит|прецизно|софтуер|автономен|биотехнолог|3d|интернет на нещата|iot/],
+                ['Сезонни съвети', /сезон|съвет|как да|подготв|зимн|пролетн|есенн|летн|сеитб|засаждан|подрязван|поливан|торене|слана|студ|жега|засушаван|реколт|беритб|градин|прибиране|овощн|лозар|оранжери|почва|мулч|разсад/]
+            ];
+            function categorize(text) { const t = String(text || '').toLowerCase(); for (const [cat, re] of CAT_RE) if (re.test(t)) return cat; return ''; }
+
+            /* ---------- помощни за обобщаването ---------- */
+            const STOP = new Set(['които', 'какво', 'както', 'трябв', 'много', 'тази', 'през', 'преди', 'после', 'колко', 'къде', 'могат', 'може', 'добре', 'всичк', 'защо', 'когато']);
+            const stem = w => (w.length <= 4 ? w : w.slice(0, 5));
+            const tokens = text => (String(text || '').toLowerCase().match(/[а-яa-z]{3,}/g) || []).filter(w => w.length >= 4).map(stem).filter(w => !STOP.has(w));
+
+            /* ---------- данни ---------- */
+            const hash = str => { let h = 5381; for (let i = 0; i < str.length; i++) h = ((h << 5) + h + str.charCodeAt(i)) | 0; return (h >>> 0).toString(36); };
+            function normalize(raw) {
+                const seen = new Set();
+                return raw.map(a => {
+                    const link = /^https?:\/\//i.test(a.link || '') ? a.link : '#';
+                    const title = String(a.title || '').replace(/\s+/g, ' ').trim();
+                    let desc = String(a.description || a.summary || a.contentSnippet || a.content || '').replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 600);
+                    if (desc.length < title.length + 40) desc = '';      // в RSS често е само повторено заглавие
+                    const o = { id: hash(link !== '#' ? link : title), title, link, source: a.source || 'Agro News', pubDate: a.pubDate || a.date || '', desc };
+                    o.cat = categorize(title + ' ' + desc) || a._cat || '';
+                    return o;
+                }).filter(a => a.title && !seen.has(a.id) && seen.add(a.id));
+            }
+            let ARTICLES = [], filter = 'Всички', view = 'feed', shown = 18, fromCache = false; const PAGE = 18;
+            const isSaved = id => saved.items.some(x => x.id === id);
+
+            /* ---------- изглед ---------- */
+            function cardHtml(a, i) {
+                const link = a.link, t = new Date(a.pubDate);
+                return `
+                <article class="news-card spotlight" data-id="${a.id}" style="animation-delay:${Math.min(i, 8) * 60}ms">
+                    <div class="news-meta">
+                        <span class="news-source">${sourceLogo(a, link)}<span class="news-source-name">${escapeHtml(a.source)}</span></span>
+                        <span class="news-time">${ICON_CLOCK}${timeAgo(t)}</span>
+                    </div>
+                    ${a.cat ? `<p class="news-cat">${escapeHtml(a.cat)}</p>` : ''}
+                    <h3 class="news-title">${escapeHtml(a.title)}</h3>
+                    <div class="news-summary" data-sum hidden></div>
+                    <div class="news-foot">
+                        <a href="${escapeHtml(link)}" target="_blank" rel="noopener noreferrer" class="news-link read-more-btn">Прочети повече ${ICON_ARROW}</a>
+                        <div class="news-round">
+                            <span class="news-like-note" aria-live="polite"></span>
+                            <button type="button" class="round-btn sum" data-act="sum" title="Кратко резюме" aria-label="Резюмирай статията">${ICON_LIST}</button>
+                            <button type="button" class="round-btn save" data-act="save" aria-pressed="${isSaved(a.id)}" title="${isSaved(a.id) ? 'Премахни от полезни' : 'Запази в полезни'}" aria-label="Запази в полезни">${ICON_MARK}</button>
+                        </div>
+                    </div>
+                </article>`;
+            }
+            const byId = id => ARTICLES.find(a => a.id === id) || saved.items.find(a => a.id === id);
+
+            function renderToolbar() {
+                const tb = document.getElementById('news-toolbar');
+                const counts = { 'Всички': ARTICLES.length };
+                CATS.forEach(c => { counts[c] = ARTICLES.filter(a => a.cat === c).length; });
+                tb.innerHTML = ['Всички', ...CATS].map(c => `<button type="button" class="news-chip" data-cat="${c}" aria-pressed="${view === 'feed' && filter === c}">${c}<span class="n">${counts[c]}</span></button>`).join('')
+                    + `<button type="button" class="news-chip saved-chip" data-view="saved" aria-pressed="${view === 'saved'}">${ICON_MARK}Полезни<span class="n">${saved.items.length}</span></button>`;
+            }
+
+            const sumState = new Map();      // id -> html на отворено/зареждащо се резюме – оцелява при пре-рисуване на списъка
+            function render() {
+                drawAll();
+                document.querySelectorAll('.news-card').forEach(card => {
+                    const st = sumState.get(card.dataset.id); if (!st) return;
+                    const box = card.querySelector('[data-sum]'); box.innerHTML = st.html; box.hidden = false;
+                    const b = card.querySelector('.sum'); b.classList.add('is-open'); if (st.busy) b.classList.add('is-busy');
+                });
+            }
+            function drawAll() {
+                renderToolbar();
+                const root = document.getElementById('news-root');
+                if (view === 'saved') {
+                    const list = saved.items;
+                    root.innerHTML = `<section class="news-section"><div class="news-section-head"><h2 class="news-section-label">Полезни</h2><p class="news-section-sub">Запазени статии за по-късно.</p></div>` +
+                        (list.length ? `<div class="news-grid">${list.map((a, i) => cardHtml(a, i)).join('')}</div>` : '<p class="news-hint">Няма запазени статии. Използвайте бутона със закладка на всяка статия, за да я добавите тук.</p>') + '</section>';
+                    return;
+                }
+                const pool = ARTICLES.filter(a => filter === 'Всички' || a.cat === filter);
+                const vis = pool.slice(0, shown);
+                root.innerHTML = `<section class="news-section"><div class="news-section-head"><h2 class="news-section-label">${escapeHtml(filter === 'Всички' ? 'Последни новини' : filter)}</h2></div>` +
+                    (vis.length ? `<div class="news-grid">${vis.map((a, i) => cardHtml(a, i)).join('')}</div>` : '<p class="news-hint">Няма новини в тази категория.</p>') +
+                    ((pool.length > shown || shown > PAGE) ? `<div class="news-more">${pool.length > shown ? `<button type="button" class="btn-secondary" data-act="more">Покажи още (${pool.length - shown})</button>` : ''}${shown > PAGE ? '<button type="button" class="btn-secondary" data-act="less">Скрий</button>' : ''}</div>` : '') + '</section>';
+            }
+
+            /* ---------- действия ---------- */
+            function showNote(card, text) {
+                const n = card.querySelector('.news-like-note'); if (!n) return;
+                n.textContent = text; n.classList.add('show'); clearTimeout(n._t); n._t = setTimeout(() => n.classList.remove('show'), 1800);
+            }
+            function toggleSave(card, a) {
+                const was = isSaved(a.id);
+                saved.items = was ? saved.items.filter(x => x.id !== a.id) : [{ id: a.id, title: a.title, link: a.link, source: a.source, pubDate: a.pubDate, cat: a.cat, desc: a.desc }].concat(saved.items);
+                commitSaved();
+                if (view === 'saved') { render(); return; }
+                document.querySelectorAll(`.news-card[data-id="${a.id}"] .save`).forEach(b => { b.setAttribute('aria-pressed', String(!was)); b.title = was ? 'Запази в полезни' : 'Премахни от полезни'; });
+                showNote(card, was ? 'Премахната от полезни' : 'Запазена в полезни');
+                renderToolbar();
+            }
+            /* Текстът на статията: чете се през публичен четец (r.jina.ai, позволява заявки от браузъра). */
+            async function fetchArticleText(url) {
+                if (!/^https?:\/\//i.test(url)) return '';
+                const ctrl = new AbortController(), t = setTimeout(() => ctrl.abort(), 12000);
+                try {
+                    const r = await fetch('https://r.jina.ai/' + url, { signal: ctrl.signal, headers: { 'Accept': 'text/plain' } });
+                    if (!r.ok) return '';
+                    return await r.text();
+                } catch (e) { return ''; } finally { clearTimeout(t); }
+            }
+            function cleanArticle(raw) {
+                let txt = String(raw || '').replace(/^(Title|URL Source|Published Time|Markdown Content|Warning):.*$/gim, ' ');
+                txt = txt.replace(/!\[[^\]]*\]\([^)]*\)/g, ' ').replace(/\[([^\]]*)\]\([^)]*\)/g, '$1').replace(/https?:\/\/\S+/g, ' ').replace(/[#*_>`|]/g, ' ');
+                const paras = txt.split(/\n+/).map(p => p.replace(/\s+/g, ' ').trim()).filter(p => p.length > 70 && /[а-яa-z]/i.test(p) && !/cookie|абонир|реклама|всички права|copyright|политика за поверителност/i.test(p));
+                return paras.join(' ');
+            }
+            /* Извличане на най-съдържателните изречения: честота на думите в статията + позиция */
+            function extractSentences(text, title, max) {
+                const sents = (text.match(/[^.!?]+[.!?]+/g) || []).map(x => x.trim()).filter(x => x.length > 40 && x.length < 320);
+                if (!sents.length) return [];
+                const freq = new Map(); tokens(text).forEach(t => freq.set(t, (freq.get(t) || 0) + 1));
+                const tt = new Set(tokens(title));
+                const scored = sents.map((x, i) => { const tk = [...new Set(tokens(x))]; let sc = tk.reduce((a, t) => a + Math.min(freq.get(t) || 0, 6) + (tt.has(t) ? 3 : 0), 0) / Math.max(tk.length, 6); if (i < 3) sc *= 1.3; if (/\d/.test(x)) sc *= 1.1; return { x, i, sc }; });
+                return scored.sort((p, q) => q.sc - p.sc).slice(0, max).sort((p, q) => p.i - q.i).map(o => o.x);
+            }
+            async function summarize(card, a, btn) {
+                const live = () => document.querySelector(`.news-card[data-id="${a.id}"]`);
+                const paint = (html, busy) => {
+                    sumState.set(a.id, { html, busy: !!busy, t: Date.now() });
+                    document.querySelectorAll(`.news-card[data-id="${a.id}"]`).forEach(c => {
+                        const box = c.querySelector('[data-sum]'), b2 = c.querySelector('.sum');
+                        box.innerHTML = html; box.hidden = false; b2.classList.add('is-open'); b2.classList.toggle('is-busy', !!busy);
+                    });
+                };
+                if (sumState.has(a.id) && !sumState.get(a.id).busy) {          // повторно натискане – затваряне
+                    sumState.delete(a.id);
+                    document.querySelectorAll(`.news-card[data-id="${a.id}"]`).forEach(c => { c.querySelector('[data-sum]').hidden = true; c.querySelector('.sum').classList.remove('is-open'); });
+                    return;
+                }
+                if (sumState.has(a.id)) { if (Date.now() - sumState.get(a.id).t < 40000) return; sumState.delete(a.id); }   // вече се обобщава (заседнало над 40 с – нов опит)
+                const cache = readLS(KEY_SUM, {});
+                const hit = cache[a.id];
+                const hitPoints = Array.isArray(hit) ? hit : (hit && Array.isArray(hit.points) ? hit.points : null);   // стар формат на кеша (само масив) също се приема
+                if (hitPoints && hitPoints.length) { paint(sumHtml(hitPoints, Array.isArray(hit) ? 'title' : hit.src)); return; }
+                if (hit) delete cache[a.id];
+                paint('Обобщаване на статията…', true);
+                try {
+                    const body = cleanArticle(await fetchArticleText(a.link));
+                    let source = 'article', basis = body;
+                    if (body.length < 400) { basis = a.desc && a.desc.length > 120 ? a.desc : ''; source = basis ? 'desc' : 'title'; }
+                    const key = extractSentences(basis, a.title, 7);
+                    const excerpt = (key.join(' ') || basis).slice(0, 640);
+                    let points = [];
+                    try {
+                        await waitForClient();
+                        const q = `Обобщи статия за градинар и фермер в 3 или 4 кратки точки на български (всяка до 120 знака) – най-важното и какво да направи читателят. Ползвай само дадения текст, не измисляй факти, числа и дати. Заглавие: ${a.title}.${excerpt ? ' Текст: ' + excerpt : ''} Върни само JSON: {"points":["..."]}`;
+                        const { data, error } = await Promise.race([supabaseClient.functions.invoke('ask-ai', { body: { question: q.slice(0, 990) } }), new Promise((_, rej) => setTimeout(() => rej(new Error('timeout')), 25000))]);     // без чакане до безкрай
+                        if (error) throw error;
+                        const reply = String(data && (data.reply || data.answer || data.response || data.text) || '');
+                        try { const m = reply.match(/\{[\s\S]*\}/); points = JSON.parse(m ? m[0] : reply).points || []; } catch (e) { points = reply.split(/\n+/).map(x => x.replace(/^[\s\-•*\d.)]+/, '').trim()).filter(x => x.length > 8); }
+                    } catch (e) { points = []; }
+                    points = points.map(x => String(x).trim()).filter(Boolean).slice(0, 4);
+                    if (!points.length) points = key.slice(0, 4).map(x => x.length > 170 ? x.slice(0, 167) + '…' : x);     // без AI – най-важните изречения от самата статия
+                    if (!points.length) throw new Error('empty');
+                    cache[a.id] = { points, src: source }; writeLS(KEY_SUM, Object.fromEntries(Object.entries(cache).slice(-40)));
+                    paint(sumHtml(points, source));
+                } catch (e) {
+                    paint('Резюмето не е налично в момента. Опитайте отново по-късно или отворете статията.');
+                    sumState.delete(a.id);     // позволява нов опит
+                    document.querySelectorAll(`.news-card[data-id="${a.id}"] .sum`).forEach(b2 => b2.classList.remove('is-busy'));
+                }
+            }
+            const sumHtml = (points, src) => `<ul>${points.map(p => `<li>${escapeHtml(p)}</li>`).join('')}</ul><small>${src === 'article' ? 'Резюме на текста на статията.' : src === 'desc' ? 'Резюме по краткото описание – пълният текст не беше достъпен.' : 'Резюме по заглавието – пълният текст не беше достъпен.'}</small>`;
+
+            document.addEventListener('click', e => {
+                const chip = e.target.closest('.news-chip');
+                if (chip) {
+                    if (chip.dataset.view) view = view === 'saved' ? 'feed' : 'saved';
+                    else { view = 'feed'; filter = chip.dataset.cat; shown = 18; }
+                    render(); return;
+                }
+                const btn = e.target.closest('[data-act]'); if (!btn) return;
+                if (btn.dataset.act === 'more') { shown += PAGE; render(); return; }
+                if (btn.dataset.act === 'less') { shown = PAGE; render(); const h = document.querySelector('.news-section-head'); if (h) h.scrollIntoView({ behavior: 'smooth', block: 'start' }); return; }
+                const card = btn.closest('.news-card'); if (!card) return;
+                const a = byId(card.dataset.id); if (!a) return;
+                e.preventDefault(); e.stopPropagation();
+                if (btn.dataset.act === 'save') toggleSave(card, a);
+                else if (btn.dataset.act === 'sum') summarize(card, a, btn);
+            });
+
             async function waitForClient() {
                 for (let t = 0; t < 50 && typeof supabaseClient === "undefined"; t++) {
                     await new Promise(r => setTimeout(r, 100));
                 }
             }
 
+            /* Запазените статии от профила (други устройства) */
+            async function pullProfile() {
+                try {
+                    await waitForClient();
+                    const { data } = await supabaseClient.auth.getSession();
+                    const user = data && data.session && data.session.user; if (!user) return;
+                    const meta = user.user_metadata || {};
+                    if (meta.news_saved && Array.isArray(meta.news_saved.items) && (meta.news_saved.ts || 0) > saved.ts) { saved = meta.news_saved; writeLS(KEY_SAVED, saved); if (ARTICLES.length) render(); }
+                } catch (e) { /* без профил – само локално */ }
+            }
+
+            /* Допълнителни новини: Google News (RSS през rss2json) по категории и по твоите интереси */
+            const CAT_QUERIES = {
+                'Сезонни съвети': ['градинарски съвети', 'сезонни работи в градината', 'отглеждане на зеленчуци съвети'],
+                'Растителна защита': ['болести по растенията', 'вредители земеделие', 'растителна защита препарати'],
+                'Субсидии и пазар': ['субсидии земеделие ДФЗ', 'цени земеделска продукция', 'пазар зеленчуци плодове борса'],
+                'Нови технологии': ['агротехнологии дронове', 'изкуствен интелект земеделие', 'иновации в земеделието']
+            };
+            async function fetchFeed(q, cat) {
+                const rss = 'https://news.google.com/rss/search?q=' + encodeURIComponent(q + ' when:30d') + '&hl=bg&gl=BG&ceid=BG:bg';
+                const ctrl = new AbortController(), t = setTimeout(() => ctrl.abort(), 9000);
+                try {
+                    const r = await fetch('https://api.rss2json.com/v1/api.json?rss_url=' + encodeURIComponent(rss), { signal: ctrl.signal });
+                    if (!r.ok) return [];
+                    const j = await r.json();
+                    return (j.items || []).map(it => {
+                        const m = String(it.title || '').match(/^(.*)\s[-–]\s([^-–]{2,40})$/);
+                        const pd = String(it.pubDate || '').replace(' ', 'T') + (/Z|[+-]\d\d:?\d\d$/.test(it.pubDate || '') ? '' : 'Z');
+                        return { title: m ? m[1] : it.title, source: it.author || (m ? m[2] : 'Новини'), link: it.link, pubDate: pd, description: it.description || '', _cat: cat };
+                    });
+                } catch (e) { return []; } finally { clearTimeout(t); }
+            }
+            async function fetchExtra() {
+                const cached = readLS('agronav-news-extra', null);
+                const sig = 'cats';
+                if (cached && cached.sig === sig && Date.now() - cached.ts < 30 * 60 * 1000) return cached.items;
+                const jobs = [];
+                CATS.forEach(c => CAT_QUERIES[c].forEach(q => jobs.push([q, c])));
+                const out = []; let idx = 0;
+                await Promise.all(Array.from({ length: 5 }, async () => { while (idx < jobs.length) { const j = jobs[idx++]; out.push(...await fetchFeed(j[0], j[1])); } }));
+                if (out.length) writeLS('agronav-news-extra', { sig, ts: Date.now(), items: out.slice(0, 400) });
+                return out;
+            }
+
             async function loadNews() {
-                const grid = document.getElementById("news-grid");
+                const root = document.getElementById("news-root");
                 const btn = document.getElementById("reload-news-btn");
                 btn.classList.add('is-loading');
                 btn.disabled = true;
-                grid.innerHTML = skeletons(6);
+                if (!ARTICLES.length) root.innerHTML = `<div class="news-grid">${skeletons(6)}</div>`;
 
                 try {
                     await waitForClient();
                     const { data, error } = await supabaseClient.functions.invoke('get-news');
                     if (error) throw error;
-                    const articles = Array.isArray(data) ? data : [];
-
-                    if (articles.length === 0) {
-                        grid.innerHTML = '<div class="news-state">Няма новини в момента. Опитай отново по-късно.</div>';
-                        return;
-                    }
-
-                    grid.innerHTML = articles.slice(0, 15).map((article, i) => {
-                        const link = /^https?:\/\//i.test(article.link || '') ? article.link : '#';
-                        return `
-                <article class="news-card spotlight" style="animation-delay:${i * 70}ms">
-                    <div class="news-meta">
-                        <span class="news-source">${escapeHtml(article.source || "Agro News")}</span>
-                        <span class="news-time">${ICON_CLOCK}${timeAgo(new Date(article.pubDate))}</span>
-                    </div>
-                    <h3 class="news-title">${escapeHtml(article.title)}</h3>
-                    <a href="${escapeHtml(link)}" target="_blank" rel="noopener noreferrer" class="news-link read-more-btn">Прочети повече ${ICON_ARROW}</a>
-                </article>`;
-                    }).join('');
+                    const raw = Array.isArray(data) ? data : (data && Array.isArray(data.articles) ? data.articles : []);
+                    ARTICLES = normalize(raw);
+                    fromCache = false;
                 } catch (error) {
-                    grid.innerHTML = '<div class="news-state" style="color:var(--accent-danger);">Грешка при зареждане на новините.</div>';
+                    ARTICLES = readLS(KEY_CACHE, []); fromCache = ARTICLES.length > 0;
+                }
+                const byDate = (x, y) => (new Date(y.pubDate) || 0) - (new Date(x.pubDate) || 0);
+                ARTICLES.sort(byDate);
+                if (ARTICLES.length) { shown = 18; render(); }
+                setStatus('Зареждане на още новини…');
+                try {
+                    const extra = normalize(await fetchExtra());
+                    const have = new Set(ARTICLES.map(a => a.id)), titles = new Set(ARTICLES.map(a => a.title.toLowerCase()));
+                    extra.forEach(a => { if (!have.has(a.id) && !titles.has(a.title.toLowerCase())) { ARTICLES.push(a); have.add(a.id); titles.add(a.title.toLowerCase()); } });
+                    ARTICLES.sort(byDate);
+                } catch (e) { /* само основният източник */ }
+                setStatus('');
+                if (ARTICLES.length) writeLS(KEY_CACHE, ARTICLES.slice(0, 200));
+                try {
+                    if (!ARTICLES.length) { document.getElementById('news-toolbar').innerHTML = ''; root.innerHTML = '<div class="news-grid"><div class="news-state">Няма налични новини в момента. Опитайте отново по-късно.</div></div>'; return; }
+                    shown = 18; render();
+                    if (fromCache) root.insertAdjacentHTML('afterbegin', '<p class="news-hint" style="margin-bottom:26px">Показани са последно заредените новини – няма връзка със сървъра.</p>');
                 } finally {
                     btn.classList.remove('is-loading');
                     btn.disabled = false;
                 }
             }
+
+            function setStatus(t) { const el = document.getElementById('news-status'); if (el) el.textContent = t; }
+            pullProfile();
 
             loadNews();
             document.getElementById("reload-news-btn").addEventListener("click", loadNews);

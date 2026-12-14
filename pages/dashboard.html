@@ -1106,7 +1106,17 @@
         }
 
         #ai-chat-widget .ai-chat-history-new {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 8px 10px;
             border-radius: var(--ui-r-pill);
+        }
+
+        #ai-chat-widget .ai-chat-history-new svg {
+            width: 16px;
+            height: 16px;
+            flex-shrink: 0;
         }
 
         #ai-chat-widget .ai-chat-history-entry,
@@ -1153,6 +1163,1127 @@
             .btn-primary,
             .btn-secondary,
             .btn-danger {
+                transition: none;
+            }
+        }
+
+
+        /* =====================================================
+           AI АНАЛИЗ НА КУЛТУРАТА – по-четим вид
+           (стари правила в style.css: .agro-data div/strong/span; тук ги надграждаме с по-висока специфичност)
+           ===================================================== */
+        .agro-recommendation {
+            padding: 26px 26px 28px;
+            gap: 0;
+        }
+
+        .agro-recommendation>*+* {
+            margin-top: 0;
+        }
+
+        .agro-recommendation h3 {
+            margin: 0 0 18px;
+            font-size: 20px;
+        }
+
+        .agro-recommendation .agro-status {
+            align-self: flex-start;
+            margin: 0 0 22px;
+            padding: 9px 18px;
+            font-size: 14px;
+            line-height: 1.2;
+        }
+
+        .agro-recommendation .agro-status[data-level="warn"] {
+            background: linear-gradient(135deg, #B8842A, #D9A441);
+            color: #1F1706;
+        }
+
+        .agro-recommendation .agro-status[data-level="risk"] {
+            background: linear-gradient(135deg, #9E3A31, var(--accent-danger));
+            color: #fff;
+        }
+
+        .agro-recommendation .agro-data {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 14px;
+            margin: 0 0 24px;
+        }
+
+        .agro-recommendation .agro-data>.agro-metric {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            padding: 18px 20px;
+            min-width: 0;
+        }
+
+        .agro-recommendation .agro-metric-ico {
+            flex: none;
+            display: grid;
+            place-items: center;
+            width: 44px;
+            height: 44px;
+            border-radius: 14px;
+            background: rgba(var(--accent-rgb), .12);
+            color: var(--accent);
+        }
+
+        .agro-recommendation .agro-metric-ico svg {
+            width: 22px;
+            height: 22px;
+        }
+
+        .agro-recommendation .agro-metric-body {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            min-width: 0;
+        }
+
+        .agro-recommendation .agro-data .agro-metric-label {
+            font-size: 14px;
+            font-weight: 500;
+            line-height: 1.2;
+            color: var(--text-muted);
+        }
+
+        .agro-recommendation .agro-data .agro-metric-value {
+            font-size: 24px;
+            font-weight: 700;
+            line-height: 1.1;
+            letter-spacing: -.01em;
+            color: var(--text-main);
+            white-space: nowrap;
+        }
+
+        .agro-recommendation #agro-recommendation-text {
+            margin: 0;
+            padding-top: 20px;
+            border-top: 1px solid var(--border-glass);
+            font-size: 15.5px;
+            line-height: 1.7;
+            color: var(--text-main);
+        }
+
+        @media (max-width: 520px) {
+            .agro-recommendation .agro-data {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* =========================================================
+           AGRONAV — ПЛАНЕР НА ГРАДИНАТА (резюме на времето + календар)
+           Ползва само токените от style.css, затова следва избрания дизайн и светла/тъмна тема.
+           ========================================================= */
+        .garden-calendar,
+        .weather-outlook {
+            --pl-water: var(--accent-blue, #3F6FB0);
+            --pl-feed: #D49A3A;
+            --pl-care: var(--success, #3F7D4E);
+            --pl-harvest: #D8607A;
+            --pl-weather: #8B7BD8;
+        }
+
+        /* ---------- Резюме на времето (вътре в картата) ---------- */
+        .weather-outlook {
+            margin-top: 22px;
+            padding: 16px 18px 17px;
+            text-align: left;
+            color: #fff;
+            background: rgba(255, 255, 255, .12);
+            border: 1px solid rgba(255, 255, 255, .18);
+            border-radius: var(--radius-md);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+        }
+
+        .weather-outlook[hidden],
+        .garden-calendar[hidden] {
+            display: none;
+        }
+
+        .wo-head {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 11px;
+        }
+
+        .wo-title {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin-right: auto;
+            font-size: 14px;
+            font-weight: 700;
+        }
+
+        .wo-title svg {
+            flex: none;
+        }
+
+        .wo-badge {
+            padding: 2px 9px;
+            border-radius: var(--radius-pill);
+            background: rgba(255, 255, 255, .2);
+            font-size: 11px;
+            font-weight: 700;
+        }
+
+        .wo-badge.is-local,
+        .wo-badge.is-busy {
+            background: transparent;
+            border: 1px solid rgba(255, 255, 255, .35);
+            font-weight: 600;
+        }
+
+        .wo-refresh {
+            display: grid;
+            place-items: center;
+            width: 28px;
+            height: 28px;
+            padding: 0;
+            color: #fff;
+            background: transparent;
+            border: 1px solid rgba(255, 255, 255, .25);
+            border-radius: 50%;
+            cursor: pointer;
+            transition: background-color .2s var(--ease), transform .4s var(--ease);
+        }
+
+        .wo-refresh:hover:not(:disabled) {
+            background: rgba(255, 255, 255, .18);
+            transform: rotate(-45deg);
+        }
+
+        .wo-refresh:disabled {
+            opacity: .5;
+            cursor: wait;
+        }
+
+        .wo-refresh:focus-visible,
+        .gc-refresh:focus-visible,
+        .gc-nav button:focus-visible,
+        .gc-cell:focus-visible {
+            outline: 2px solid var(--accent);
+            outline-offset: 2px;
+        }
+
+        .wo-refresh:focus-visible {
+            outline-color: #fff;
+        }
+
+        .wo-summary {
+            margin: 0;
+            font-size: 13.5px;
+            line-height: 1.6;
+            color: rgba(255, 255, 255, .95);
+        }
+
+        .wo-tips {
+            display: flex;
+            flex-direction: column;
+            gap: 9px;
+            margin: 13px 0 0;
+            padding: 13px 0 0;
+            list-style: none;
+            border-top: 1px solid rgba(255, 255, 255, .16);
+        }
+
+        .wo-tips li {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+            font-size: 12.5px;
+            line-height: 1.5;
+            color: rgba(255, 255, 255, .88);
+        }
+
+        .wo-crop {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            color: #fff;
+        }
+
+        .wo-crop b {
+            font-size: 13px;
+        }
+
+        .wo-crop svg {
+            flex: none;
+        }
+
+        .wo-note {
+            margin: 10px 0 0;
+            font-size: 12px;
+            color: rgba(255, 255, 255, .7);
+        }
+
+        .wo-skel {
+            display: flex;
+            flex-direction: column;
+            gap: 9px;
+        }
+
+        .wo-skel i {
+            display: block;
+            width: 100%;
+            height: 11px;
+            border-radius: 6px;
+            background: linear-gradient(90deg, rgba(255, 255, 255, .12), rgba(255, 255, 255, .28), rgba(255, 255, 255, .12)) 0 0 / 200% 100%;
+            animation: plShimmer 1.4s linear infinite;
+        }
+
+        @keyframes plShimmer {
+            to {
+                background-position: -200% 0;
+            }
+        }
+
+        /* ---------- Календар ---------- */
+        .garden-calendar {
+            padding: 26px 24px 24px;
+        }
+
+        .gc-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .garden-calendar .gc-top h3 {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin: 0;
+        }
+
+        .gc-top h3 svg {
+            color: var(--accent);
+        }
+
+        .gc-refresh {
+            display: grid;
+            place-items: center;
+            flex: none;
+            width: 34px;
+            height: 34px;
+            padding: 0;
+            color: var(--text-muted);
+            background: var(--bg-input);
+            border: 1px solid var(--border-glass);
+            border-radius: 50%;
+            cursor: pointer;
+            transition: color .2s var(--ease), border-color .2s var(--ease), transform .4s var(--ease);
+        }
+
+        .gc-refresh:hover:not(:disabled) {
+            color: var(--accent);
+            border-color: var(--accent);
+            transform: rotate(-45deg);
+        }
+
+        .gc-refresh:disabled {
+            opacity: .45;
+            cursor: default;
+        }
+
+        .gc-meta {
+            min-height: 22px;
+            margin: 6px 0 14px;
+        }
+
+        .gc-status {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 12.5px;
+            color: var(--text-muted);
+        }
+
+        .gc-status.is-ok {
+            color: var(--accent);
+        }
+
+        .gc-status.is-busy svg {
+            animation: plPulse 1.2s ease-in-out infinite;
+        }
+
+        @keyframes plPulse {
+
+            0%,
+            100% {
+                opacity: 1;
+            }
+
+            50% {
+                opacity: .35;
+            }
+        }
+
+        .gc-nav {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            margin-bottom: 12px;
+        }
+
+        .gc-nav strong {
+            flex: 1;
+            text-align: center;
+            font-size: 16px;
+        }
+
+        .gc-nav button {
+            display: grid;
+            place-items: center;
+            height: 34px;
+            min-width: 34px;
+            padding: 0;
+            color: var(--text-main);
+            background: var(--bg-input);
+            border: 1px solid var(--border-glass);
+            border-radius: var(--radius-pill);
+            cursor: pointer;
+            font: inherit;
+            transition: border-color .2s var(--ease), background-color .2s var(--ease);
+        }
+
+        .gc-nav button:hover {
+            border-color: var(--accent);
+        }
+
+        .gc-nav .gc-today {
+            padding: 0 14px;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .gc-grid {
+            display: grid;
+            grid-template-columns: repeat(7, minmax(0, 1fr));
+            gap: 4px;
+        }
+
+        .gc-wd {
+            padding: 4px 0 6px;
+            text-align: center;
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--text-faint);
+        }
+
+        .gc-cell {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 4px;
+            min-height: 50px;
+            padding: 4px 0;
+            font: inherit;
+            color: var(--text-main);
+            background: transparent;
+            border: 1px solid transparent;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: background-color .2s var(--ease), border-color .2s var(--ease);
+        }
+
+        .gc-cell.is-blank {
+            pointer-events: none;
+        }
+
+        .gc-cell:hover {
+            background: var(--hover-tint);
+        }
+
+        .gc-cell.is-past .gc-num {
+            color: var(--text-faint);
+        }
+
+        .gc-cell.is-today {
+            border-color: var(--accent);
+        }
+
+        .gc-cell.is-today .gc-num {
+            font-weight: 800;
+        }
+
+        .gc-cell.is-selected {
+            background: var(--accent);
+            border-color: var(--accent);
+        }
+
+        .gc-cell.is-selected .gc-num {
+            color: var(--btn-text-color);
+            font-weight: 700;
+        }
+
+        .gc-num {
+            font-size: 14px;
+            line-height: 1;
+        }
+
+        .gc-dots {
+            display: flex;
+            justify-content: center;
+            gap: 3px;
+            min-height: 6px;
+        }
+
+        .gc-dots i,
+        .gc-legend i {
+            display: block;
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+        }
+
+        .gc-cell.is-selected .gc-dots i {
+            box-shadow: 0 0 0 1.5px var(--btn-text-color);
+        }
+
+        .d-water {
+            background: var(--pl-water);
+        }
+
+        .d-feed {
+            background: var(--pl-feed);
+        }
+
+        .d-care {
+            background: var(--pl-care);
+        }
+
+        .d-harvest {
+            background: var(--pl-harvest);
+        }
+
+        .d-weather {
+            background: var(--pl-weather);
+        }
+
+        .gc-legend {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px 14px;
+            margin: 14px 0 4px;
+            padding-top: 14px;
+            border-top: 1px solid var(--border-glass);
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+
+        .gc-legend span {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        /* ---------- Избран ден ---------- */
+        .gc-day {
+            margin-top: 14px;
+            padding: 18px;
+            background: var(--bg-input);
+            border: 1px solid var(--border-glass);
+            border-radius: var(--radius-lg);
+        }
+
+        .gc-day-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .garden-calendar .gc-day-head h4 {
+            margin: 0 0 2px;
+            font-size: 17px;
+        }
+
+        .gc-day-head span {
+            font-size: 13px;
+            color: var(--text-muted);
+        }
+
+        .gc-wx {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            flex: none;
+        }
+
+        .gc-wx b {
+            font-size: 15px;
+            color: var(--text-main);
+        }
+
+        .gc-wx small {
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+
+        /* ---------- График по култури ---------- */
+        .gc-crops {
+            margin: 14px 0 4px;
+            background: var(--bg-input);
+            border: 1px solid var(--border-glass);
+            border-radius: var(--radius-md);
+        }
+
+        .gc-crops summary {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 12px 14px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            list-style: none;
+        }
+
+        .gc-crops summary::-webkit-details-marker {
+            display: none;
+        }
+
+        .gc-crops summary em {
+            margin-left: auto;
+            font-style: normal;
+            font-size: 12px;
+            font-weight: 500;
+            color: var(--text-faint);
+        }
+
+        .gc-crops ul {
+            margin: 0;
+            padding: 0 10px 10px;
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .gc-cr {
+            display: flex;
+            gap: 10px;
+            align-items: flex-start;
+            padding: 10px 12px;
+            background: var(--bg-card);
+            border: 1px solid var(--border-glass);
+            border-radius: var(--radius-md);
+        }
+
+        .gc-cr.is-done,
+        .gc-cr.is-dormant {
+            opacity: .62;
+        }
+
+        .gc-cr-ico {
+            flex: none;
+            display: grid;
+            place-items: center;
+            width: 30px;
+            height: 30px;
+        }
+
+        .gc-cr-main {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .gc-cr-top {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .gc-cr-top b {
+            font-size: 14px;
+        }
+
+        .gc-cr-main small {
+            display: block;
+            margin-top: 2px;
+            font-size: 12.5px;
+            line-height: 1.5;
+            color: var(--text-muted);
+        }
+
+        .gc-chip {
+            display: inline-block;
+            padding: 2px 9px;
+            border-radius: 999px;
+            font-size: 11px;
+            font-weight: 600;
+            line-height: 1.5;
+            color: var(--text-muted);
+            background: color-mix(in srgb, var(--text-muted) 14%, transparent);
+        }
+
+        .gc-chip.st-growing,
+        .gc-chip.st-care {
+            color: var(--pl-care);
+            background: color-mix(in srgb, var(--pl-care) 16%, transparent);
+        }
+
+        .gc-chip.st-harvest,
+        .gc-chip.st-bloom {
+            color: var(--pl-harvest);
+            background: color-mix(in srgb, var(--pl-harvest) 16%, transparent);
+        }
+
+        .gc-chip.st-upcoming {
+            color: var(--pl-feed);
+            background: color-mix(in srgb, var(--pl-feed) 16%, transparent);
+        }
+
+        .gc-crop .gc-chip {
+            margin-left: 2px;
+        }
+
+        .gc-crop .gc-chip + small {
+            margin-left: auto;
+        }
+
+        .gc-empty {
+            margin: 14px 0 0;
+            font-size: 14px;
+            line-height: 1.6;
+            color: var(--text-muted);
+        }
+
+        .gc-group {
+            margin-top: 16px;
+            padding-top: 14px;
+            border-top: 1px solid var(--border-glass);
+        }
+
+        .gc-crop {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            margin-bottom: 10px;
+        }
+
+        .gc-crop b {
+            font-size: 14.5px;
+        }
+
+        .gc-crop small {
+            margin-left: auto;
+            font-size: 12px;
+            color: var(--text-faint);
+        }
+
+        .gc-group ul {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            margin: 0;
+            padding: 0;
+            list-style: none;
+        }
+
+        .gc-task {
+            display: flex;
+            align-items: flex-start;
+            gap: 11px;
+            padding: 11px 12px;
+            background: var(--bg-card);
+            border: 1px solid var(--border-glass);
+            border-radius: var(--radius-md);
+        }
+
+        .gc-ico {
+            flex: none;
+            display: grid;
+            place-items: center;
+            width: 30px;
+            height: 30px;
+            border-radius: 10px;
+            color: var(--tc);
+            background: color-mix(in srgb, var(--tc) 15%, transparent);
+        }
+
+        .gc-txt {
+            flex: 1;
+            min-width: 0;
+            font-size: 14px;
+            line-height: 1.5;
+            color: var(--text-main);
+        }
+
+        .gc-txt small {
+            display: block;
+            margin-bottom: 1px;
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--tc);
+        }
+
+        .gc-ai {
+            flex: none;
+            padding: 1px 8px;
+            border: 1px solid var(--border-strong);
+            border-radius: var(--radius-pill);
+            font-size: 10.5px;
+            font-weight: 700;
+            color: var(--text-muted);
+        }
+
+        .t-water {
+            --tc: var(--pl-water);
+        }
+
+        .t-feed {
+            --tc: var(--pl-feed);
+        }
+
+        .t-care {
+            --tc: var(--pl-care);
+        }
+
+        .t-harvest {
+            --tc: var(--pl-harvest);
+        }
+
+        .t-weather {
+            --tc: var(--pl-weather);
+        }
+
+        /* ---- Прикачени снимки и плъзгане (drag & drop) в чата ---- */
+        .ai-attach-strip {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 7px 10px;
+            margin: 0 10px 6px;
+            background: var(--bg-card);
+            border: 1px solid var(--border-glass);
+            border-radius: var(--ui-r-md);
+        }
+
+        .ai-attach-thumbs {
+            display: flex;
+            gap: 6px;
+            flex: none;
+        }
+
+        .ai-attach-thumb {
+            position: relative;
+            width: 44px;
+            height: 44px;
+            flex: none;
+            border-radius: 10px;
+            overflow: visible;
+        }
+
+        .ai-attach-thumb img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 10px;
+            display: block;
+        }
+
+        .ai-attach-thumb button {
+            position: absolute;
+            top: -6px;
+            right: -6px;
+            width: 18px;
+            height: 18px;
+            padding: 0;
+            display: grid;
+            place-items: center;
+            border: 0;
+            border-radius: 50%;
+            background: var(--text-main);
+            color: var(--bg-main);
+            font-size: 12px;
+            line-height: 1;
+            cursor: pointer;
+        }
+
+        .ai-attach-name {
+            flex: 1;
+            min-width: 0;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+
+        .ai-attach-clear {
+            background: transparent;
+            border: 0;
+            padding: 2px 6px;
+            display: grid;
+            place-items: center;
+            color: var(--accent-danger, #ef4444);
+            cursor: pointer;
+        }
+
+        .ai-drop-overlay {
+            position: absolute;
+            inset: 0;
+            z-index: 60;
+            display: grid;
+            place-items: center;
+            padding: 24px;
+            text-align: center;
+            pointer-events: none;
+            border: 2px dashed var(--accent);
+            border-radius: inherit;
+            background: rgba(var(--accent-rgb), .14);
+            -webkit-backdrop-filter: blur(4px);
+            backdrop-filter: blur(4px);
+            color: var(--text-main);
+            font-weight: 600;
+            line-height: 1.5;
+        }
+
+        .ai-drop-overlay[hidden] {
+            display: none;
+        }
+
+        .ai-drop-overlay small {
+            display: block;
+            margin-top: 4px;
+            font-weight: 400;
+            color: var(--text-muted);
+        }
+
+        /* ---- Избор и препоръка при засаждане ---- */
+        .custom-option-period {
+            display: block;
+            max-width: 280px;
+            margin-top: 1px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+            font-size: 11px;
+            color: var(--accent);
+        }
+
+        .custom-option-now {
+            flex: none;
+            margin-left: auto;
+            padding: 2px 9px;
+            border-radius: var(--ui-r-pill, 999px);
+            background: rgba(var(--accent-rgb), .14);
+            color: var(--accent);
+            font-size: 11px;
+            font-weight: 700;
+        }
+
+        .custom-option-now+.custom-option-arrow {
+            margin-left: 8px;
+        }
+
+        .cat-filter-now {
+            border-color: rgba(var(--accent-rgb), .45);
+        }
+
+        .plant-top {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-bottom: 6px;
+        }
+
+        .plant-season,
+        .plant-now {
+            padding: 2px 10px;
+            border-radius: 999px;
+            font-size: 11.5px;
+            font-weight: 700;
+            border: 1px solid rgba(var(--accent-rgb), .35);
+            color: var(--accent);
+        }
+
+        .plant-now.is-ok {
+            background: rgba(var(--accent-rgb), .14);
+        }
+
+        .plant-now.is-no {
+            border-color: var(--accent-danger);
+            color: var(--accent-danger);
+        }
+
+        .plant-how,
+        .plant-variants {
+            margin-top: 10px;
+            padding-top: 9px;
+            border-top: 1px solid var(--border-glass);
+        }
+
+        .plant-how dl {
+            display: grid;
+            grid-template-columns: auto 1fr;
+            gap: 3px 12px;
+            margin: 6px 0 0;
+        }
+
+        .plant-how dt {
+            color: var(--text-muted);
+        }
+
+        .plant-how dd {
+            margin: 0;
+        }
+
+        .plant-how p {
+            margin: 7px 0 0;
+            color: var(--text-muted);
+        }
+
+        .plant-variants>div {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-top: 7px;
+        }
+
+        .plant-chip {
+            display: inline-flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 1px;
+            padding: 6px 11px;
+            border: 1px solid var(--border-glass);
+            border-radius: 12px;
+            background: var(--bg-input);
+            color: var(--text-main);
+            font: inherit;
+            text-align: left;
+            cursor: pointer;
+            transition: border-color .2s, transform .2s;
+        }
+
+        .plant-chip:hover {
+            border-color: var(--accent);
+            transform: translateY(-1px);
+        }
+
+        .plant-chip b {
+            font-size: 12.5px;
+        }
+
+        .plant-chip i {
+            font-style: normal;
+            font-size: 11px;
+            color: var(--text-muted);
+        }
+
+        .plant-chip.is-fit {
+            border-color: rgba(var(--accent-rgb), .55);
+            background: rgba(var(--accent-rgb), .1);
+        }
+
+        .plant-chip.is-fit i {
+            color: var(--accent);
+        }
+
+        /* ---- Разположение на календара ----
+           main  – под „Добави нова култура“ (лява колона): широк вид – месечна мрежа вляво, задачите на деня вдясно;
+           side  – под 7-дневната прогноза (дясна колона), докато е отворена култура: компактен вид в една колона.
+           Видът се определя от ШИРИНАТА на панела (container query), местоположението – от скрипта по-долу. */
+        .garden-calendar {
+            container-type: inline-size;
+            container-name: gcal;
+        }
+
+        .garden-calendar.is-moving {
+            animation: gcSettle .45s var(--ui-ease, ease) both;
+        }
+
+        @keyframes gcSettle {
+            from {
+                opacity: 0;
+                transform: translateY(14px);
+            }
+
+            to {
+                opacity: 1;
+                transform: none;
+            }
+        }
+
+        @container gcal (min-width: 680px) {
+            .gc-layout {
+                display: grid;
+                grid-template-columns: minmax(300px, .95fr) minmax(0, 1.05fr);
+                column-gap: 32px;
+                align-items: start;
+            }
+
+            .gc-layout>.gc-summary,
+            .gc-layout>.gc-top,
+            .gc-layout>.gc-meta,
+            .gc-layout>.gc-crops {
+                grid-column: 1 / -1;
+            }
+
+            .gc-layout>.gc-nav,
+            .gc-layout>.gc-grid,
+            .gc-layout>.gc-legend {
+                grid-column: 1;
+            }
+
+            .gc-layout>.gc-day {
+                grid-column: 2;
+                grid-row: 5 / span 3;
+                margin-top: 0;
+                align-self: stretch;
+                max-height: 760px;
+                overflow-y: auto;
+            }
+
+            .gc-layout .gc-cell {
+                min-height: 62px;
+            }
+
+            .gc-layout .gc-num {
+                font-size: 15px;
+            }
+
+            .gc-layout .gc-dots i {
+                width: 7px;
+                height: 7px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .garden-calendar {
+                padding: 22px 14px 18px;
+            }
+
+            .gc-cell {
+                min-height: 46px;
+            }
+
+            .gc-day {
+                padding: 14px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+
+            .wo-skel i,
+            .gc-status.is-busy svg {
+                animation: none;
+            }
+
+            .wo-refresh,
+            .gc-refresh,
+            .gc-cell {
                 transition: none;
             }
         }
@@ -1350,7 +2481,10 @@
         }
 
         .ai-chat-history-new {
-            padding: 8px;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 8px 10px;
             color: var(--text-main);
             background: var(--bg-card);
             border: 1px solid var(--border-glass);
@@ -1358,6 +2492,25 @@
             font: inherit;
             font-size: 12px;
             cursor: pointer;
+            transition: background .18s ease, border-color .18s ease, color .18s ease;
+        }
+
+        .ai-chat-history-new svg {
+            display: block;
+            width: 16px;
+            height: 16px;
+            flex-shrink: 0;
+        }
+
+        .ai-chat-history-new:hover {
+            background: var(--bg-card-hover);
+            border-color: var(--border-strong);
+            color: var(--accent);
+        }
+
+        .ai-chat-history-new:focus-visible {
+            outline: 2px solid var(--accent);
+            outline-offset: 2px;
         }
 
         .ai-chat-history-list {
@@ -1832,6 +2985,36 @@
         #ai-chat-widget .ai-msg > .ai-reply-block + .ai-reply-block { margin-top: 6px; }
         #ai-chat-widget .ai-msg > ul.ai-reply-block,
         #ai-chat-widget .ai-msg > ol.ai-reply-block { margin-bottom: 0; padding-left: 1.15em; }
+
+        /* ===== Дневно резюме в календара ===== */
+        .gc-summary { grid-column: 1 / -1; margin: 0 0 14px; padding: 11px 14px; border-radius: 12px; font-size: 13.5px; line-height: 1.45; color: var(--text-main);
+            background: rgba(var(--accent-rgb), .09); border: 1px solid rgba(var(--accent-rgb), .22); }
+        .gc-summary b { color: var(--accent); font-weight: 600; }
+
+        /* ===== Бележки ===== */
+        .notes-panel { padding: 24px 24px 22px; }
+        .notes-panel h3 { display: flex; align-items: center; gap: 10px; margin: 0 0 14px; }
+        .notes-panel h3 .heading-ico { width: 22px; height: 22px; flex: none; color: var(--accent); }
+        .notes-form { display: flex; flex-direction: column; gap: 8px; }
+        .notes-form textarea { width: 100%; min-height: 64px; max-height: 180px; resize: vertical; box-sizing: border-box; padding: 10px 12px; border-radius: 12px;
+            border: 1px solid var(--border-glass); background: var(--bg-main); color: var(--text-main); font: inherit; font-size: 13.5px; line-height: 1.45; }
+        .notes-form textarea:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px rgba(var(--accent-rgb), .15); }
+        .notes-actions { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+        .notes-actions small { color: var(--text-muted); font-size: 11.5px; }
+        .notes-save { height: 34px; padding: 0 16px; font-size: 12.5px; }
+        .notes-list { list-style: none; margin: 14px 0 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+        .note-item { position: relative; padding: 10px 34px 10px 12px; border-radius: 12px; background: rgba(var(--accent-rgb), .06); border: 1px solid var(--border-glass); font-size: 13px; line-height: 1.45; }
+        .note-item time { display: block; margin-top: 3px; font-size: 11px; color: var(--text-muted); }
+        .note-item p { margin: 0; white-space: pre-wrap; word-break: break-word; }
+        .note-del { position: absolute; top: 6px; right: 6px; width: 24px; height: 24px; border: 0; border-radius: 50%; background: transparent; color: var(--text-muted); cursor: pointer; font-size: 16px; line-height: 1; }
+        .note-del:hover { background: rgba(var(--accent-rgb), .14); color: var(--accent-danger, #b23b3b); }
+        .notes-empty { margin: 12px 0 0; font-size: 12.5px; color: var(--text-muted); }
+        .crop-params-extra { grid-column: 1 / -1; margin-top: 6px; padding: 18px 20px 20px; border-radius: 16px; border: 1px solid var(--border-glass); background: rgba(var(--accent-rgb), .05); }
+        .crop-params-sub { margin: 0; font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--text-main, inherit); }
+        .crop-params-hint { margin: 4px 0 16px; font-size: 12.5px; color: var(--text-muted); }
+        .crop-params-extra-grid > .crop-param-field { grid-column: auto !important; min-width: 0; }
+        .crop-params-extra-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 20px; }
+        @media (max-width: 560px) { .crop-params-extra-grid { grid-template-columns: 1fr; } }
     </style>
 </head>
 
@@ -1945,7 +3128,7 @@
                                     <polygon
                                         points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2">
                                     </polygon>
-                                </svg>Допълнителни детайли (разсад, сорт, среда)</span>
+                                </svg>Допълнителни детайли (площ, кг, сорт, среда)</span>
                             <span id="ai-params-chevron">▾</span>
                         </button>
                         <span style="font-size: 11px; color: var(--text-muted);">По избор</span>
@@ -1969,7 +3152,7 @@
                         </div>
                         <div class="add-crop-field">
                             <label for="new-crop-variety">Сорт / Хибрид</label>
-                            <input type="text" id="new-crop-variety" placeholder="напр. Куртовска капия, Ранен..."
+                            <input type="text" id="new-crop-variety" placeholder="Въведете сорт"
                                 autocomplete="off">
                         </div>
                         <div class="add-crop-field">
@@ -1981,9 +3164,33 @@
                                 <option value="substrate">Торфен субстрат / Обогатена</option>
                             </select>
                         </div>
+                        <div class="add-crop-field">
+                            <label for="new-crop-area">Засадена площ (м²)</label>
+                            <input type="number" id="new-crop-area" min="0" step="0.1" inputmode="decimal" placeholder="Въведете м²">
+                        </div>
+                        <div class="add-crop-field">
+                            <label for="new-crop-plants">Брой растения</label>
+                            <input type="number" id="new-crop-plants" min="0" step="1" inputmode="numeric" placeholder="Въведете брой">
+                        </div>
+                        <div class="add-crop-field">
+                            <label for="new-crop-kg">Целева реколта (кг)</label>
+                            <input type="number" id="new-crop-kg" min="0" step="0.5" inputmode="decimal" placeholder="Въведете кг">
+                        </div>
+                        <div class="add-crop-field">
+                            <label for="new-crop-irrigation">Начин на поливане</label>
+                            <select id="new-crop-irrigation">
+                                <option value="hand">На ръка / маркуч</option>
+                                <option value="drip">Капково</option>
+                                <option value="sprinkler">Дъждуване</option>
+                                <option value="rain">Само от дъжд</option>
+                            </select>
+                        </div>
                     </div>
                 </form>
             </div>
+
+            <!-- Календар на грижите: под „Добави нова култура“; при отворена култура се мести под 7-дневната прогноза -->
+            <div class="dash-panel garden-calendar" id="garden-calendar" data-place="main" hidden></div>
 
             <div id="crop-details" class="crop-details">
                 <button id="close-crop-details" class="close-crop-details" aria-label="Затвори"><svg viewBox="0 0 24 24"
@@ -2088,7 +3295,7 @@
                             </div>
                             <div class="crop-param-field">
                                 <label for="crop-details-variety">Сорт / хибрид</label>
-                                <input type="text" id="crop-details-variety" placeholder="напр. Куртовска капия">
+                                <input type="text" id="crop-details-variety" placeholder="Въведете сорт">
                             </div>
                             <div class="crop-param-field">
                                 <label for="crop-details-method">Начин на засаждане</label>
@@ -2113,6 +3320,33 @@
                                     <option value="clay">Глинеста</option>
                                     <option value="substrate">Торфен субстрат</option>
                                 </select>
+                            </div>
+                            <div class="crop-params-extra">
+                                <p class="crop-params-sub">За по-точни съвети</p>
+                                <p class="crop-params-hint">По избор – попълнете данните, за да получавате по-прецизни препоръки.</p>
+                                <div class="crop-params-extra-grid">
+                            <div class="crop-param-field">
+                                <label for="crop-details-area">Засадена площ (м²)</label>
+                                <input type="number" id="crop-details-area" min="0" step="0.1" inputmode="decimal" placeholder="Въведете м²">
+                            </div>
+                            <div class="crop-param-field">
+                                <label for="crop-details-plants">Брой растения</label>
+                                <input type="number" id="crop-details-plants" min="0" step="1" inputmode="numeric" placeholder="Въведете брой">
+                            </div>
+                            <div class="crop-param-field">
+                                <label for="crop-details-kg">Целева реколта (кг)</label>
+                                <input type="number" id="crop-details-kg" min="0" step="0.5" inputmode="decimal" placeholder="Въведете кг">
+                            </div>
+                            <div class="crop-param-field">
+                                <label for="crop-details-irrigation">Начин на поливане</label>
+                                <select id="crop-details-irrigation">
+                                    <option value="hand">На ръка / маркуч</option>
+                                    <option value="drip">Капково</option>
+                                    <option value="sprinkler">Дъждуване</option>
+                                    <option value="rain">Само от дъжд</option>
+                                </select>
+                            </div>
+                                </div>
                             </div>
                         </div>
                         <div class="crop-params-actions">
@@ -2182,28 +3416,22 @@
                         </svg>AgroNav AI анализ</h3>
                     <div id="agro-status" class="agro-status">...</div>
                     <div class="agro-data">
-                        <div><strong><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
-                                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                    <path d="M14 4v10.54a4 4 0 1 1-4 0V4a2 2 0 0 1 4 0Z" />
-                                </svg>Температура</strong><span id="agro-temperature">--°C</span></div>
-                        <div><strong><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
-                                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                    <path
-                                        d="M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5C6 11.1 5 13 5 15a7 7 0 0 0 7 7Z" />
-                                </svg>Влажност</strong><span id="agro-humidity">--%</span></div>
-                        <div><strong><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
-                                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                    <path d="M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242" />
-                                    <path d="M16 14v6" />
-                                    <path d="M8 14v6" />
-                                    <path d="M12 16v6" />
-                                </svg>Валежи</strong><span id="agro-rain">-- mm</span></div>
-                        <div><strong><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
-                                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                    <path d="M17.7 7.7a2.5 2.5 0 1 1 1.8 4.3H2" />
-                                    <path d="M9.6 4.6A2 2 0 1 1 11 8H2" />
-                                    <path d="M12.6 19.4A2 2 0 1 0 14 16H2" />
-                                </svg>Вятър</strong><span id="agro-wind">-- km/h</span></div>
+                        <div class="agro-metric">
+                            <span class="agro-metric-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4v10.54a4 4 0 1 1-4 0V4a2 2 0 0 1 4 0Z" /></svg></span>
+                            <span class="agro-metric-body"><span class="agro-metric-label">Температура</span><span class="agro-metric-value" id="agro-temperature">--°C</span></span>
+                        </div>
+                        <div class="agro-metric">
+                            <span class="agro-metric-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5C6 11.1 5 13 5 15a7 7 0 0 0 7 7Z" /></svg></span>
+                            <span class="agro-metric-body"><span class="agro-metric-label">Влажност</span><span class="agro-metric-value" id="agro-humidity">--%</span></span>
+                        </div>
+                        <div class="agro-metric">
+                            <span class="agro-metric-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242" /><path d="M16 14v6" /><path d="M8 14v6" /><path d="M12 16v6" /></svg></span>
+                            <span class="agro-metric-body"><span class="agro-metric-label">Валежи</span><span class="agro-metric-value" id="agro-rain">-- mm</span></span>
+                        </div>
+                        <div class="agro-metric">
+                            <span class="agro-metric-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.7 7.7a2.5 2.5 0 1 1 1.8 4.3H2" /><path d="M9.6 4.6A2 2 0 1 1 11 8H2" /><path d="M12.6 19.4A2 2 0 1 0 14 16H2" /></svg></span>
+                            <span class="agro-metric-body"><span class="agro-metric-label">Вятър</span><span class="agro-metric-value" id="agro-wind">-- km/h</span></span>
+                        </div>
                     </div>
                     <p id="agro-recommendation-text">...</p>
                 </div>
@@ -2289,6 +3517,7 @@
                     <div><b>-- km/h</b><span>Вятър</span></div>
                     <div><b>-- mm</b><span>Валежи 48ч</span></div>
                 </div>
+                <div class="weather-outlook" id="weather-outlook" hidden></div>
             </div>
 
             <div class="dash-panel">
@@ -2301,6 +3530,17 @@
                     <p style="color: var(--text-muted);">Зареждане...</p>
                 </div>
             </div>
+
+            <div class="dash-panel notes-panel" id="garden-notes">
+                <h3><svg class="heading-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>Бележки</h3>
+                <form class="notes-form" id="notes-form" autocomplete="off">
+                    <textarea id="notes-input" maxlength="600" rows="2" placeholder="Въведете бележка…" aria-label="Нова бележка"></textarea>
+                    <div class="notes-actions"><small id="notes-hint">Максимум 600 знака</small><button type="submit" class="btn-primary notes-save">Запази</button></div>
+                </form>
+                <ul class="notes-list" id="notes-list"></ul>
+                <p class="notes-empty" id="notes-empty">Няма добавени бележки.</p>
+            </div>
+
         </div>
     </div>
 
@@ -2399,25 +3639,21 @@
                             <p>Напиши въпрос или прикачи снимка на растение.</p>
                         </div>
                     </div>
-                    <div id="ai-image-preview-wrap"
-                        style="display: none; align-items: center; gap: 8px; padding: 6px 10px; margin: 0 10px 6px; background: var(--bg-card); border: 1px solid var(--border-glass); border-radius: 9px;">
-                        <img id="ai-image-preview" src="" alt="Избрана снимка"
-                            style="width: 42px; height: 42px; object-fit: cover; border-radius: 6px;">
-                        <span id="ai-image-name"
-                            style="font-size: 12px; color: var(--text-muted); flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;"></span>
-                        <button type="button" id="ai-remove-image-btn" title="Премахни снимката"
-                            style="background: transparent; border: 0; color: var(--accent-danger, #ef4444); cursor: pointer; font-size: 15px; padding: 2px 6px; display: grid; place-items: center;"><svg
-                                viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                                stroke-linecap="round" stroke-linejoin="round" width="16" height="16"
+                    <div id="ai-image-preview-wrap" class="ai-attach-strip" style="display: none;">
+                        <div id="ai-attach-thumbs" class="ai-attach-thumbs"></div>
+                        <span id="ai-image-name" class="ai-attach-name"></span>
+                        <button type="button" id="ai-remove-image-btn" class="ai-attach-clear" title="Премахни всички снимки"
+                            aria-label="Премахни всички снимки"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16"
                                 aria-hidden="true">
                                 <path d="M18 6 6 18M6 6l12 12" />
                             </svg></button>
                     </div>
 
                     <div class="ai-input-area">
-                        <input type="file" id="ai-image-input" accept="image/jpeg,image/png,image/webp" hidden>
-                        <button id="ai-attach-image-btn" type="button" title="Прикачи снимка"
-                            aria-label="Прикачи снимка"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        <input type="file" id="ai-image-input" accept="image/*,.heic,.heif,.avif,.bmp,.tif,.tiff,.jfif,.svg,.gif,.ico" multiple hidden>
+                        <button id="ai-attach-image-btn" type="button" title="Прикачи снимки (или ги плъзни тук)"
+                            aria-label="Прикачи снимки"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
                                 stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="19" height="19"
                                 aria-hidden="true">
                                 <path
@@ -2445,7 +3681,6 @@
     <script src="../crops-data.js"></script>
 	<script src="../offline-db.js"></script>
 	<script>
-    console.log("ТЕСТ: Dashboard.html се зареди успешно!");
 	</script>
 
     <script>
@@ -2551,9 +3786,21 @@
                 filterContainer.appendChild(label);
             });
 
+            if (_hasCal()) {
+                const nowLabel = document.createElement("label");
+                nowLabel.className = "cat-filter-label cat-filter-now";
+                nowLabel.title = "Само култури, които може да засадиш на избраната дата (или днес)";
+                const nowBox = document.createElement("input");
+                nowBox.type = "checkbox";
+                nowBox.dataset.plantable = "1";
+                nowLabel.append(nowBox, " Подходящи за засаждане");
+                filterContainer.prepend(nowLabel);
+            }
+
             filterContainer.addEventListener("change", (e) => {
+                if (e.target.dataset.plantable) { plantableOnly = e.target.checked; renderOptions(); return; }
                 if (e.target.type === "checkbox") {
-                    filterContainer.querySelectorAll("input[type='checkbox']").forEach(cb => {
+                    filterContainer.querySelectorAll("input[type='checkbox']:not([data-plantable])").forEach(cb => {
                         if (cb !== e.target) cb.checked = false;
                     });
                     activeCategory = e.target.checked ? e.target.value : null;
@@ -2564,6 +3811,19 @@
             renderOptions();
         }
 
+        let plantableOnly = false;
+        function selectCropByName(name) {
+            const crop = allCropsData.find(c => c.name === name);
+            if (!crop) return;
+            document.getElementById("new-crop").value = crop.name;
+            const selectedText = document.getElementById("crop-select-placeholder");
+            selectedText.textContent = crop.label;
+            selectedText.classList.add("is-selected");
+            document.getElementById("crop-options-container").classList.remove("open");
+            document.getElementById("crop-select-trigger").setAttribute("aria-expanded", "false");
+            checkDateSuitability();
+        }
+
         function renderOptions() {
             const optionsList = document.getElementById("crop-options-list");
             if (!optionsList || typeof allCropsData === "undefined") return;
@@ -2572,6 +3832,7 @@
                 if (crop.category === "Зърнени и технически" && !isFarm) return false;
                 if (activeCategory && crop.category !== activeCategory) return false;
                 if (searchQuery && !crop.label.toLowerCase().includes(searchQuery.toLowerCase())) return false;
+                if (plantableOnly && _hasCal() && !isPlantingDateOk(crop.name, _refDate())) return false;
                 return true;
             });
 
@@ -2583,7 +3844,12 @@
             }
 
             document.getElementById("crop-options-count").textContent = String(filtered.length);
-            filtered.sort((a, b) => a.label.localeCompare(b.label)).forEach(crop => {
+            /* Свързаните култури стоят заедно (Зеле → Ранно → Късно → Червено …), а не разпръснати по азбука */
+            const fam = new Map();
+            if (typeof cropVariantFamilies !== "undefined") cropVariantFamilies.forEach(f => f.forEach((n, i) => fam.set(n, { head: f[0], i })));
+            const sortKey = c => { const f = fam.get(c.name); return f ? _labelOf(f.head) + "\u0000" + String(f.i).padStart(2, "0") : c.label + "\u0000" + "00"; };
+            const refDate = _refDate();
+            filtered.sort((a, b) => sortKey(a).localeCompare(sortKey(b), "bg")).forEach(crop => {
                 const option = document.createElement("button");
                 option.type = "button";
                 option.className = "custom-option";
@@ -2602,24 +3868,31 @@
                 name.textContent = crop.label;
                 const category = document.createElement("span");
                 category.className = "custom-option-category";
-                category.textContent = crop.category || "Култура";
+                const info = _hasCal() ? getPlantingInfo(crop.name) : null;
+                category.textContent = (crop.category || "Култура") + (info && info.season ? " · " + info.season : "");
                 copy.append(name, category);
+                if (info && info.source === "calendar") {
+                    const per = document.createElement("span");
+                    per.className = "custom-option-period";
+                    per.textContent = formatPlantingPeriod(crop.name);
+                    copy.append(per);
+                }
 
                 const arrow = document.createElement("span");
                 arrow.className = "custom-option-arrow";
                 arrow.setAttribute("aria-hidden", "true");
                 arrow.textContent = "→";
 
-                option.append(icon, copy, arrow);
-                option.addEventListener("click", () => {
-                    document.getElementById("new-crop").value = crop.name;
-                    const selectedText = document.getElementById("crop-select-placeholder");
-                    selectedText.textContent = crop.label;
-                    selectedText.classList.add("is-selected");
-                    document.getElementById("crop-options-container").classList.remove("open");
-                    document.getElementById("crop-select-trigger").setAttribute("aria-expanded", "false");
-                    checkDateSuitability();
-                });
+                option.append(icon, copy);
+                if (_hasCal() && isPlantingDateOk(crop.name, refDate)) {
+                    const now = document.createElement("span");
+                    now.className = "custom-option-now";
+                    now.textContent = "Сега";
+                    now.title = "Подходящо за засаждане " + ((document.getElementById("new-crop-date") || {}).value ? "на избраната дата" : "днес");
+                    option.append(now);
+                }
+                option.append(arrow);
+                option.addEventListener("click", () => selectCropByName(crop.name));
                 optionsList.appendChild(option);
             });
         }
@@ -2699,13 +3972,23 @@
         }
 
         /* --- AI АНАЛИЗ НА ДАТАТА --- */
-        document.getElementById("new-crop-date").addEventListener("change", checkDateSuitability);
+        document.getElementById("new-crop-date").addEventListener("change", () => { checkDateSuitability(); if (plantableOnly) renderOptions(); });
+        ["new-crop-method", "new-crop-environment"].forEach(id => { const el = document.getElementById(id); if (el) el.addEventListener("change", checkDateSuitability); });
 
-        function getCropGuidance(cropName) {
+        /* Насоки за култура. При засаждане от семена (method = "seed") дните до реколта включват и
+           отглеждането на разсад (harvestDaysSeed), иначе – от засаждането на готов разсад. */
+        function getCropGuidance(cropName, method) {
             const key = cropName.toLowerCase().trim();
             const crop = allCropsData.find(item => item.name === key);
             const fallback = crop && cropGrowingGuidance.byCategory[crop.category];
-            return cropGrowingGuidance.byName[key] || fallback || { plantingPeriod: "Според вида и местния климат", harvestDays: 90 };
+            const base = cropGrowingGuidance.byName[key] || fallback || { plantingPeriod: "Според вида и местния климат", harvestDays: 90 };
+            return method === "seed" && base.harvestDaysSeed ? { ...base, harvestDays: base.harvestDaysSeed } : base;
+        }
+        /* Начинът на засаждане на конкретна култура от градината (разсад/семена) */
+        function methodFor(cropName, plantingDate) {
+            const key = String(cropName || "").toLowerCase().trim();
+            const row = (typeof userCrops !== "undefined" ? userCrops : []).find(c => (c.crop_name || c.name || "").toLowerCase().trim() === key && (!plantingDate || c.planting_date === plantingDate));
+            return row ? getCropMeta(row.id, currentGardenId, key).method : "seedling";
         }
 
         function getDateAfterDays(dateString, days) {
@@ -2783,6 +4066,15 @@
             return { watering, fertilizing, care, nextFertilizingDate, nextWaterCheckDate };
         }
 
+        /* Свързани култури от каталога: ранни, късни и зимни сортове на избраната култура */
+        /* Ранни, късни и зимни варианти на избраната култура (семейства от crops-data.js) */
+        const _selMethod = () => (document.getElementById("new-crop-method") || {}).value || "seedling";
+        const _selEnv = () => (document.getElementById("new-crop-environment") || {}).value || "outdoor";
+        const _refDate = () => { const v = (document.getElementById("new-crop-date") || {}).value; return v ? new Date(v + "T00:00:00") : new Date(); };
+        const _hasCal = () => typeof getPlantingInfo === "function";
+        const _labelOf = n => (allCropsData.find(c => c.name === n) || {}).label || n;
+        const _escAttr = t => String(t).replace(/"/g, "&quot;");
+
         function renderPlantingRecommendation() {
             const cropName = document.getElementById("new-crop").value;
             const recommendationEl = document.getElementById("crop-planting-recommendation");
@@ -2791,13 +4083,73 @@
                 recommendationEl.textContent = "";
                 return;
             }
+            const method = _selMethod(), guidance = getCropGuidance(cropName, method), ref = _refDate();
+            const info = _hasCal() ? getPlantingInfo(cropName) : null;
+            const period = _hasCal() ? formatPlantingPeriod(cropName) : guidance.plantingPeriod;
+            const seedNote = method === "seed" && guidance.harvestDaysSeed ? " (от семена – с отглеждане на разсад)" : "";
+            const fitsNow = info ? isPlantingDateOk(cropName, ref) : null;
+            const refText = (document.getElementById("new-crop-date") || {}).value ? "за избраната дата" : "днес";
 
-            const guidance = getCropGuidance(cropName);
+            let how = "";
+            if (info && info.how) {
+                const h = info.how, row = (k, v) => v ? `<dt>${k}</dt><dd>${v}</dd>` : "";
+                how = `<div class="plant-how"><strong>Упътване при засаждане</strong><dl>${row("Начин", h.m)}${row("Дълбочина", h.d)}${row("Разстояние", h.sp)}${row("Условия", h.t)}</dl>${h.tip ? `<p>${h.tip}</p>` : ""}</div>`;
+            }
+            const variants = _hasCal() ? getCropVariants(cropName) : [];
+            const chips = variants.map(n => {
+                const vi = getPlantingInfo(n), ok = isPlantingDateOk(n, ref);
+                return `<button type="button" class="plant-chip${ok ? " is-fit" : ""}" data-pick="${n}" title="${_escAttr(formatPlantingPeriod(n))}"><b>${_labelOf(n)}</b><i>${vi.season || ""}${ok ? " · подходящо " + refText : ""}</i></button>`;
+            }).join("");
+
             recommendationEl.className = "ai-date-analysis date-guidance recommendation";
             recommendationEl.innerHTML = `
-            <span><strong>Период:</strong> ${guidance.plantingPeriod}</span>
-            <span><strong>До реколта:</strong> около ${guidance.harvestDays} дни</span>
-        `;
+                <div class="plant-top">${info && info.season ? `<span class="plant-season">${info.season}</span>` : ""}${fitsNow === null ? "" : `<span class="plant-now ${fitsNow ? "is-ok" : "is-no"}">${fitsNow ? "В периода " + refText : "Извън периода " + refText}</span>`}</div>
+                <span><strong>Кога се засажда:</strong> ${period}</span>
+                <span><strong>До реколта:</strong> около ${guidance.harvestDays} дни${seedNote}</span>
+                ${how}
+                ${chips ? `<div class="plant-variants"><strong>Други сортове и сезони</strong><div>${chips}</div></div>` : ""}`;
+            recommendationEl.querySelectorAll("[data-pick]").forEach(b => b.addEventListener("click", () => selectCropByName(b.dataset.pick)));
+        }
+
+        /* --- Период за засаждане: от текст ("Март–април; май навън") към множество от месеци --- */
+        const BG_MONTHS = ["януари", "февруари", "март", "април", "май", "юни", "юли", "август", "септември", "октомври", "ноември", "декември"];
+        function getPlantingMonths(period) {
+            /* Само частта „кога се засажда“: махаме бележките в скоби и всичко след „реколта/цъфтеж/жътва“ */
+            let text = String(period || "").toLowerCase().replace(/\([^)]*\)/g, " ");
+            text = text.split(/(?:реколта|жътва|цъфт|косидба|първа беритба)/)[0];
+            if (!text.trim() || /целогодишно/.test(text)) return null;
+            const set = new Set();
+            const re = new RegExp("(" + BG_MONTHS.join("|") + ")(?:\\s*[–-]\\s*(" + BG_MONTHS.join("|") + "))?", "g");
+            let m;
+            while ((m = re.exec(text))) {
+                const a = BG_MONTHS.indexOf(m[1]);
+                const b = m[2] ? BG_MONTHS.indexOf(m[2]) : a;
+                for (let i = a; ; i = (i + 1) % 12) { set.add(i); if (i === b) break; }
+            }
+            if (!set.size) {
+                if (/ранна пролет/.test(text)) [1, 2, 3].forEach(i => set.add(i));
+                else if (/пролет/.test(text)) [2, 3, 4].forEach(i => set.add(i));
+                if (/есен/.test(text)) [8, 9, 10].forEach(i => set.add(i));
+            }
+            return set.size ? set : null;
+        }
+        function getNextPlantingDate(months, from) {
+            for (let k = 1; k <= 13; k++) {
+                const d = new Date(from.getFullYear(), from.getMonth() + k, 1);
+                if (months.has(d.getMonth())) return d;
+            }
+            return null;
+        }
+        function getSeasonalAlternatives(cropName, month) {
+            const key = cropName.toLowerCase().trim();
+            const base = key.replace(/^(късни|късен|късна|късно|ранни|ранен|ранна|зимен|зимна|зимно|есенен|есенна|пролетен|пролетна)\s+/, "");
+            return allCropsData.filter(c => {
+                if (c.name === key) return false;
+                const other = c.name.replace(/^(късни|късен|късна|късно|ранни|ранен|ранна|зимен|зимна|зимно|есенен|есенна|пролетен|пролетна)\s+/, "");
+                if (other !== base && !other.includes(base) && !base.includes(other)) return false;
+                const months = getPlantingMonths(getCropGuidance(c.name).plantingPeriod);
+                return months && months.has(month);
+            }).slice(0, 4).map(c => c.label);
         }
 
         function checkDateSuitability() {
@@ -2819,6 +4171,25 @@
             if (selectedDate < today) {
                 feedbackEl.className = "ai-date-analysis";
                 feedbackEl.textContent = "";
+                return;
+            }
+
+            /* Календарен прозорец за засаждане – с дневна точност (crops-data.js); при липса – по месеци */
+            const guide = getCropGuidance(cropName, _selMethod());
+            const useCal = _hasCal();
+            const allowed = useCal ? null : getPlantingMonths(guide.plantingPeriod);
+            const dateOk = useCal ? isPlantingDateOk(cropName, selectedDate) : (!allowed || allowed.has(selectedDate.getMonth()));
+            if (!dateOk) {
+                const next = useCal ? nextPlantingStart(cropName, selectedDate) : getNextPlantingDate(allowed, selectedDate);
+                const dayMonth = selectedDate.toLocaleDateString("bg-BG", { day: "numeric", month: "long" });
+                const alts = useCal
+                    ? getCropVariants(cropName).filter(n => isPlantingDateOk(n, selectedDate)).map(_labelOf)
+                    : getSeasonalAlternatives(cropName, selectedDate.getMonth());
+                let msg = `${dayMonth} е извън препоръчителния период (${useCal ? formatPlantingPeriod(cropName) : guide.plantingPeriod}).`;
+                if (next) msg += ` Следващият започва <b>${next.toLocaleDateString("bg-BG", { day: "numeric", month: "long", year: "numeric" })}</b>`;
+                if (alts.length) msg += ` За тази дата подхождат: <b>${alts.join(", ")}</b>.`;
+                feedbackEl.className = "ai-date-analysis error";
+                feedbackEl.innerHTML = msg;
                 return;
             }
 
@@ -2856,8 +4227,18 @@
                 }
             }
 
+            /* Датата е в периода – показваме очакваната първа реколта и предупреждаваме за риск от слана */
+            const harvestOn = new Date(selectedDate); harvestOn.setDate(harvestOn.getDate() + guide.harvestDays);
+            const harvestText = harvestOn.toLocaleDateString("bg-BG", { day: "numeric", month: "long", year: "numeric" });
+            const frostTender = /домат|краставиц|корнишон|пипер|чушк|камби|патладжан|тиквичк|патисон|тиква|диня|пъпеш|фасул|босилек|царевица|бамя|батат|соя|едамаме/.test(cropName.toLowerCase());
+            const firstFrost = new Date(selectedDate.getFullYear(), 9, 25);
+            if (frostTender && _selEnv() === "outdoor" && harvestOn > firstFrost && selectedDate < firstFrost) {
+                feedbackEl.className = "ai-date-analysis error";
+                feedbackEl.innerHTML = `Датата е в периода, но първата реколта се очаква около <b>${harvestText}</b> – след обичайните първи слани (края на октомври). Засади по-рано или избери ранен сорт.`;
+                return;
+            }
             feedbackEl.className = "ai-date-analysis success";
-            feedbackEl.textContent = "Подходяща дата за засаждане.";
+            feedbackEl.innerHTML = `Подходяща дата за засаждане. Очаквана първа реколта: около <b>${harvestText}</b>`;
         }
 
         /* --- ГРАДИНИ И КУЛТУРИ --- */
@@ -2954,6 +4335,7 @@ if (!navigator.onLine) {
                 if (!activeGarden) return;
 
                 titleEl.textContent = activeGarden.name;
+                try { localStorage.setItem("agronav_active_garden", JSON.stringify({ id: activeGarden.id, name: activeGarden.name, city: activeGarden.city || "" })); } catch (e) { }
                 subtitleEl.textContent = `Населено място: ${activeGarden.city || 'не е въведено'}`;
 
                 if (dropdownMenu) {
@@ -3182,7 +4564,8 @@ if (!navigator.onLine) {
                         variety: item.variety || "",
                         method: item.method || "seedling",
                         environment: item.environment || "outdoor",
-                        soil: item.soil || "standard"
+                        soil: item.soil || "standard",
+                        area: item.area || "", plants: item.plants || "", kg: item.kg || "", irrigation: item.irrigation || "hand"
                     };
                     if (remoteCropId) {
                         saveCropMeta(remoteCropId, meta, targetGardenId, cropKey);
@@ -3231,6 +4614,21 @@ if (!navigator.onLine) {
             { max: Infinity, name: "Узряване", description: "Узряване и прибиране на реколтата." }
         ];
 
+        /* Етапите по подразбиране се мащабират спрямо срока до реколта на културата,
+           за да са верни и за бързи (репички), и за бавни (чесън, дървета) култури. */
+        function getStagesFor(key) {
+            if (baseCropStages[key]) return baseCropStages[key];
+            const days = Math.max(20, (getCropGuidance(key).harvestDays) || 90);
+            const at = f => Math.max(2, Math.round(days * f));
+            return [
+                { max: at(0.12), name: DEFAULT_STAGES[0].name, description: DEFAULT_STAGES[0].description },
+                { max: at(0.40), name: DEFAULT_STAGES[1].name, description: DEFAULT_STAGES[1].description },
+                { max: at(0.65), name: DEFAULT_STAGES[2].name, description: DEFAULT_STAGES[2].description },
+                { max: at(0.90), name: DEFAULT_STAGES[3].name, description: DEFAULT_STAGES[3].description },
+                { max: Infinity, name: DEFAULT_STAGES[4].name, description: DEFAULT_STAGES[4].description }
+            ];
+        }
+
         let cropDates = {}; let userCrops = [];
         let harvestPredictionRequestId = 0;
         const harvestPredictionCache = new Map();
@@ -3262,11 +4660,16 @@ if (!navigator.onLine) {
             return `${prefix}${currentUser?.id || "user"}:${gardenId}:${cropId || cropKey}`;
         }
         function getCropMeta(cropId, gardenId, cropKey) {
-            const defaults = { variety: "", method: "seedling", environment: "outdoor", soil: "standard" };
+            const defaults = { variety: "", method: "seedling", environment: "outdoor", soil: "standard", area: "", plants: "", kg: "", irrigation: "hand" };
             try {
                 const stored = JSON.parse(localStorage.getItem(cropStoreKey(CROP_META_PREFIX, cropId, gardenId, cropKey)));
                 return { ...defaults, ...(stored || {}) };
             } catch { return defaults; }
+        }
+        function readExtraMeta(prefix) {
+            const v = id => (document.querySelector("#" + prefix + "-" + id)?.value || "").trim();
+            const n = x => { const f = parseFloat(String(x).replace(",", ".")); return f > 0 ? String(Math.round(f * 100) / 100) : ""; };
+            return { area: n(v("area")), plants: n(v("plants")), kg: n(v("kg")), irrigation: v("irrigation") || "hand" };
         }
         function saveCropMeta(cropId, meta, gardenId, cropKey) {
             try { localStorage.setItem(cropStoreKey(CROP_META_PREFIX, cropId, gardenId, cropKey), JSON.stringify(meta)); }
@@ -3366,7 +4769,7 @@ if (!navigator.onLine) {
             const location = userGardens.find(g => g.id == currentGardenId)?.city || currentProfile?.location || "не е зададено";
             const prompt = [
                 `Дай кратки практически съвети на български за ${cropKey}, засадена на ${cropDate}.`,
-                `Днес: ${todayString}; място: ${location}; начин: ${meta.method}; среда: ${meta.environment}; почва: ${meta.soil}${meta.variety ? `; сорт: ${meta.variety}` : ""}.`,
+                `Днес: ${todayString}; място: ${location}; начин: ${meta.method}; среда: ${meta.environment}; почва: ${meta.soil}${meta.variety ? `; сорт: ${meta.variety}` : ""}${meta.area ? `; площ: ${meta.area} м²` : ""}${meta.plants ? `; растения: ${meta.plants}` : ""}${meta.kg ? `; цел реколта: ${meta.kg} кг` : ""}${meta.irrigation && meta.irrigation !== "hand" ? `; поливане: ${meta.irrigation}` : ""}.`,
                 "Не измисляй наблюдения. Върни само JSON: {\"watering\":\"\",\"temperature\":\"\",\"fertilizing\":\"\",\"diseases\":\"\",\"care\":\"\",\"min_days\":integer|null,\"max_days\":integer|null}.",
                 "Всяко поле до 160 символа; min_days/max_days са дни от засаждането до реколта."
             ].join(" ");
@@ -3387,6 +4790,7 @@ if (!navigator.onLine) {
                     maxHarvestDays: validRange ? parsed.max_days : null
                 };
                 saveCropAiCache(cropId, cropKey, currentGardenId, data);
+                notifyPlanner("ai-advice");
                 const detailsEl = document.querySelector("#crop-details");
                 if (detailsEl && detailsEl.dataset.cropId == cropId) applyCropAiAdviceToUI(data);
             } catch (error) {
@@ -3418,7 +4822,7 @@ if (!navigator.onLine) {
             const [year, month, day] = plantingDate.split("-").map(Number);
             const harvestDate = new Date(Date.UTC(year, month - 1, day));
             if (isNaN(harvestDate.getTime())) return { text: "Невалидна дата на засаждане.", className: "" };
-            harvestDate.setUTCDate(harvestDate.getUTCDate() + getCropGuidance(cropName).harvestDays);
+            harvestDate.setUTCDate(harvestDate.getUTCDate() + getCropGuidance(cropName, methodFor(cropName, plantingDate)).harvestDays);
 
             const now = new Date();
             const today = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate());
@@ -3503,7 +4907,7 @@ if (!navigator.onLine) {
             }
 
             const crop = allCropsData.find(item => item.name === cropName);
-            const guidance = getCropGuidance(cropName);
+            const guidance = getCropGuidance(cropName, methodFor(cropName, plantingDate));
             const today = new Date();
             const todayString = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, "0")}-${String(today.getDate()).padStart(2, "0")}`;
             const location = currentProfile?.location || userGardens?.find(garden => garden.id == currentGardenId)?.city || "не е зададено";
@@ -3558,7 +4962,7 @@ if (!navigator.onLine) {
 
         function getCropStage(cropName, dateString) {
             const key = cropName.toLowerCase().trim();
-            const stages = baseCropStages[key] || DEFAULT_STAGES;
+            const stages = getStagesFor(key);
             if (!stages) return null;
             const age = getCropAge(dateString);
             if (age === null || age < 0) return null;
@@ -3572,7 +4976,7 @@ if (!navigator.onLine) {
             if (!nameEl || !descEl) return;
 
             const key = cropName.toLowerCase().trim();
-            const stages = baseCropStages[key] || DEFAULT_STAGES;
+            const stages = getStagesFor(key);
             const age = getCropAge(dateString);
             if (!stages || age === null || age < 0) {
                 nameEl.textContent = "Няма данни"; descEl.textContent = "Въведи дата.";
@@ -3655,8 +5059,10 @@ if (!navigator.onLine) {
 
             cleanupStaleAiCaches();
 
+            plannerCropsGarden = currentGardenId;   // списъкът userCrops вече е за ТАЗИ градина
             if (userCrops.length === 0) {
                 cropsList.innerHTML = "<p style='text-align:center; grid-column:1/-1; color:var(--text-muted);'>Няма добавени култури.</p>";
+                notifyPlanner("crops");
                 return;
             }
 
@@ -3716,6 +5122,7 @@ if (!navigator.onLine) {
                 cropCard.appendChild(analyzeButton);
                 cropsList.appendChild(cropCard);
             });
+            notifyPlanner("crops");
         }
 
         function refreshHarvestStatuses() {
@@ -3780,6 +5187,7 @@ if (!navigator.onLine) {
     const method = document.querySelector("#new-crop-method")?.value || "seedling";
     const environment = document.querySelector("#new-crop-environment")?.value || "outdoor";
     const soil = document.querySelector("#new-crop-soil")?.value || "standard";
+    const extra = readExtraMeta("new-crop");
     const cropKey = cropName.toLowerCase().trim();
 
     // Помощна функция за изчистване на формата
@@ -3788,6 +5196,8 @@ if (!navigator.onLine) {
         document.querySelector("#new-crop-date").value = "";
         const varietyInput = document.querySelector("#new-crop-variety");
         if (varietyInput) varietyInput.value = "";
+        ["area", "plants", "kg"].forEach(k => { const el = document.querySelector("#new-crop-" + k); if (el) el.value = ""; });
+        const irr = document.querySelector("#new-crop-irrigation"); if (irr) irr.value = "hand";
         const selectedText = document.getElementById("crop-select-placeholder");
         selectedText.textContent = "Избери култура";
         selectedText.classList.remove("is-selected");
@@ -3817,7 +5227,8 @@ if (!navigator.onLine) {
                 variety,
                 method,
                 environment,
-                soil
+                soil,
+                ...extra
             };
 
             if (window.offlineDB) {
@@ -3827,7 +5238,7 @@ if (!navigator.onLine) {
                 }
             }
 
-            saveCropMeta(tempId, { variety, method, environment, soil }, currentGardenId, cropKey);
+            saveCropMeta(tempId, { variety, method, environment, soil, ...extra }, currentGardenId, cropKey);
             resetCropForm();
             await renderCrops();
 
@@ -3873,7 +5284,7 @@ if (!navigator.onLine) {
     }
 
     const cropId = insertedCrop?.id;
-    saveCropMeta(cropId, { variety, method, environment, soil }, currentGardenId, cropKey);
+    saveCropMeta(cropId, { variety, method, environment, soil, ...extra }, currentGardenId, cropKey);
 
     resetCropForm();
     await renderCrops();
@@ -3915,6 +5326,8 @@ if (!navigator.onLine) {
             if (methodSelect) methodSelect.value = meta.method || "seedling";
             if (envSelect) envSelect.value = meta.environment || "outdoor";
             if (soilSelect) soilSelect.value = meta.soil || "standard";
+            ["area", "plants", "kg"].forEach(k => { const el = document.querySelector("#crop-details-" + k); if (el) el.value = meta[k] || ""; });
+            const irrSel = document.querySelector("#crop-details-irrigation"); if (irrSel) irrSel.value = meta.irrigation || "hand";
 
             document.querySelector("#crop-details-icon").innerHTML = AgroIcons.crop(crop.icon, null);
             document.querySelector("#crop-details-name").textContent = crop.name || capitalizeFirst(cropKey);
@@ -4010,7 +5423,7 @@ if (!navigator.onLine) {
             }
             cropDates[cropKey] = newDate;
 
-            const meta = { variety, method, environment, soil };
+            const meta = { variety, method, environment, soil, ...readExtraMeta("crop-details") };
             saveCropMeta(cropId, meta, currentGardenId, cropKey);
             renderCropMetaTags(meta);
 
@@ -4091,7 +5504,9 @@ if (!navigator.onLine) {
             else if (fRain >= 5) { status = "Очаквани валежи"; recommendation += " Съобрази поливането. Очакват се " + fRain.toFixed(1) + " mm."; }
             else { recommendation += " Продължи да следиш прогнозата."; }
 
-            document.querySelector("#agro-status").textContent = status;
+            const statusEl = document.querySelector("#agro-status");
+            statusEl.textContent = status;
+            statusEl.dataset.level = agroWeather.temperature_2m >= 35 ? "risk" : fRain >= 5 ? "warn" : "ok";
             document.querySelector("#agro-recommendation-text").textContent = recommendation;
         }
 
@@ -4206,6 +5621,7 @@ const list = document.querySelector("#forecast-list"); list.innerHTML = "";
                 }
                 list._fx = { data, nowKey };
                 bindForecastToggle(list);
+                notifyPlanner("weather");
                 const detailsEl = document.querySelector("#crop-details");
                 if (detailsEl && detailsEl.style.display !== "none" && detailsEl.dataset.cropKey) {
                     generateAgroRecommendation(detailsEl.dataset.cropKey);
@@ -4223,6 +5639,30 @@ const list = document.querySelector("#forecast-list"); list.innerHTML = "";
         window.addEventListener("scroll", syncScrollBtn, { passive: true });
         syncScrollBtn();
         scrollBtn.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
+
+        /* =====================================================
+           МОСТ КЪМ ПЛАНЕРА (резюме на времето + календар)
+           Единствената точка, през която модулът чете състоянието на таблото.
+           ===================================================== */
+        let plannerCropsGarden = null;
+        function notifyPlanner(reason) {
+            document.dispatchEvent(new CustomEvent("agronav:planner-refresh", { detail: { reason } }));
+        }
+        window.AgroPlannerBridge = {
+            state: () => ({
+                userId: currentUser?.id || "user",
+                gardenId: currentGardenId,
+                garden: userGardens.find(g => g.id == currentGardenId) || userGardens[0] || null,
+                profileLocation: currentProfile?.location || "",
+                crops: userCrops,
+                cropsLoaded: plannerCropsGarden !== null && plannerCropsGarden == currentGardenId,
+                forecast: agroForecast
+            }),
+            meta: (cropId, cropKey) => getCropMeta(cropId, currentGardenId, cropKey),
+            aiCache: (cropId, cropKey) => getCropAiCache(cropId, cropKey, currentGardenId),
+            guidance: getCropGuidance,
+            ask: askAgroNavAI
+        };
 
         /* =====================================================
            AI ЧАТ
@@ -4243,7 +5683,6 @@ const list = document.querySelector("#forecast-list"); list.innerHTML = "";
         const aiAttachBtn = document.getElementById("ai-attach-image-btn");
         const aiImageInput = document.getElementById("ai-image-input");
         const aiImagePreviewWrap = document.getElementById("ai-image-preview-wrap");
-        const aiImagePreviewImg = document.getElementById("ai-image-preview");
         const aiImagePreviewName = document.getElementById("ai-image-name");
         const aiImageRemoveBtn = document.getElementById("ai-remove-image-btn");
         const aiMessagesArea = document.getElementById("ai-chat-messages");
@@ -4542,80 +5981,221 @@ const list = document.querySelector("#forecast-list"); list.innerHTML = "";
         aiHistoryNewBtn.addEventListener("click", startAiNewChat);
         profileReady.then(restoreAiChats);
 
-        function clearAiSelectedImage() {
-            aiSelectedImage = null;
-            aiImageInput.value = "";
-            aiImagePreviewImg.removeAttribute("src");
-            aiImagePreviewName.textContent = "";
-            aiImagePreviewWrap.style.display = "none";
+        /* =====================================================
+           СНИМКИ В ЧАТА: бутон, плъзгане (drag & drop), поставяне (Ctrl+V)
+           • приема изображения от всякакъв формат, който браузърът може да декодира
+             (JPG, PNG, WebP, GIF, AVIF, BMP, SVG, ICO; HEIC/HEIF/TIFF – само ако браузърът ги декодира);
+           • до 4 снимки наведнъж – подреждат се в един колаж, защото сървърната функция приема едно изображение;
+           • всяка снимка се смалява (до 1600 px), коригира се ориентацията по EXIF и се компресира до JPEG ≤ 2 MB.
+           ===================================================== */
+        const AI_MAX_IMAGES = 4;
+        const AI_IMAGE_EXT = /\.(jpe?g|jfif|png|webp|gif|avif|bmp|tiff?|heic|heif|svg|ico)$/i;
+        const aiAttachThumbs = document.getElementById("ai-attach-thumbs");
+        let aiImageItems = [];   // { name, canvas, thumb }
+
+        const isAiImageFile = file => (file.type && file.type.startsWith("image/")) || AI_IMAGE_EXT.test(file.name || "");
+
+        function aiCanvasFrom(source, w, h, maxSide) {
+            const scale = Math.min(1, maxSide / Math.max(w, h));
+            const canvas = document.createElement("canvas");
+            canvas.width = Math.max(1, Math.round(w * scale));
+            canvas.height = Math.max(1, Math.round(h * scale));
+            const context = canvas.getContext("2d");
+            if (!context) throw new Error("Изображението не може да бъде обработено в този браузър.");
+            context.fillStyle = "#fff";                       // прозрачните PNG/SVG стават на бял фон
+            context.fillRect(0, 0, canvas.width, canvas.height);
+            context.drawImage(source, 0, 0, canvas.width, canvas.height);
+            return canvas;
         }
 
-        async function prepareAiImage(file) {
-            const supportedTypes = ["image/jpeg", "image/png", "image/webp"];
-            if (!supportedTypes.includes(file.type)) {
-                throw new Error("Поддържат се изображения във формат JPG, PNG или WebP.");
+        async function decodeAiImage(file) {
+            if (file.size > 30 * 1024 * 1024) throw new Error(`„${file.name}“ е твърде голям (над 30 MB).`);
+            const isRare = /\.(heic|heif|tiff?)$/i.test(file.name || "") || /heic|heif|tiff/i.test(file.type || "");
+            if (typeof createImageBitmap === "function") {
+                for (const options of [{ imageOrientation: "from-image" }, undefined]) {
+                    try {
+                        const bitmap = await (options ? createImageBitmap(file, options) : createImageBitmap(file));
+                        const canvas = aiCanvasFrom(bitmap, bitmap.width, bitmap.height, 1600);
+                        if (bitmap.close) bitmap.close();
+                        return canvas;
+                    } catch (e) { /* пробваме следващия начин */ }
+                }
             }
-            if (file.size > 15 * 1024 * 1024) {
-                throw new Error("Изображението е твърде голямо. Избери файл до 15 MB.");
-            }
-
-            const imageUrl = URL.createObjectURL(file);
+            const url = URL.createObjectURL(file);
             try {
-                const sourceImage = new Image();
-                await new Promise((resolve, reject) => {
-                    sourceImage.onload = resolve;
-                    sourceImage.onerror = () => reject(new Error("Изображението не може да бъде заредено."));
-                    sourceImage.src = imageUrl;
-                });
+                const image = new Image();
+                await new Promise((resolve, reject) => { image.onload = resolve; image.onerror = () => reject(new Error("decode")); image.src = url; });
+                return aiCanvasFrom(image, image.naturalWidth || 1024, image.naturalHeight || 1024, 1600);
+            } catch (e) {
+                throw new Error(isRare
+                    ? `Форматът на „${file.name}“ (HEIC/HEIF/TIFF) не се поддържа от този браузър. Запази снимката като JPG или PNG (на iPhone: Настройки → Камера → Формати → „Най-съвместим“) и опитай пак.`
+                    : `„${file.name}“ не може да бъде заредено като изображение.`);
+            } finally {
+                URL.revokeObjectURL(url);
+            }
+        }
 
-                const scale = Math.min(1, 1600 / Math.max(sourceImage.naturalWidth, sourceImage.naturalHeight));
-                const canvas = document.createElement("canvas");
-                canvas.width = Math.max(1, Math.round(sourceImage.naturalWidth * scale));
-                canvas.height = Math.max(1, Math.round(sourceImage.naturalHeight * scale));
+        const aiCanvasToBlob = (canvas, quality) => new Promise(resolve => canvas.toBlob(resolve, "image/jpeg", quality));
+
+        async function buildAiComposite() {
+            const n = aiImageItems.length;
+            let canvas;
+            if (n === 1) canvas = aiImageItems[0].canvas;
+            else {
+                const cell = 800, rows = Math.ceil(n / 2), gap = 6;
+                canvas = document.createElement("canvas");
+                canvas.width = 2 * cell;
+                canvas.height = rows * cell;
                 const context = canvas.getContext("2d");
-                if (!context) throw new Error("Изображението не може да бъде обработено в този браузър.");
                 context.fillStyle = "#fff";
                 context.fillRect(0, 0, canvas.width, canvas.height);
-                context.drawImage(sourceImage, 0, 0, canvas.width, canvas.height);
-
-                const compressedImage = await new Promise(resolve => canvas.toBlob(resolve, "image/jpeg", 0.82));
-                if (!compressedImage) throw new Error("Изображението не може да бъде обработено.");
-                if (compressedImage.size > maxAiImageBytes) {
-                    throw new Error("Изображението остава над 2 MB след компресиране. Избери по-малък файл.");
-                }
-
-                const dataUrl = await new Promise((resolve, reject) => {
-                    const reader = new FileReader();
-                    reader.onload = () => resolve(reader.result);
-                    reader.onerror = () => reject(new Error("Изображението не може да бъде прочетено."));
-                    reader.readAsDataURL(compressedImage);
+                aiImageItems.forEach((item, i) => {
+                    const x = (i % 2) * cell, y = Math.floor(i / 2) * cell, box = cell - gap * 2;
+                    const scale = Math.min(box / item.canvas.width, box / item.canvas.height);
+                    const w = item.canvas.width * scale, h = item.canvas.height * scale;
+                    context.drawImage(item.canvas, x + gap + (box - w) / 2, y + gap + (box - h) / 2, w, h);
                 });
-                return {
-                    name: file.name,
-                    mimeType: "image/jpeg",
-                    data: dataUrl.split(",")[1],
-                    dataUrl
-                };
-            } finally {
-                URL.revokeObjectURL(imageUrl);
+                if (n === 2) canvas = aiCanvasFrom(canvas, canvas.width, canvas.height, 1600);   // 2 снимки – един ред
             }
+            // компресиране до ≤ 2 MB: първо качеството, после размерът
+            let work = canvas, quality = 0.82, blob = null;
+            for (let attempt = 0; attempt < 5; attempt++) {
+                blob = await aiCanvasToBlob(work, quality);
+                if (blob && blob.size <= maxAiImageBytes) break;
+                if (attempt < 2) quality -= 0.1;
+                else work = aiCanvasFrom(work, work.width, work.height, Math.round(Math.max(work.width, work.height) * 0.8));
+            }
+            if (!blob || blob.size > maxAiImageBytes) throw new Error("Снимките остават над 2 MB след компресиране. Избери по-малки.");
+            const dataUrl = await new Promise((resolve, reject) => {
+                const reader = new FileReader();
+                reader.onload = () => resolve(reader.result);
+                reader.onerror = () => reject(new Error("Изображението не може да бъде прочетено."));
+                reader.readAsDataURL(blob);
+            });
+            return { name: n === 1 ? aiImageItems[0].name : `${n} снимки`, mimeType: "image/jpeg", data: dataUrl.split(",")[1], dataUrl, count: n };
+        }
+
+        function renderAiAttachStrip() {
+            if (!aiImageItems.length) {
+                aiAttachThumbs.innerHTML = "";
+                aiImagePreviewName.textContent = "";
+                aiImagePreviewWrap.style.display = "none";
+                return;
+            }
+            aiAttachThumbs.innerHTML = aiImageItems.map((item, i) => `<div class="ai-attach-thumb"><img src="${item.thumb}" alt=""><button type="button" data-remove="${i}" aria-label="Премахни снимката">×</button></div>`).join("");
+            aiImagePreviewName.textContent = aiImageItems.length === 1 ? aiImageItems[0].name : `${aiImageItems.length} снимки – изпращат се като колаж`;
+            aiImagePreviewWrap.style.display = "flex";
+        }
+
+        async function rebuildAiSelectedImage() {
+            if (!aiImageItems.length) { aiSelectedImage = null; renderAiAttachStrip(); return; }
+            try {
+                aiSelectedImage = await buildAiComposite();
+            } catch (error) {
+                aiImageItems.pop();                                    // последната добавена снимка е причината
+                appendAiMessage(error instanceof Error ? error.message : "Изображението не може да бъде обработено.", false);
+                aiSelectedImage = aiImageItems.length ? await buildAiComposite().catch(() => null) : null;
+            }
+            renderAiAttachStrip();
+        }
+
+        function clearAiSelectedImage() {
+            aiImageItems = [];
+            aiSelectedImage = null;
+            aiImageInput.value = "";
+            renderAiAttachStrip();
+        }
+
+        async function addAiFiles(fileList) {
+            const files = Array.from(fileList || []);                 // копираме веднага – input.value се изчиства след това
+            if (!files.length || aiSendBtn.disabled) return;
+            const images = files.filter(isAiImageFile), skipped = files.length - images.length;
+            if (skipped) appendAiMessage(skipped === files.length
+                ? "Тук могат да се прикачват само изображения (JPG, PNG, WebP, GIF, AVIF, BMP, SVG; HEIC и TIFF – където браузърът ги поддържа). Документи и други файлове не се поддържат."
+                : `${skipped} файл(а) не са изображения и бяха пропуснати.`, false);
+            const room = AI_MAX_IMAGES - aiImageItems.length;
+            if (images.length && room <= 0) { appendAiMessage(`Вече има ${AI_MAX_IMAGES} прикачени снимки – това е максимумът. Премахни някоя, за да добавиш нова.`, false); return; }
+            if (images.length > room) appendAiMessage(`Може да прикачиш най-много ${AI_MAX_IMAGES} снимки наведнъж – добавих първите ${room}.`, false);
+            let added = 0;
+            for (const file of images.slice(0, room)) {
+                try {
+                    const canvas = await decodeAiImage(file);
+                    const thumb = aiCanvasFrom(canvas, canvas.width, canvas.height, 96).toDataURL("image/jpeg", 0.7);
+                    aiImageItems.push({ name: file.name || "снимка", canvas, thumb });
+                    added++;
+                } catch (error) {
+                    appendAiMessage(error instanceof Error ? error.message : "Изображението не може да бъде обработено.", false);
+                }
+            }
+            if (added) await rebuildAiSelectedImage();
         }
 
         aiAttachBtn.addEventListener("click", () => aiImageInput.click());
-        aiImageInput.addEventListener("change", async () => {
-            const file = aiImageInput.files && aiImageInput.files[0];
-            if (!file) return;
-            try {
-                aiSelectedImage = await prepareAiImage(file);
-                aiImagePreviewImg.src = aiSelectedImage.dataUrl;
-                aiImagePreviewName.textContent = file.name;
-                aiImagePreviewWrap.style.display = "flex";
-            } catch (error) {
-                aiImageInput.value = "";
-                appendAiMessage(error instanceof Error ? error.message : "Изображението не може да бъде обработено.", false);
+        aiImageInput.addEventListener("change", () => { addAiFiles(aiImageInput.files).finally(() => { aiImageInput.value = ""; }); });
+        aiImageRemoveBtn.addEventListener("click", clearAiSelectedImage);
+        aiAttachThumbs.addEventListener("click", async event => {
+            const button = event.target.closest("[data-remove]");
+            if (!button) return;
+            aiImageItems.splice(Number(button.dataset.remove), 1);
+            await rebuildAiSelectedImage();
+        });
+
+        /* Поставяне от клипборда (Ctrl+V / Cmd+V) – напр. снимка от екрана или копирана от друго приложение */
+        aiUserInput.addEventListener("paste", event => {
+            const files = Array.from(event.clipboardData && event.clipboardData.files || []).filter(isAiImageFile);
+            if (!files.length) return;
+            event.preventDefault();
+            addAiFiles(files);
+        });
+
+        /* Плъзгане: файловете могат да се пуснат навсякъде по страницата – чатът се отваря автоматично */
+        const aiDropOverlay = document.createElement("div");
+        aiDropOverlay.className = "ai-drop-overlay";
+        aiDropOverlay.hidden = true;
+        aiDropOverlay.setAttribute("aria-hidden", "true");
+        aiDropOverlay.innerHTML = `<div>Пусни снимките тук<small>JPG, PNG, WebP, GIF, AVIF, BMP, SVG · до ${AI_MAX_IMAGES} наведнъж</small></div>`;
+        aiChatWindow.appendChild(aiDropOverlay);
+        let aiDragDepth = 0;
+        const dragHasFiles = event => !!event.dataTransfer && Array.from(event.dataTransfer.types || []).includes("Files");
+        const dragHasLink = event => !!event.dataTransfer && Array.from(event.dataTransfer.types || []).some(t => t === "text/uri-list");
+        const showAiDrop = on => { aiDropOverlay.hidden = !on; aiChatWindow.classList.toggle("is-dropping", on); };
+        document.addEventListener("dragenter", event => {
+            if (!dragHasFiles(event)) return;
+            event.preventDefault();
+            aiDragDepth++;
+            if (!aiChatWindow.classList.contains("open")) { aiChatWindow.classList.add("open"); updateAiWidgetPlacement(); }
+            showAiDrop(true);
+        });
+        document.addEventListener("dragover", event => {
+            if (dragHasFiles(event) || (dragHasLink(event) && event.target.closest && event.target.closest("#ai-chat-window"))) {
+                event.preventDefault();
+                event.dataTransfer.dropEffect = "copy";
             }
         });
-        aiImageRemoveBtn.addEventListener("click", clearAiSelectedImage);
+        document.addEventListener("dragleave", event => {
+            if (!dragHasFiles(event)) return;
+            aiDragDepth = Math.max(0, aiDragDepth - 1);
+            if (!aiDragDepth || event.relatedTarget === null) { aiDragDepth = 0; showAiDrop(false); }
+        });
+        document.addEventListener("drop", async event => {
+            const overChat = event.target.closest && event.target.closest("#ai-chat-window");
+            if (dragHasFiles(event)) {
+                event.preventDefault();
+                aiDragDepth = 0; showAiDrop(false);
+                addAiFiles(event.dataTransfer.files);
+            } else if (dragHasLink(event) && overChat) {       // снимка, влачена от друг сайт
+                event.preventDefault();
+                const url = (event.dataTransfer.getData("text/uri-list") || "").split("\n")[0].trim();
+                try {
+                    const response = await fetch(url);
+                    const blob = await response.blob();
+                    addAiFiles([new File([blob], url.split("/").pop().split("?")[0] || "снимка", { type: blob.type })]);
+                } catch (e) {
+                    appendAiMessage("Не успях да взема снимката от другия сайт. Запази я на компютъра си и я плъзни като файл.", false);
+                }
+            }
+        });
+        window.addEventListener("dragend", () => { aiDragDepth = 0; showAiDrop(false); });
 
         function escapeAiHtml(text) {
             return text.replace(/[&<>"']/g, character => ({
@@ -4813,45 +6393,58 @@ const list = document.querySelector("#forecast-list"); list.innerHTML = "";
             return lines.length ? lines.join("\n") : "Няма налични външни показатели за момента.";
         }
 
+        /* Лимитът на сървърната функция ask-ai е 1000 знака. Ако го вдигнеш там, вдигни и тук –
+           контекстът за градината се мащабира автоматично. */
+        const AI_PROMPT_LIMIT = 1000;
+
         function buildAiConversationPrompt(question) {
-            const runtimeContext = buildAiRuntimeContext().slice(0, 450);
+            const limit = AI_PROMPT_LIMIT;
             const chat = aiSavedChats.find(item => item.id === aiActiveChatId);
             const history = chat ? chat.messages : [];
             const continuation = history.some(message => message.role === "assistant");
-            let guidance = continuation ? "Продължи директно, без нов поздрав или общ увод.\n" : "";
+            // кратък профил (име, локация) – останалото е в „градинския контекст“ по-долу
+            const runtimeContext = buildAiRuntimeContext().split("\n").slice(0, 2).join("\n").slice(0, Math.round(limit * 0.12));
+            const focusKey = document.querySelector("#crop-details")?.dataset?.cropKey || "";
+            let digest = "";
+            try {
+                const calWanted = !!(window.GardenPlanner && window.GardenPlanner.wantsCalendar && window.GardenPlanner.wantsCalendar(question));
+                const share = calWanted ? 0.58 : (continuation ? 0.3 : 0.38);
+                digest = (window.GardenPlanner && window.GardenPlanner.digest) ? window.GardenPlanner.digest(question, Math.round(limit * share), focusKey) : "";
+            } catch (e) { console.warn("Контекст за AI:", e); }
+            const guard = continuation ? "Това е продължение на текущия разговор: отговори директно по същество. НЕ започвай със „Здравей“ или друг поздрав и не се представяй.\n" : "";
             const questionLine = `Въпрос: ${question}`;
-            const prefix = "Предишен разговор:\n";
-            const runtimeBlock = `Текущи показатели:\n${runtimeContext}\n`;
-            let remaining = 1000 - questionLine.length - guidance.length - prefix.length - runtimeBlock.length - 5;
-            if (remaining < 0 && guidance) {
-                remaining += guidance.length;
-                guidance = "";
-            }
+            const prefix = "Последно в разговора:\n";
+            const runtimeBlock = `Текущи показатели:\n${runtimeContext}\n` + (digest ? `Градина (ползвай тихо, само ако подобрява отговора; не я преразказвай):\n${digest}\n` : "");
+            let remaining = limit - questionLine.length - guard.length - prefix.length - runtimeBlock.length - 6;
 
+            /* Само последните няколко реплики, в сбит вид: без поздрав в началото на отговорите (за да не го „имитира“ моделът),
+               без форматиране и с кратък лимит – така заявката не расте с всяко съобщение и отговорът не се забавя. */
+            const clean = (text, max) => {
+                let t = String(text || "").replace(/[*_#`>|]/g, " ").replace(/\s+/g, " ").trim();
+                t = t.replace(/^(здравей(те)?|здрасти|привет|добър ден|добро утро|добър вечер)\s*[!,.:\-–—]*\s*/i, "");
+                t = t.replace(/^(аз съм agronav ai[^.!]*[.!]\s*)/i, "");
+                return t.length > max ? t.slice(0, max - 1).trimEnd() + "…" : t;
+            };
             const contextLines = [];
-            for (let i = history.length - 1; i >= 0 && remaining > 12; i--) {
-                const item = history[i];
+            const recent = history.slice(-4);
+            for (let i = recent.length - 1; i >= 0 && remaining > 20; i--) {
+                const item = recent[i];
                 const label = item.role === "user" ? "Потребител: " : "Асистент: ";
-                const lineBudget = remaining - label.length - 1;
-                if (lineBudget <= 1) break;
-                const content = item.content.length > lineBudget
-                    ? `…${item.content.slice(-(lineBudget - 1))}`
-                    : item.content;
+                const content = clean(item.content, item.role === "user" ? 150 : 180).slice(0, Math.max(0, remaining - label.length - 1));
+                if (!content) continue;
                 const line = `${label}${content}`;
                 contextLines.unshift(line);
                 remaining -= line.length + 1;
             }
 
-            const header = `${guidance}${runtimeBlock}`;
             const prompt = contextLines.length
-                ? `${header}${prefix}${contextLines.join("\n")}\n${questionLine}`
-                : `${header}${questionLine}`;
-            return prompt.length > 1000 ? questionLine.slice(0, 1000) : prompt;
+                ? `${runtimeBlock}${prefix}${contextLines.join("\n")}\n${guard}${questionLine}`
+                : `${guard}${runtimeBlock}${questionLine}`;
+            return prompt.length > limit ? `${guard}${questionLine}`.slice(0, limit) : prompt;
         }
 
-        async function askAgroNavAI(question, image) {
-            const body = { question };
-            if (image) body.image = { mimeType: image.mimeType, data: image.data }; // сървърната функция трябва да го поддържа
+        /* Едно извикване на сървърната функция; връща текста на отговора или хвърля грешка със съобщението от сървъра */
+        async function invokeAskAi(body) {
             const { data, error } = await supabaseClient.functions.invoke("ask-ai", { body });
             if (error) {
                 const response = error.context;
@@ -4870,6 +6463,74 @@ const list = document.querySelector("#forecast-list"); list.innerHTML = "";
             return data.reply;
         }
 
+        /* Снимката се праща във форма, която сървърната функция ask-ai приема. Основната е { mimeType, data: base64 };
+           ако сървърът я отхвърли като „невалиден формат“, опитваме другите разумни форми (и без допълнителния
+           `context`) и запомняме работещата комбинация – следващите снимки тръгват директно с нея. */
+        const AI_IMAGE_SHAPES = {
+            obj: img => ({ image: { mimeType: img.mimeType, data: img.data } }),
+            snake: img => ({ image: { mime_type: img.mimeType, data: img.data } }),
+            b64: img => ({ image: { mimeType: img.mimeType, base64: img.data } }),
+            inline: img => ({ image: { inlineData: { mimeType: img.mimeType, data: img.data } } }),
+            dataurl: img => ({ image: img.dataUrl }),
+            objdataurl: img => ({ image: { mimeType: img.mimeType, data: img.dataUrl } }),
+            plain: img => ({ image: img.data, imageMimeType: img.mimeType, mimeType: img.mimeType }),
+            flat: img => ({ imageBase64: img.data, imageMimeType: img.mimeType }),
+            arr: img => ({ images: [{ mimeType: img.mimeType, data: img.data }] })
+        };
+        /* Умалена версия (до 1024 px, качество 0.7) – ако сървърът отхвърля заради размер */
+        async function shrinkAiImage(img) {
+            const el = new Image();
+            await new Promise((res, rej) => { el.onload = res; el.onerror = rej; el.src = img.dataUrl; });
+            const k = Math.min(1, 1024 / Math.max(el.naturalWidth, el.naturalHeight));
+            const c = document.createElement("canvas");
+            c.width = Math.max(1, Math.round(el.naturalWidth * k)); c.height = Math.max(1, Math.round(el.naturalHeight * k));
+            const g = c.getContext("2d"); g.fillStyle = "#fff"; g.fillRect(0, 0, c.width, c.height); g.drawImage(el, 0, 0, c.width, c.height);
+            const dataUrl = c.toDataURL("image/jpeg", 0.7);
+            return { ...img, dataUrl, data: dataUrl.split(",")[1], mimeType: "image/jpeg" };
+        }
+        const AI_IMAGE_PREF_KEY = "agronav-ai-image-shape";
+        const isAiImageFormatError = error => /формат на снимката|снимка|снимки|invalid image|image (format|type)/i.test(error instanceof Error ? error.message : String(error));
+
+        async function askAgroNavAI(question, image, extra) {
+            const body = { question };
+            // Разширен контекст (календар, графици) – ползва се, ако сървърната функция го приема; иначе се игнорира
+            const skipCtx = extra && extra.continuation && !(window.GardenPlanner && window.GardenPlanner.wantsCalendar && window.GardenPlanner.wantsCalendar(extra.rawQuestion));   // при продължение голямият контекст се праща само ако въпросът е за календара
+            if (extra && extra.rawQuestion && !skipCtx && window.GardenPlanner && window.GardenPlanner.fullContext) {
+                try { const ctx = window.GardenPlanner.fullContext(extra.rawQuestion); if (ctx) body.context = ctx; } catch (e) { console.warn("Контекст за AI:", e); }
+            }
+            if (!image) return invokeAskAi(body);
+
+            let pref = null;
+            try { pref = JSON.parse(localStorage.getItem(AI_IMAGE_PREF_KEY)); } catch (e) { /* няма запомнена форма */ }
+            const attempts = [];
+            const add = (shape, withContext, small) => { if (!attempts.some(a => a.shape === shape && a.withContext === withContext && !!a.small === !!small)) attempts.push({ shape, withContext, small: !!small }); };
+            if (pref && AI_IMAGE_SHAPES[pref.shape]) add(pref.shape, pref.withContext !== false, pref.small);
+            Object.keys(AI_IMAGE_SHAPES).forEach(shape => add(shape, true));
+            if ("context" in body) ["obj", "snake", "b64"].forEach(shape => add(shape, false));
+            ["obj", "dataurl", "snake"].forEach(shape => add(shape, false, true));
+            let smallImg = null;
+
+            let lastError = null;
+            for (const attempt of attempts) {
+                if (attempt.withContext === false && !("context" in body) && !attempt.small) continue;
+                let img = image;
+                if (attempt.small) { try { smallImg = smallImg || await shrinkAiImage(image); img = smallImg; } catch (e) { continue; } }
+                const request = { question, ...AI_IMAGE_SHAPES[attempt.shape](img) };
+                if (attempt.withContext && body.context) request.context = body.context;
+                try {
+                    const reply = await invokeAskAi(request);
+                    try { localStorage.setItem(AI_IMAGE_PREF_KEY, JSON.stringify(attempt)); } catch (e) { /* не е критично */ }
+                    return reply;
+                } catch (error) {
+                    lastError = error;
+                    if (!isAiImageFormatError(error)) throw error;              // друга грешка (мрежа, лимит…) – не опитваме отново
+                    console.warn("ask-ai отхвърли снимката във форма", attempt, "–", error.message);
+                }
+            }
+            throw new Error(`Сървърната функция ask-ai не прие снимката („${lastError && lastError.message}“). Опитани са няколко формата и размери. Проблемът е в проверката на снимката във функцията ask-ai (supabase/functions/ask-ai) – тя не приема изпращаното; прати ми кода ѝ и ще го съгласувам.`);
+        }
+
+
         async function handleAiSendMessage(options = {}) {
             const displayText = String(options.displayText ?? aiUserInput.value).trim();
             const promptQuestion = String(options.question ?? displayText).trim();
@@ -4881,7 +6542,9 @@ const list = document.querySelector("#forecast-list"); list.innerHTML = "";
                 return;
             }
 
-            const prompt = buildAiConversationPrompt(promptQuestion);
+            const imageNote = selectedImage && selectedImage.count > 1 ? ` [Прикачени са ${selectedImage.count} снимки като колаж – отляво надясно и отгоре надолу]` : "";
+            const prompt = buildAiConversationPrompt(promptQuestion + imageNote);
+            const isContinuation = ((aiSavedChats.find(item => item.id === aiActiveChatId) || {}).messages || []).some(m => m.role === "assistant");
             let chat = aiSavedChats.find(item => item.id === aiActiveChatId);
             if (!chat) {
                 const id = window.crypto && typeof window.crypto.randomUUID === "function"
@@ -4916,7 +6579,7 @@ const list = document.querySelector("#forecast-list"); list.innerHTML = "";
             aiImageRemoveBtn.disabled = true;
 
             try {
-                const reply = await askAgroNavAI(prompt, selectedImage);
+                const reply = await askAgroNavAI(prompt, selectedImage, { rawQuestion: promptQuestion, continuation: isContinuation });
                 loadingMessage.remove();
                 const answer = reply || "Няма отговор от AI.";
                 await appendTypedAiMarkdownMessage(answer);
@@ -4968,6 +6631,1197 @@ const list = document.querySelector("#forecast-list"); list.innerHTML = "";
 	
 	
 	    <script>
+/* =========================================================
+   AGRONAV — ПЛАНЕР НА ГРАДИНАТА
+   1) Резюме на времето за следващите 7 дни (в картата с времето) – само за култури в активна фаза
+   2) Календар на грижите – професионален график за всяка култура
+
+   Как работи (накратко):
+   - dashboard.html изпраща събитие `agronav:planner-refresh` при всяка промяна на данните
+     (прогноза, култури, AI съвети) и предоставя `window.AgroPlannerBridge` за четене на състоянието.
+   - ПРОФИЛ НА КУЛТУРАТА: всяка култура се разпознава по име и получава агрономически профил
+     (интервал на поливане, оглед, торене, дължина на беритбата, сезон). Профилът се коригира според
+     почвата, средата (открито / оранжерия / саксия), метода (разсад / семена) и месеца.
+   - ГРАФИК: от датата на засаждане се симулира ден по ден до края на беритбата. Всяка задача се
+     поставя, когато е изтекъл интервалът от предишната. Нищо не се планира след края на беритбата
+     (при едногодишните) и извън сезона (при многогодишните).
+   - ЖИВОТЕН ЦИКЪЛ: предстои → растеж → беритба/цъфтеж → прибрана. Само културите в активна фаза
+     получават задачи, метео съвети, AI заявки и място в резюмето на времето.
+   - AI допълва графика само с нестандартни грижи (c) и защита от времето (s) в рамките на
+     активния период. Поливането, огледът, торенето и беритбата идват САМО от графика.
+   - Заявките към AI са ≤ 1000 знака (лимитът на ask-ai) и връщат само JSON, който се валидира.
+   ========================================================= */
+(function () {
+    'use strict';
+
+    /* ---------- помощни ---------- */
+    const pad = n => String(n).padStart(2, '0');
+    const iso = d => d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
+    const parseISO = s => { const [y, m, d] = String(s).split('-').map(Number); return new Date(y, m - 1, d); };
+    const startOfToday = () => { const d = new Date(); d.setHours(0, 0, 0, 0); return d; };
+    const addDays = (d, n) => { const x = new Date(d); x.setDate(x.getDate() + n); return x; };
+    const diffDays = (a, b) => Math.round((Date.UTC(a.getFullYear(), a.getMonth(), a.getDate()) - Date.UTC(b.getFullYear(), b.getMonth(), b.getDate())) / 864e5);
+    const clamp = (n, lo, hi) => Math.max(lo, Math.min(hi, n));
+    const cap = s => s ? s.charAt(0).toUpperCase() + s.slice(1) : '';
+    const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    const bridge = () => window.AgroPlannerBridge;
+    const icon = (name, size) => (window.AgroIcons ? AgroIcons.svg(name, size) : '');
+    const fmt = d => d.toLocaleDateString('bg-BG', { day: 'numeric', month: 'short' });
+    const every = n => n === 1 ? 'всеки ден' : `през ${n} дни`;
+
+    const WEEKDAYS = ['Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб', 'Нд'];
+    const dayName = d => cap(d.toLocaleDateString('bg-BG', { weekday: 'long' }));
+
+    /* Типове задачи: буква (в JSON от AI) → етикет, икона и цветови клас */
+    const TYPES = {
+        w: { label: 'Поливане', icon: 'droplet', cls: 'water' },
+        f: { label: 'Торене', icon: 'sprout', cls: 'feed' },
+        p: { label: 'Оглед и защита', icon: 'check-circle', cls: 'care' },
+        c: { label: 'Грижи', icon: 'leaf', cls: 'care' },
+        h: { label: 'Беритба', icon: 'wheat', cls: 'harvest' },
+        s: { label: 'Време', icon: 'thermometer', cls: 'weather' }
+    };
+    const DOT_ORDER = ['harvest', 'weather', 'feed', 'water', 'care'];
+
+    const SOIL = { standard: 'чернозем', sandy: 'песъчлива', clay: 'глинеста', substrate: 'субстрат' };
+    const ENV = { outdoor: 'открито', greenhouse: 'оранжерия', pot: 'саксия' };
+    const METHOD = { seedling: 'разсад', seed: 'семена' };
+    const IRR = { hand: 'на ръка', drip: 'капково', sprinkler: 'дъждуване', rain: 'само от дъжд' };
+    const numOf = v => { const n = parseFloat(String(v == null ? '' : v).replace(',', '.')); return n > 0 ? n : 0; };
+    const r1 = n => String(Math.round(n * 10) / 10).replace('.', ',');
+    /* Количества според площта / броя растения. Връща '' ако няма въведени данни. */
+    function waterQty(c, age) {
+        const area = numOf(c.meta.area), pl = numOf(c.meta.plants); if (!area && !pl) return '';
+        const irr = c.meta.irrigation;
+        const k = irr === 'drip' ? 0.65 : irr === 'sprinkler' ? 1.15 : 1;
+        const perM2 = (age < 14 ? 4 : c.prof.w <= 2 ? 9 : c.prof.w <= 4 ? 12 : 15) * k;
+        if (area) {
+            const total = Math.round(area * perM2);
+            return ` (≈ ${total} л общо${pl ? ', ~' + r1(total / pl) + ' л на растение' : ', ~' + r1(perM2) + ' л/м²'})`;
+        }
+        const per = (age < 14 ? 0.5 : c.prof.fk === 'fruit' ? 2.5 : 1.5) * k;
+        return ` (≈ ${r1(per)} л на растение, ${Math.round(per * pl)} л общо)`;
+    }
+    function feedQty(c) {
+        const area = numOf(c.meta.area), pl = numOf(c.meta.plants); if (!area && !pl) return '';
+        const gm2 = c.prof.fk === 'fruit' ? 25 : 20;
+        if (area) { const g = Math.round(area * gm2); return ` (≈ ${g >= 1000 ? r1(g / 1000) + ' кг' : g + ' г'} тор общо, ~${gm2} г/м²)`; }
+        return ` (≈ 15 г на растение, ${Math.round(15 * pl)} г общо)`;
+    }
+    function pestQty(c) {
+        const area = numOf(c.meta.area), pl = numOf(c.meta.plants); if (!area && !pl) return '';
+        const n = pl ? Math.max(5, Math.ceil(pl * 0.1)) : Math.max(5, Math.ceil(area / 2));
+        return ` Прегледай поне ${n} растения от различни места (краищата и средата), особено долната страна на листата.`;
+    }
+    const detailBits = c => `${c.meta.area ? '; ' + c.meta.area + ' м²' : ''}${c.meta.plants ? '; ' + c.meta.plants + ' раст.' : ''}${c.meta.kg ? '; цел ' + c.meta.kg + ' кг' : ''}${c.meta.irrigation && c.meta.irrigation !== 'hand' ? '; ' + IRR[c.meta.irrigation] : ''}`;
+    const yieldNote = c => { const kg = numOf(c.meta.kg), pl = numOf(c.meta.plants); return kg ? ` Цел: ${r1(kg)} кг${pl ? ' (~' + r1(kg / pl) + ' кг на растение)' : ''}.` : ''; };
+
+
+    const TENDER = /домат|краставиц|корнишон|пипер|чушк|камби|патладжан|тиквичк|патисон|тиква|диня|пъпеш|фасул|босилек|царевица|слънчоглед|физалис|бамя|батат|соя|едамаме|сорго|памук|ориз|фъстък/;
+
+    /* Етапи от жизнения цикъл */
+    const STAGES = {
+        upcoming: { label: 'Предстои', active: false },
+        growing: { label: 'Растеж', active: true },
+        harvest: { label: 'Беритба', active: true },
+        bloom: { label: 'Цъфтеж', active: true },
+        care: { label: 'Сезонни грижи', active: true },
+        dormant: { label: 'Зимен покой', active: false },
+        done: { label: 'Прибрана', active: false }
+    };
+
+    /* ---------- състояние ---------- */
+    const S = {
+        crops: [], gardenKey: '', forecast: null, cropsLoaded: false,
+        ai: new Map(),            // cropId -> { genOn, sig, tasks:[{date,t,x}] }
+        failed: new Set(),        // cropId, за които AI не върна валиден план в тази сесия
+        queue: [], inflight: new Set(), running: 0, outlookSig: '',
+        view: null, sel: iso(startOfToday()),
+        baseCache: new Map(),
+        aiStatus: 'idle',         // idle | working | done | offline | error
+        outlook: { state: 'idle', data: null, source: null }
+    };
+
+    /* =========================================================
+       АГРОНОМИЧЕСКИ ПРОФИЛИ
+       w  – интервал на поливане (дни) при средни условия; 0 = без поливане (само от дъжд)
+       p  – интервал на оглед за болести и вредители
+       f  – интервал на торене; fs – от коя възраст (дни) започва; fk – вид тор (fruit|leaf|root|gen)
+       hw – продължителност на беритбата (дни след първата дата); he – на колко дни се бере (0 = еднократно)
+       dry – дни преди беритба, в които се спира поливането (лук, чесън, картофи)
+       cont – грижите продължават през цялата беритба (непрекъснато плододаване / цъфтеж)
+       season – [от месец, до месец] за многогодишни култури
+       ========================================================= */
+    const P = o => Object.assign({
+        w: 3, p: 7, f: 0, fs: 14, fk: 'gen', hw: 14, he: 0, dry: 0, hardy: false, cont: false,
+        pest: 'Оглед за болести и вредители; плевене и разрохкване.',
+        water: 'Полей на корена, за предпочитане рано сутрин.',
+        harv: 'Бери при пълна зрялост.'
+    }, o);
+
+    const PROFILES = [
+        [/печурки|кладница/, P({ id: 'mush', indoor: true, w: 1, p: 4, hw: 21, he: 3, cont: true, water: 'Навлажни фино субстрата и въздуха (влажност 85–90 %).', pest: 'Огледай за зелена плесен и гъбни мушици; проветри.', harv: 'Бери, когато шапките са отворени, но ръбовете още са подвити.' })],
+        [/тиквичк|патисон/, P({ id: 'cucurb', w: 2, p: 4, f: 14, fk: 'fruit', hw: 50, he: 3, cont: true, water: 'Полей обилно на корена – не по листата (риск от брашнеста мана).', pest: 'Огледай за брашнеста мана, листни въшки и паяжинообразен акар.', harv: 'Бери младите плодове (15–20 см), за да продължи плододаването.' })],
+        [/краставиц|корнишон/, P({ id: 'cuke', w: 2, p: 3, f: 14, fk: 'fruit', hw: 50, he: 2, cont: true, water: 'Полей редовно и равномерно – при засушаване плодовете горчат.', pest: 'Огледай за брашнеста и кривогледа мана, паяжинообразен акар и листни въшки.', harv: 'Бери през ден, преди плодовете да са презрели.' })],
+        [/диня|пъпеш|^тиква$/, P({ id: 'melon', w: 3, p: 5, f: 14, fk: 'fruit', hw: 14, water: 'Полей обилно, но рядко; през последните седмици намали водата за по-сладък плод.', pest: 'Огледай за брашнеста мана, листни въшки и акари.', harv: 'Бери при суха дръжка и характерен звук/цвят.' })],
+        [/домат/, P({ id: 'tomato', w: 2, p: 3, f: 14, fk: 'fruit', hw: 50, he: 4, cont: true, water: 'Полей обилно на корена, равномерно – неравномерната влага води до напукване и гниене по върха.', pest: 'Огледай за мана, алтернария и листни въшки; махай долните листа и страничните леторасти.', harv: 'Бери при пълно оцветяване – на всеки няколко дни.' })],
+        [/пипер|чушк|камби|патладжан/, P({ id: 'pepper', w: 2, p: 3, f: 14, fk: 'fruit', hw: 50, he: 5, cont: true, water: 'Полей равномерно на корена – не допускай пресъхване и преовлажняване.', pest: 'Огледай за листни въшки, трипс и паяжинообразен акар (долната страна на листата).', harv: 'Бери редовно с резачка или ножица, без да късаш клонките.' })],
+        [/физалис/, P({ id: 'physalis', w: 3, p: 5, f: 14, fk: 'fruit', hw: 40, he: 5, cont: true })],
+        [/бамя/, P({ id: 'okra', w: 2, p: 4, f: 14, fk: 'fruit', hw: 40, he: 3, cont: true, pest: 'Огледай за листни въшки и бяла муха.', harv: 'Бери шушулките млади (6–9 см), през 2–3 дни.' })],
+        [/зелен фасул|аспержов боб|^грах$|едамаме/, P({ id: 'freshbean', w: 3, p: 5, hw: 20, he: 4, cont: true, pest: 'Огледай за листни въшки, ръжда и антракноза.', harv: 'Бери младите шушулки редовно – така растението продължава да ражда.' })],
+        [/фасул за зърно|^боб$|бакла|леща|нахут|соя/, P({ id: 'pulse', w: 5, p: 7, hw: 14, dry: 14, pest: 'Огледай за листни въшки, ръжда и бобово зърнено нападение.', harv: 'Бери, когато шушулките са сухи и зърната твърди.' })],
+        [/^фъстък$/, P({ id: 'peanut', w: 4, p: 10, hw: 14, dry: 14, pest: 'Огледай за листни петна и листни въшки.', harv: 'Изкопай при пожълтяла шума, преди първите слани.' })],
+        [/картоф/, P({ id: 'potato', w: 4, p: 5, f: 21, fk: 'root', hw: 10, dry: 14, pest: 'Огледай за колорадски бръмбар и картофена мана; при влажно време – по-често.', water: 'Полей обилно (особено при цъфтеж и образуване на грудки).', harv: 'Изкопай при изсъхнала шума, в суха почва.' })],
+        [/батат/, P({ id: 'sweetpot', w: 4, p: 7, hw: 14, dry: 14 })],
+        [/репичк/, P({ id: 'radish', w: 2, p: 7, hw: 7, pest: 'Огледай за земни бълхи; пази почвата влажна.', harv: 'Бери веднага щом достигнат размер – престоят ги прави кухи.' })],
+        [/морков|цвекло|дайкон|ряпа|пащърнак|корен магданоз|корен целина/, P({ id: 'root', w: 4, p: 7, f: 21, fk: 'root', hw: 14, hardy: true, pest: 'Огледай за морковена муха и листни въшки; прореди и плеви.', water: 'Полей равномерно – при променлива влага корените се цепят.', harv: 'Изтегли при достигнат размер и преди първите силни студове.' })],
+        [/зелен лук|зелен чесън|праз|див лук|луков/, P({ id: 'greenallium', w: 4, p: 7, f: 21, fk: 'leaf', hw: 21, he: 7, cont: true, hardy: true, pest: 'Огледай за лукова муха, трипс и пероноспора.' })],
+        [/лук|чесън|шалот/, P({ id: 'bulb', w: 5, p: 7, f: 21, fk: 'root', hw: 14, dry: 14, hardy: true, pest: 'Огледай за лукова муха, пероноспора и ръжда; плеви внимателно.', harv: 'Вдигни, когато връхчетата полягат и пожълтеят; суши на сянка.' })],
+        [/кейл/, P({ id: 'kale', w: 3, p: 5, f: 14, fk: 'leaf', hw: 40, he: 7, cont: true, hardy: true, pest: 'Огледай за зелеви въшки и бълхи.' })],
+        [/зеле|карфиол|броколи|брюксел/, P({ id: 'brassica', w: 3, p: 5, f: 14, fk: 'leaf', hw: 14, hardy: true, pest: 'Огледай за зелеви червеи, земни бълхи и листни въшки.', harv: 'Бери, когато главата е плътна – преди да се напука.' })],
+        [/рукола|манголд|листна салата|лапад|киселец|спанак/, P({ id: 'cutleaf', w: 2, p: 6, f: 14, fk: 'leaf', hw: 20, he: 4, cont: true, hardy: true, pest: 'Огледай за охлюви, листни въшки и мана.', harv: 'Отрязвай външните листа – растението поникват отново.' })],
+        [/маруля|салат|ендивия|цикория|целина|резене/, P({ id: 'leaf', w: 2, p: 6, f: 14, fk: 'leaf', hw: 10, hardy: true, pest: 'Огледай за охлюви, листни въшки и мана.', harv: 'Бери рано сутрин, преди да изстреля стъбло.' })],
+        [/сладка царевица/, P({ id: 'sweetcorn', w: 3, p: 7, f: 21, fk: 'leaf', hw: 10, pest: 'Огледай за листни въшки и царевичен молец.', harv: 'Бери, когато вълната е кафява, а зърната пускат млечен сок.' })],
+        [/царевица|слънчоглед|сорго|суданка/, P({ id: 'field', w: 10, p: 10, hw: 14, pest: 'Огледай посева за листни въшки, телени червеи и ръжда.', harv: 'Бери при пълна зрялост и ниска влажност на зърното.' })],
+        [/пшеница|ечемик|ръж|тритикале|овес/, P({ id: 'cereal', w: 0, p: 14, hw: 10, hardy: true, pest: 'Огледай посева за ръжда, брашнеста мана и листни въшки.', harv: 'Жъни при зряло зърно и влажност под 14 %.' })],
+        [/ориз|просо|елда|рапица|люцерна|фий|памук|тютюн|сусам|лен|захарно|детелина|еспарзета/, P({ id: 'tech', w: 0, p: 14, hw: 14, pest: 'Огледай посева за вредители и болести.', harv: 'Прибери при технологична зрялост.' })],
+        [/артишок/, P({ id: 'artichoke', w: 4, p: 7, f: 21, fk: 'fruit', hw: 30, he: 7, cont: true, pest: 'Огледай за листни въшки и охлюви.' })],
+        [/босилек/, P({ id: 'basil', w: 2, p: 5, f: 21, fk: 'leaf', hw: 35, he: 7, cont: true, pest: 'Огледай за мана, листни въшки и охлюви.', harv: 'Откъсвай връхчетата преди цъфтеж – така се разклонява.' })],
+        [/кориандър|копър|магданоз|чубрица|сминдух|анасон|кимион|лайка|джинджифил|куркума/, P({ id: 'herb', w: 2, p: 7, f: 21, fk: 'leaf', hw: 35, he: 7, cont: true, pest: 'Огледай за листни въшки, мана и охлюви.', harv: 'Бери редовно млади листа и връхчета.' })],
+        [/мента|риган|мащерка|розмарин|салвия|лавандула|мелиса|маточина|живовлек|естрагон|дафинов|хрян|равнец/, P({ id: 'perherb', perennial: true, season: [4, 9], w: 6, p: 14, hw: 60, he: 14, cont: true, pest: 'Огледай за листни въшки, мана и ръжда.', harv: 'Режи връхчетата преди цъфтеж; не режи до дървесина.' })],
+        [/ягода/, P({ id: 'strawberry', perennial: true, season: [3, 10], w: 3, p: 7, f: 21, fk: 'fruit', hw: 35, he: 3, cont: true, pest: 'Огледай за сива плесен, листни въшки и охлюви; махай болните плодове.', harv: 'Бери напълно червените плодове с дръжката, сутрин.' })],
+        [/малина|къпин|касис|боровинк|арония|френско|цариградско|годжи|бъз/, P({ id: 'berry', perennial: true, season: [4, 9], w: 5, p: 10, f: 30, fk: 'fruit', hw: 30, he: 4, cont: true, pest: 'Огледай за сива плесен, листни въшки и плодова мушица.', harv: 'Бери презрелите плодове навреме, на всеки 3–4 дни.' })],
+        [/грозде|асма/, P({ id: 'grape', perennial: true, season: [4, 9], w: 12, p: 10, f: 45, fk: 'fruit', hw: 25, pest: 'Огледай за мана и оидиум; при влага – по-често.', harv: 'Бери при пълна зрялост (захарност и вкус на семките).' })]
+    ];
+
+    const CATEGORY_PROFILES = {
+        'Плодове': P({ id: 'tree', perennial: true, season: [4, 9], w: 7, p: 14, f: 45, fk: 'fruit', hw: 25, pest: 'Огледай за листни въшки, струпясване и плодови червеи; провери клоните.', water: 'Полей дълбоко и рядко – младите дръвчета повече.', harv: 'Бери при пълна зрялост, сутрин.' }),
+        'Ядки': P({ id: 'nut', perennial: true, season: [4, 9], w: 10, p: 14, f: 45, fk: 'fruit', hw: 25, pest: 'Огледай за листни въшки и гъбни петна по листата.', harv: 'Събирай при отваряне на обвивката / опадане на плодовете.' }),
+        'Цитруси и екзотични': P({ id: 'citrus', perennial: true, season: [3, 10], w: 5, p: 10, f: 21, fk: 'fruit', hw: 30, pest: 'Огледай за щитоносни въшки, акари и листни въшки.', harv: 'Бери при пълно оцветяване.' }),
+        'Зърнени и технически': P({ id: 'tech', w: 0, p: 14, hw: 14, pest: 'Огледай посева за вредители и болести.', harv: 'Прибери при технологична зрялост.' }),
+        'Билки и подправки': P({ id: 'herb', w: 2, p: 7, f: 21, fk: 'leaf', hw: 35, he: 7, cont: true, pest: 'Огледай за листни въшки, мана и охлюви.', harv: 'Бери редовно млади листа и връхчета.' }),
+        'Цветя': P({ id: 'flower', flower: true, perennial: true, season: [4, 9], w: 4, p: 10, f: 21, fk: 'gen', hw: 45, cont: true, pest: 'Огледай за листни въшки, брашнеста мана и охлюви; махай увяхналите цветове.' }),
+        'Зеленчуци': P({ id: 'veg', w: 3, p: 7, f: 21, fk: 'gen', hw: 14, pest: 'Огледай за болести и вредители; плевене и разрохкване.' })
+    };
+
+    const SPRING_BULBS = /лале|нарцис|зюмбюл|крокус|минзухар|кокиче|момина|ранункулус|анемония|амарилис|лилиум/;
+    const ANNUAL_FLOWERS = /петуния|тагетес|невен|астра|зиния|космос|вербена|алисум|лобелия|газания|салпиглосис|ипомея|портулак|цинерария|остеоспермум|мак$|делосперма|гербер|декоративен грах|слънчоглед декоративен/;
+
+    function profileFor(key, info) {
+        let prof = null;
+        const cat = info ? info.category : '';
+        if (cat === 'Цветя') {
+            prof = Object.assign({}, CATEGORY_PROFILES['Цветя']);
+            if (SPRING_BULBS.test(key)) Object.assign(prof, { season: [2, 6], w: 7, p: 14, f: 0, hw: 20, id: 'bulbflower' });
+            else if (ANNUAL_FLOWERS.test(key)) Object.assign(prof, { perennial: false, season: null, hw: 70, id: 'annualflower', w: 3 });
+            return prof;
+        }
+        for (const [re, p] of PROFILES) if (re.test(key)) { prof = Object.assign({}, p); break; }
+        if (!prof) prof = Object.assign({}, CATEGORY_PROFILES[cat] || CATEGORY_PROFILES['Зеленчуци']);
+        if (key === 'аспержи') Object.assign(prof, { perennial: true, season: [4, 9], w: 6, p: 14, f: 45, fk: 'gen', hw: 45, he: 3, cont: true });
+        return prof;
+    }
+
+    /* =========================================================
+       ДАННИ ЗА КУЛТУРИТЕ
+       ========================================================= */
+    function buildCrops(st) {
+        const B = bridge();
+        return (st.crops || []).map(row => {
+            const name = String(row.crop_name || row.name || '').trim();
+            const key = name.toLowerCase();
+            if (!key || !row.planting_date) return null;
+            const info = (typeof allCropsData !== 'undefined' && allCropsData.find(c => c.name === key)) || null;
+            const meta = B.meta(row.id, key);
+            const g = B.guidance(key, meta.method);
+            let hMin = g.harvestDays, hMax = g.harvestDays;
+            const cache = B.aiCache(row.id, key);
+            if (cache && cache.plantingDate === row.planting_date && Number.isInteger(cache.minHarvestDays) && Number.isInteger(cache.maxHarvestDays)) {
+                hMin = cache.minHarvestDays; hMax = cache.maxHarvestDays;
+            }
+            const prof = profileFor(key, info);
+            return {
+                id: String(row.id), key, label: info ? info.label : cap(name), icon: info ? info.icon : '',
+                planting: row.planting_date, meta, hMin, hMax, prof,
+                perennial: !!prof.perennial, flower: !!prof.flower, tender: TENDER.test(key) && !prof.flower,
+                sig: row.planting_date + '|' + JSON.stringify(meta)
+            };
+        }).filter(Boolean);
+    }
+
+    const ageOf = (c, d = startOfToday()) => diffDays(d, parseISO(c.planting));
+    const isProtected = c => c.meta.environment === 'greenhouse' || !!c.prof.indoor;
+
+    /* =========================================================
+       ЖИЗНЕН ЦИКЪЛ: прозорец на беритбата, етап, активност
+       ========================================================= */
+    function windowOf(c) {
+        const key = 'W|' + c.id + '|' + c.sig + '|' + c.hMin + '|' + c.hMax;
+        if (S.baseCache.has(key)) return S.baseCache.get(key);
+        const plant = parseISO(c.planting);
+        const start = addDays(plant, Math.max(1, c.hMin));
+        let end = c.hMax > c.hMin ? addDays(plant, c.hMax) : addDays(start, Math.max(0, c.prof.hw));
+        // топлолюбивите култури на открито не презимуват – беритбата свършва най-късно с първите слани (31 окт)
+        if (c.tender && !c.perennial && !isProtected(c)) {
+            const frost = new Date(end.getFullYear(), 9, 31);
+            if (end > frost && start <= frost) end = frost;
+        }
+        const w = { start, end };
+        S.baseCache.set(key, w);
+        return w;
+    }
+
+    function inSeason(c, m) {
+        const s = c.prof.season; if (!s) return true;
+        return s[0] <= s[1] ? (m >= s[0] && m <= s[1]) : (m >= s[0] || m <= s[1]);
+    }
+
+    function stageOf(c, d = startOfToday()) {
+        if (ageOf(c, d) < 0) return 'upcoming';
+        const W = windowOf(c);
+        if (d >= W.start && d <= W.end) return c.flower || c.prof.id === 'annualflower' || c.prof.id === 'bulbflower' ? 'bloom' : 'harvest';
+        if (c.perennial) return inSeason(c, d.getMonth() + 1) ? (d < W.start ? 'growing' : 'care') : 'dormant';
+        return d < W.start ? 'growing' : 'done';
+    }
+    const activeOn = (c, d) => STAGES[stageOf(c, d)].active;
+    const activeInNext = (c, days) => { const t = startOfToday(); for (let i = 0; i < days; i++) if (activeOn(c, addDays(t, i))) return true; return false; };
+    const activeCrops = () => S.crops.filter(c => activeInNext(c, 7));
+
+    /* =========================================================
+       ПРОГНОЗА
+       ========================================================= */
+    function fx() { return S.forecast && S.forecast.daily ? S.forecast : null; }
+
+    function dayWeather(dateISO) {
+        const f = fx(); if (!f) return null;
+        const i = f.daily.time.indexOf(dateISO); if (i < 0) return null;
+        let wind = 0;
+        if (f.hourly) f.hourly.time.forEach((t, k) => { if (t.startsWith(dateISO)) wind = Math.max(wind, f.hourly.wind_speed_10m[k] || 0); });
+        return {
+            i, code: f.daily.weather_code[i], max: Math.round(f.daily.temperature_2m_max[i]), min: Math.round(f.daily.temperature_2m_min[i]),
+            rain: f.daily.precipitation_sum[i] || 0, wind: Math.round(wind)
+        };
+    }
+
+    /* Метео-съвети (без AI) – само за култури, които са в активна фаза на този ден */
+    function weatherTasks(dateISO) {
+        const w = dayWeather(dateISO);
+        if (!w || !S.crops.length) return [];
+        const date = parseISO(dateISO);
+        const act = S.crops.filter(c => activeOn(c, date));
+        if (!act.length) return [];
+        const out = [];
+        const tender = act.filter(c => c.tender && !isProtected(c)).map(c => c.label);
+        if (w.min <= 2 && tender.length) out.push({ t: 's', src: 'wx', x: `Слана (${w.min}°C): прикрий вечерта – ${tender.slice(0, 4).join(', ')}.` });
+        if (w.max >= 33) out.push({ t: 's', src: 'wx', x: `Жега (${w.max}°C): поливай рано сутрин или привечер и засенчи младите растения.` });
+        if (w.rain >= 12 && act.some(c => !isProtected(c))) out.push({ t: 's', src: 'wx', x: `Обилен дъжд (${w.rain.toFixed(0)} мм): осигури отводняване и пропусни поливането.` });
+        if (w.wind >= 45) out.push({ t: 's', src: 'wx', x: `Силен вятър (${w.wind} км/ч): укрепи подпорите и прикрий разсада.` });
+        return out;
+    }
+
+    /* =========================================================
+       ГРАФИК НА КУЛТУРАТА
+       ========================================================= */
+    function waterEvery(c, d, age, W) {
+        const pr = c.prof; if (!pr.w) return 0;
+        const m = d.getMonth() + 1, env = c.meta.environment, soil = c.meta.soil, prot = isProtected(c);
+        if (pr.dry && diffDays(W.start, d) <= pr.dry) return 0;                      // узряване / изсъхване на шумата
+        let v = pr.w;
+        if (soil === 'sandy' || soil === 'substrate') v -= 1;
+        if (soil === 'clay') v += 1;
+        if (env === 'pot') v -= 1;
+        if (pr.w <= 4 && !c.perennial && m >= 6 && m <= 8) v -= 1;                    // летни горещини
+        if (!prot) {
+            if (m === 12 || m <= 2) return 0;                                        // зимна пауза на открито
+            if (m === 3 || m === 10 || m === 11) v += 1;                              // хладни месеци – изпарението е по-малко
+        } else if (m === 12 || m <= 2) v += 2;
+        if (c.meta.method === 'seed') { if (age < 10) v = 1; else if (age < 21) v = Math.min(v, 2); }
+        else if (age < 14) v = Math.min(v, 2);                                      // прясно пресаден разсад
+        if (c.perennial && !c.flower && age < 30) v = Math.min(v, 4);                // нови дръвчета
+        return clamp(v, 1, 14);
+    }
+
+    function pestEvery(c, d) {
+        const pr = c.prof; if (!pr.p) return 0;
+        const m = d.getMonth() + 1;
+        if (isProtected(c)) return pr.p;
+        if (m === 12 || m <= 2) return c.tender ? 0 : Math.max(pr.p * 2, 14);
+        return pr.p;
+    }
+
+    function feedEvery(c, d, age, W) {
+        const pr = c.prof; if (!pr.f || age < pr.fs) return 0;
+        const m = d.getMonth() + 1;
+        if (!isProtected(c) && (m >= 11 || m <= 2)) return 0;
+        if (c.perennial) return (m >= 3 && m <= 7) ? pr.f : 0;
+        const limit = (pr.cont || pr.he > 0) ? W.end : W.start;
+        if (diffDays(limit, d) < 14) return 0;                                       // 14 дни преди беритба – без тор
+        return pr.f;
+    }
+
+    function waterText(c, age) {
+        if (c.meta.method === 'seed' && age < 10) return 'Поддържай семената равномерно влажни до поникване.';
+        if (age < 14) return 'Полей леко – младите растения не бива да изсъхват.';
+        if (c.meta.environment === 'pot') return 'Полей, докато излезе вода през отворите; не оставяй вода в подложката.';
+        return c.prof.water;
+    }
+
+    function feedText(c, age, W) {
+        const k = c.prof.fk, hAge = diffDays(W.start, parseISO(c.planting));
+        if (k === 'fruit') return age < hAge * 0.4 ? 'Торене с повече азот и фосфор – за растеж и цъфтеж.' : 'Торене с калиев тор – за завързване, размер и вкус на плодовете.';
+        if (k === 'leaf') return 'Азотно подхранване за листна маса; поливай след торенето.';
+        if (k === 'root') return 'Фосфорно-калиево торене; без излишен азот – той бави узряването.';
+        return 'Подхранване със сбалансиран тор по етикета, при влажна почва.';
+    }
+
+    /* Пълният график на културата: Map(ISO дата → задачи). Нищо извън активния период. */
+    function schedule(c) {
+        const key = 'S|' + c.id + '|' + c.sig + '|' + c.hMin + '|' + c.hMax;
+        if (S.baseCache.has(key)) return S.baseCache.get(key);
+        const m = new Map();
+        const add = (date, t, x) => { const k = iso(date); if (!m.has(k)) m.set(k, []); m.get(k).push({ t, x, src: 'plan' }); };
+        const pr = c.prof, plant = parseISO(c.planting), W = windowOf(c);
+        const hAge = diffDays(W.start, plant);
+
+        add(plant, 'c', c.meta.method === 'seed' ? 'Сеитба: засей на подходяща дълбочина и поддържай почвата влажна до поникване.' : (c.perennial && !c.flower ? 'Засаждане: полей обилно, мулчирай около растението и го укрепи.' : 'Засаждане: полей обилно и укрепи разсада.'));
+
+        // --- беритба / цъфтеж ---
+        if (c.flower || pr.id === 'annualflower' || pr.id === 'bulbflower') {
+            add(W.start, 'c', 'Очакван цъфтеж – премахвай увяхналите цветове за по-продължително цъфтене.');
+            if (!c.perennial) add(W.end, 'c', 'Край на цъфтежа – растението приключва сезона.');
+        } else {
+            if (hAge >= 21) add(addDays(W.start, -7), 'h', 'Приближава беритбата – започни да проверяваш зрелостта.');
+            if (pr.he > 0) {
+                const dates = [];
+                for (let d = W.start; d <= W.end; d = addDays(d, pr.he)) dates.push(d);
+                if (iso(dates[dates.length - 1]) !== iso(W.end)) dates.push(W.end);
+                dates.forEach((d, i) => {
+                    if (i === 0) add(d, 'h', `Първа беритба. ${pr.harv}${yieldNote(c)}`);
+                    else if (i === dates.length - 1) add(d, 'h', 'Последна беритба – реколтата за сезона приключва.');
+                    else add(d, 'h', 'Беритба на узрелите плодове.');
+                });
+            } else {
+                add(W.start, 'h', `Очаквана дата за беритба. ${pr.harv}${yieldNote(c)}`);
+                if (W.end > W.start) add(W.end, 'h', 'Краен срок за беритба – след него качеството пада.');
+            }
+        }
+
+        // --- грижи по интервали (симулация ден по ден) ---
+        const careEnd = (c.perennial || pr.cont || pr.he > 0) ? (c.perennial ? addDays(plant, 1460) : W.end) : W.start;
+        let lw = plant, lp = plant, lf = plant;
+        for (let d = addDays(plant, 1); d <= careEnd; d = addDays(d, 1)) {
+            if (c.perennial && !inSeason(c, d.getMonth() + 1)) continue;
+            const age = diffDays(d, plant), dISO = iso(d);
+            const harvestDay = (m.get(dISO) || []).some(t => t.t === 'h');
+            const w = waterEvery(c, d, age, W), p = pestEvery(c, d), f = feedEvery(c, d, age, W);
+            if (w && diffDays(d, lw) >= w) { add(d, 'w', waterText(c, age) + waterQty(c, age)); lw = d; }
+            if (p && diffDays(d, lp) >= p) { add(d, 'p', pr.pest + pestQty(c)); lp = d; }
+            if (f && diffDays(d, lf) >= f && !harvestDay) { add(d, 'f', feedText(c, age, W) + feedQty(c)); lf = d; }
+        }
+        S.baseCache.set(key, m);
+        return m;
+    }
+
+    /* Кратко описание на графика (за списъка с култури) */
+    function scheduleLine(c) {
+        const pr = c.prof, W = windowOf(c), t = startOfToday(), plant = parseISO(c.planting);
+        const harvestText = c.flower || pr.id === 'annualflower' || pr.id === 'bulbflower' ? `цъфтеж ${fmt(W.start)}` : (W.end > W.start ? `беритба ${fmt(W.start)} – ${fmt(W.end)}` : `беритба ${fmt(W.start)}`);
+        const st = stageOf(c, t);
+        if (st === 'done') return `Прибрана · ${harvestText}`;
+        let ref = t < plant ? plant : t;
+        if (c.perennial && !inSeason(c, ref.getMonth() + 1)) {
+            const s = pr.season || [4, 9], M = ['', 'яну', 'фев', 'март', 'апр', 'май', 'юни', 'юли', 'авг', 'сеп', 'окт', 'ное', 'дек'];
+            return `Сезонни грижи ${M[s[0]]}–${M[s[1]]}${W.end >= t ? ' · ' + harvestText : ''}`;
+        }
+        const age = Math.max(1, diffDays(ref, plant));
+        const w = waterEvery(c, ref, age, W), p = pestEvery(c, ref), f = feedEvery(c, ref, age, W);
+        const parts = [];
+        if (w) parts.push(`поливане ${every(w)}`); else if (pr.w && st !== 'harvest') parts.push('поливане – пауза');
+        if (p) parts.push(`оглед ${every(p)}`);
+        if (f) parts.push(`торене ${every(f)}`);
+        parts.push(harvestText);
+        return cap(parts.join(' · '));
+    }
+
+    /* Задачите за конкретен ден: [{ crop|null, tasks:[{t,x,src}] }] */
+    function tasksFor(dateISO) {
+        const date = parseISO(dateISO);
+        const groups = [];
+        const wx = weatherTasks(dateISO);
+        if (wx.length) groups.push({ crop: null, tasks: wx });
+        const w = dayWeather(dateISO);
+        const prev = dayWeather(iso(addDays(date, -1)));
+
+        S.crops.forEach(c => {
+            if (ageOf(c, date) < 0) return;
+            let tasks = (schedule(c).get(dateISO) || []).map(t => ({ ...t }));
+
+            // дъжд / студ: на открито поливането се пропуска
+            if (w && !isProtected(c) && c.meta.environment !== 'greenhouse' && (w.rain >= 5 || (prev && prev.rain >= 8) || w.max < 5)) tasks = tasks.filter(t => t.t !== 'w');
+
+            // AI допълва само с грижи (c) и защита от времето (s) и само в активния период
+            const ai = S.ai.get(c.id);
+            if (ai && activeOn(c, date)) {
+                const to = iso(addDays(parseISO(ai.genOn), 45));
+                if (dateISO >= ai.genOn && dateISO <= to) {
+                    tasks = tasks.concat(ai.tasks.filter(t => t.date === dateISO && (t.t === 'c' || t.t === 's')).map(t => ({ t: t.t, x: t.x, src: 'ai' })));
+                }
+            }
+            const seen = new Set();
+            tasks = tasks.filter(t => { const k = t.t + '|' + t.x; if (seen.has(k)) return false; seen.add(k); return true; });
+            if (tasks.length) groups.push({ crop: c, tasks });
+        });
+        return groups;
+    }
+
+    function dotClasses(groups) {
+        const set = new Set();
+        groups.forEach(g => g.tasks.forEach(t => set.add(TYPES[t.t].cls)));
+        return DOT_ORDER.filter(c => set.has(c));
+    }
+
+    /* =========================================================
+       AI: ЗАЯВКИ, ПАРСВАНЕ, КЕШ
+       ========================================================= */
+    const aiKey = (kind, id) => `agronav-${kind}:${S.userId}:${S.gardenId}${id ? ':' + id : ''}`;
+    const readJSON = k => { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } };
+    const writeJSON = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { console.warn('Планер: кешът не може да се запази', e); } };
+
+    function forecastLine(from, count) {
+        const f = fx(); if (!f) return '';
+        const out = [];
+        for (let i = from; i < Math.min(from + count, f.daily.time.length); i++) {
+            const d = parseISO(f.daily.time[i]);
+            out.push(`${pad(d.getDate())}.${pad(d.getMonth() + 1)} ${Math.round(f.daily.temperature_2m_max[i])}/${Math.round(f.daily.temperature_2m_min[i])} ${Math.round(f.daily.precipitation_sum[i] || 0)}`);
+        }
+        return out.join('; ');
+    }
+
+    function fitPrompt(builder) {          // builder(level) – по-високо ниво = по-кратко; цел ≤ 950 знака
+        for (let level = 0; level < 6; level++) { const p = builder(level); if (p.length <= 950) return p; }
+        return builder(5).slice(0, 950);
+    }
+
+    function cropPlanPrompt(c, city) {
+        const age = ageOf(c), W = windowOf(c);
+        const stage = (typeof getCropStage === 'function' && getCropStage(c.key, c.planting)?.name) || '';
+        const until = c.perennial ? 45 : clamp(diffDays(W.end, startOfToday()), 7, 45);
+        return fitPrompt(level => [
+            `Градинарски съвети. Култура: ${c.label}, засадена ${c.planting} (ден ${age}${stage ? ', фаза: ' + stage : ''}). Беритба: ${iso(W.start)}${W.end > W.start ? ' до ' + iso(W.end) : ''}.`,
+            `Днес ${iso(startOfToday())}; място ${city || 'България'}; ${METHOD[c.meta.method] || 'разсад'}; ${ENV[c.meta.environment] || 'открито'}; почва ${SOIL[c.meta.soil] || 'чернозем'}${c.meta.variety && level < 2 ? '; сорт ' + c.meta.variety : ''}${level < 3 ? detailBits(c) : ''}.`,
+            `Прогноза (дата макс/мин°C мм): ${forecastLine(0, level < 3 ? 7 : 4)}.`,
+            `Поливането, огледа, торенето и беритбата вече са планирани – НЕ ги давай. Дай 3-5 допълнителни съвета за следващите ${until} дни: подпори, прищипване, прореждане, мулчиране, защита от студ/жега/дъжд.`,
+            'Върни САМО JSON: {"tasks":[{"d":0,"t":"c","x":"текст до 70 знака"}]}; d=дни от днес (0-' + until + '); t: c=грижи s=защита от студ/жега/дъжд.'
+        ].join(' '));
+    }
+
+    /* Устойчиво парсване: валиден JSON или – при отрязан отговор – всеки пълен обект поотделно */
+    function parseTasks(reply) {
+        const objs = [];
+        try {
+            const m = String(reply).match(/\{[\s\S]*\}/);
+            const j = m && JSON.parse(m[0]);
+            if (j && Array.isArray(j.tasks)) objs.push(...j.tasks);
+        } catch (e) { /* пробваме по обекти */ }
+        if (!objs.length) {
+            (String(reply).match(/\{[^{}]*\}/g) || []).forEach(raw => { try { objs.push(JSON.parse(raw)); } catch (e) { } });
+        }
+        const today = startOfToday(), seen = new Set(), out = [];
+        objs.forEach(o => {
+            const d = Number(o && o.d), t = String(o && o.t || '').trim().toLowerCase().charAt(0), x = String(o && o.x || '').replace(/\s+/g, ' ').trim();
+            if (!Number.isInteger(d) || d < 0 || d > 60 || !TYPES[t] || x.length < 5) return;
+            const date = iso(addDays(today, d)), k = date + t + x;
+            if (seen.has(k)) return; seen.add(k);
+            out.push({ date, t, x: x.slice(0, 120) });
+        });
+        return out.slice(0, 14);
+    }
+
+    function loadAiFromCache() {
+        S.ai.clear();
+        S.crops.forEach(c => {
+            const cached = readJSON(aiKey('cal-ai', c.id));
+            if (cached && cached.sig === c.sig && Array.isArray(cached.tasks)) S.ai.set(c.id, cached);
+        });
+        // чистим кеша на изтрити култури
+        const ids = new Set(S.crops.map(c => c.id)), prefix = `agronav-cal-ai:${S.userId}:${S.gardenId}:`;
+        try { Object.keys(localStorage).forEach(k => { if (k.startsWith(prefix) && !ids.has(k.slice(prefix.length))) localStorage.removeItem(k); }); } catch (e) { }
+    }
+
+    /* AI се иска само за култури в активна фаза днес – прибраните и тези в покой нямат нужда от съвети */
+    const needsAi = c => activeOn(c, startOfToday());
+    const isFresh = c => { const a = S.ai.get(c.id); return !!a && a.genOn === iso(startOfToday()) && a.sig === c.sig; };
+
+    function enqueuePlans(force) {
+        if (!fx() || !S.crops.length) return;
+        if (!navigator.onLine) { S.aiStatus = 'offline'; return; }
+        const ids = new Set(S.crops.filter(needsAi).map(c => c.id));
+        S.queue = S.queue.filter(c => ids.has(c.id));
+        S.crops.filter(needsAi).forEach(c => {
+            if (S.inflight.has(c.id) || S.queue.some(q => q.id === c.id)) return;
+            if (!force && (isFresh(c) || S.failed.has(c.id))) return;
+            S.queue.push(c);
+        });
+        pump();
+    }
+
+    function pump() {
+        while (S.running < 2 && S.queue.length) {
+            const c = S.queue.shift();
+            S.running++; S.inflight.add(c.id); S.aiStatus = 'working';
+            const scope = S.gardenKey;
+            generatePlan(c, scope).finally(() => {
+                S.running--; S.inflight.delete(c.id);
+                if (!S.queue.length && !S.running) {
+                    const act = S.crops.filter(needsAi);
+                    S.aiStatus = act.some(x => S.failed.has(x.id)) && !act.every(isFresh) ? 'error' : 'done';
+                }
+                renderCalendar(); pump();
+            });
+        }
+        renderCalendar();
+    }
+
+    async function generatePlan(c, scope) {
+        try {
+            const city = (S.cityName || '');
+            const reply = await bridge().ask(cropPlanPrompt(c, city));
+            if (scope !== S.gardenKey) return;                       // градината е сменена междувременно
+            const tasks = parseTasks(reply);
+            if (!tasks.length) throw new Error('Няма валидни задачи в отговора');
+            const rec = { genOn: iso(startOfToday()), sig: c.sig, tasks };
+            writeJSON(aiKey('cal-ai', c.id), rec);
+            S.ai.set(c.id, rec); S.failed.delete(c.id);
+        } catch (e) {
+            console.warn('Планер: AI съветите за', c.label, 'не са налични –', e && e.message);
+            if (scope === S.gardenKey) S.failed.add(c.id);
+        }
+    }
+
+    /* =========================================================
+       РЕЗЮМЕ НА ВРЕМЕТО – следващите 7 дни, само активни култури
+       ========================================================= */
+    const OUTLOOK_DAYS = 7;
+
+    function outlookDays() {
+        const f = fx(); if (!f) return [];
+        return f.daily.time.slice(0, OUTLOOK_DAYS).map((t, i) => ({
+            d: parseISO(t), max: Math.round(f.daily.temperature_2m_max[i]), min: Math.round(f.daily.temperature_2m_min[i]), rain: f.daily.precipitation_sum[i] || 0
+        }));
+    }
+
+    function stageHint(c) {
+        const t = startOfToday(), W = windowOf(c), st = stageOf(c, t);
+        if (st === 'harvest') return `в период на беритба до ${fmt(W.end)}`;
+        if (st === 'bloom') return 'цъфти';
+        if (st === 'growing' && W.start >= t) { const n = diffDays(W.start, t); if (n <= 10) return `беритба след ${n} ${n === 1 ? 'ден' : 'дни'} (${fmt(W.start)})`; }
+        return 'в растеж';
+    }
+
+    function localOutlook() {
+        const days = outlookDays(); if (!days.length) return null;
+        const lo = Math.min(...days.map(d => d.min)), hi = Math.max(...days.map(d => d.max));
+        const rainy = days.filter(d => d.rain >= 1), total = days.reduce((a, d) => a + d.rain, 0);
+        const parts = [`През следващите ${days.length} дни температурите ще са между ${lo}° и ${hi}°C.`];
+        parts.push(rainy.length ? `Валежи се очакват в ${rainy.slice(0, 3).map(d => d.d.toLocaleDateString('bg-BG', { weekday: 'long' })).join(', ')} (общо около ${Math.round(total)} мм).` : 'Не се очакват по-значителни валежи.');
+        const act = activeCrops();
+        if (lo <= 2 && act.some(c => c.tender && !isProtected(c))) parts.push(`Нощем е възможна слана (до ${lo}°C).`);
+        else if (lo <= 2) parts.push(`Нощем е възможна слана (до ${lo}°C).`);
+        if (hi >= 33) parts.push(`Очаква се жега до ${hi}°C.`);
+        const t = startOfToday();
+        const tips = act.slice().sort((a, b) => {
+            const sa = stageOf(a, t) === 'harvest' ? 0 : 1, sb = stageOf(b, t) === 'harvest' ? 0 : 1;
+            return sa - sb || diffDays(windowOf(a).start, t) - diffDays(windowOf(b).start, t);
+        }).slice(0, 4).map(c => {
+            const env = c.meta.environment, st = stageOf(c, t), W = windowOf(c);
+            let tip;
+            if (lo <= 2 && c.tender && !isProtected(c)) tip = `Прикрий го нощем – до ${lo}°C.`;
+            else if (hi >= 33) tip = 'Полей рано сутрин или привечер, за да избегнеш топлинен стрес.';
+            else if (st === 'harvest') tip = c.prof.he > 0 ? `Период на беритба до ${fmt(W.end)} – бери ${every(c.prof.he)}.` : `Бери до ${fmt(W.end)} – не отлагай.`;
+            else if (st === 'growing' && diffDays(W.start, t) <= 10 && diffDays(W.start, t) >= 0) tip = `Беритба след ${diffDays(W.start, t)} дни (${fmt(W.start)}) – следи зрелостта.`;
+            else if (total >= 10 && env === 'outdoor' && waterEvery(c, t, Math.max(1, ageOf(c, t)), W)) tip = 'Не го поливай – валежите ще навлажнят почвата.';
+            else {
+                const age = Math.max(1, ageOf(c, t)), w = waterEvery(c, t, age, W), p = pestEvery(c, t);
+                tip = [w ? `Поливане ${every(w)}` : '', p ? `оглед ${every(p)}` : ''].filter(Boolean).join(', ');
+                tip = tip ? cap(tip) + '.' : 'Не се нуждае от специални грижи тези дни.';
+            }
+            return { c: c.label, icon: c.icon, t: tip };
+        });
+        return { summary: parts.join(' '), tips };
+    }
+
+    function outlookPrompt(act) {
+        const city = S.cityName || 'България';
+        return fitPrompt(level => {
+            const n = Math.max(2, 6 - level);
+            const list = act.slice(0, n).map(c => `${c.label}(${stageHint(c)},${ENV[c.meta.environment] || 'открито'},${SOIL[c.meta.soil] || 'чернозем'})`).join('; ');
+            return [
+                `Резюме на времето за следващите ${OUTLOOK_DAYS} дни и съвети за култури. Място: ${city}. Днес ${iso(startOfToday())}.`,
+                `Прогноза (дата макс/мин°C мм): ${forecastLine(0, OUTLOOK_DAYS)}.`,
+                `Активни култури: ${list}${act.length > n ? ' и още ' + (act.length - n) : ''}. Други култури в градината са вече прибрани или в покой – не ги споменавай.`,
+                'Върни САМО JSON: {"summary":"2 изречения какво време ще е, до 220 знака","tips":[{"c":"култура","t":"какво да направи, до 90 знака"}]}. До 4 съвета само за изброените култури.'
+            ].join(' ');
+        });
+    }
+
+    function parseOutlook(reply, act) {
+        const m = String(reply).match(/\{[\s\S]*\}/); if (!m) throw new Error('Няма JSON');
+        const j = JSON.parse(m[0]);
+        const summary = String(j.summary || '').replace(/\s+/g, ' ').trim();
+        if (summary.length < 20) throw new Error('Празно резюме');
+        const tips = (Array.isArray(j.tips) ? j.tips : []).map(t => {
+            const name = String(t && t.c || '').trim(), text = String(t && t.t || '').replace(/\s+/g, ' ').trim();
+            if (!name || text.length < 5) return null;
+            const crop = act.find(c => c.label.toLowerCase() === name.toLowerCase());
+            if (!crop) return null;                                  // само култури в активна фаза
+            return { c: crop.label, icon: crop.icon, t: text.slice(0, 140) };
+        }).filter(Boolean).slice(0, 4);
+        return { summary: summary.slice(0, 400), tips };
+    }
+
+    const outlookSigNow = () => activeCrops().map(c => c.id + c.sig + stageOf(c)).join('~');
+
+    let outlookRun = 0;
+    async function loadOutlook(force, attempt = 0) {
+        if (!fx() || !S.cropsLoaded) return;
+        const run = ++outlookRun;
+        const act = activeCrops();
+        const sig = outlookSigNow();
+        const key = aiKey('outlook7');
+        const cached = readJSON(key);
+        const fresh = cached && cached.date === iso(startOfToday()) && cached.sig === sig;
+        if (!force && fresh) { S.outlook = { state: 'ready', data: cached.data, source: 'ai' }; renderOutlook(); return; }
+
+        const local = localOutlook();
+        if (!S.crops.length || !act.length || !navigator.onLine) {      // без култури, без активни култури или без връзка – локално резюме
+            S.outlook = { state: 'ready', data: local, source: 'local', note: !S.crops.length ? 'empty' : !act.length ? 'none' : 'offline' };
+            renderOutlook(); return;
+        }
+        S.outlook = { state: 'loading', data: local, source: 'local' }; renderOutlook();   // веднага показваме базовото резюме, докато AI отговори
+        try {
+            const data = parseOutlook(await bridge().ask(outlookPrompt(act)), act);
+            if (run !== outlookRun) return;
+            writeJSON(key, { date: iso(startOfToday()), sig, data });
+            S.outlook = { state: 'ready', data, source: 'ai' };
+        } catch (e) {
+            if (run !== outlookRun) return;
+            console.warn('Планер: AI резюмето не е налично –', e && e.message);
+            if (attempt < 2) {                                  // автоматичен повторен опит – без да се натиска бутонът
+                S.outlook = { state: 'loading', data: local, source: 'local' };
+                renderOutlook();
+                setTimeout(() => { if (run === outlookRun) loadOutlook(false, attempt + 1); }, attempt ? 12000 : 4000);
+                return;
+            }
+            S.outlook = { state: 'ready', data: local, source: 'local', note: 'error' };
+        }
+        renderOutlook();
+    }
+
+    function renderOutlook() {
+        const el = document.getElementById('weather-outlook'); if (!el) return;
+        if (!fx()) { el.hidden = true; return; }
+        el.hidden = false;
+        const o = S.outlook;
+        const badge = o.state === 'loading' ? '<span class="wo-badge is-busy">AI мисли…</span>'
+            : o.source === 'ai' ? '<span class="wo-badge">AI</span>' : '<span class="wo-badge is-local">Базово</span>';
+        let body;
+        if ((o.state === 'loading' || o.state === 'idle') && !o.data) {
+            body = '<div class="wo-skel" aria-hidden="true"><i></i><i></i><i style="width:62%"></i></div>';
+        } else {
+            const tips = (o.data.tips || []).map(t => `<li><span class="wo-crop">${window.AgroIcons ? AgroIcons.crop(t.icon, 18) : ''}<b>${esc(t.c)}</b></span><span>${esc(t.t)}</span></li>`).join('');
+            const note = o.note === 'empty' ? '<p class="wo-note">Добави култура в градината и ще получиш съвети за нея.</p>'
+                : o.note === 'none' ? '<p class="wo-note">Няма култури в активна фаза – всички са прибрани или в зимен покой, затова няма съвети за градината.</p>'
+                    : o.note === 'offline' ? '<p class="wo-note">Няма връзка – показано е базово резюме.</p>'
+                        : o.note === 'error' ? '<p class="wo-note">AI не отговори – показано е базово резюме.</p>' : '';
+            body = `<p class="wo-summary">${esc(o.data.summary)}</p>${tips ? `<ul class="wo-tips">${tips}</ul>` : ''}${note}`;
+        }
+        el.innerHTML = `<div class="wo-head"><span class="wo-title">${icon('sparkles', 16)}Следващите ${OUTLOOK_DAYS} дни</span>${badge}
+            <button type="button" class="wo-refresh" aria-label="Обнови резюмето" title="Обнови резюмето" ${o.state === 'loading' ? 'disabled' : ''}>${icon('history', 15)}</button></div>${body}`;
+    }
+
+    /* =========================================================
+       КАЛЕНДАР
+       ========================================================= */
+    function ensureView() { if (!S.view) { const t = parseISO(S.sel); S.view = { y: t.getFullYear(), m: t.getMonth() }; } }
+
+    function aiStatusText() {
+        if (!S.crops.length) return '';
+        const act = S.crops.filter(needsAi);
+        if (!act.length) return `<span class="gc-status">Няма култури в активна фаза – календарът показва само минали и бъдещи дейности</span>`;
+        if (S.aiStatus === 'working') return `<span class="gc-status is-busy">${icon('sparkles', 14)}AI подготвя допълнителни съвети…</span>`;
+        if (S.aiStatus === 'offline') return `<span class="gc-status">Офлайн – показан е графикът без AI съвети</span>`;
+        const have = act.filter(c => S.ai.has(c.id)).length;
+        if (have === act.length) return `<span class="gc-status is-ok">${icon('sparkles', 14)}График + AI съвети · обновен днес</span>`;
+        if (have > 0) return `<span class="gc-status">AI съвети за ${have} от ${act.length} култури</span>`;
+        return `<span class="gc-status">${S.aiStatus === 'error' ? 'AI не отговори – ' : ''}показан е агрономическият график</span>`;
+    }
+
+    function cropsOverview() {
+        if (!S.crops.length) return '';
+        const t = startOfToday(), order = { harvest: 0, bloom: 0, growing: 1, care: 1, upcoming: 2, dormant: 3, done: 4 };
+        const list = S.crops.slice().sort((a, b) => order[stageOf(a, t)] - order[stageOf(b, t)] || a.label.localeCompare(b.label, 'bg'));
+        const rows = list.map(c => {
+            const st = stageOf(c, t), W = windowOf(c);
+            const when = st === 'upcoming' ? `Засаждане ${fmt(parseISO(c.planting))}` : `Засадена ${fmt(parseISO(c.planting))}`;
+            return `<li class="gc-cr is-${st}"><span class="gc-cr-ico">${window.AgroIcons ? AgroIcons.crop(c.icon, 22) : ''}</span>
+                <div class="gc-cr-main"><div class="gc-cr-top"><b>${esc(c.label)}</b><span class="gc-chip st-${st}">${STAGES[st].label}</span></div>
+                <small>${when} · ${esc(scheduleLine(c))}</small></div></li>`;
+        }).join('');
+        const activeN = list.filter(c => STAGES[stageOf(c, t)].active).length;
+        return `<details class="gc-crops"${list.length <= 4 ? ' open' : ''}><summary>${icon('leaf', 15)}График по култури<em>${activeN} активни от ${list.length}</em></summary><ul>${rows}</ul></details>`;
+    }
+
+    function dayPanel(dateISO) {
+        const date = parseISO(dateISO), groups = tasksFor(dateISO), w = dayWeather(dateISO);
+        const count = groups.reduce((a, g) => a + g.tasks.length, 0);
+        const wchip = w ? `<span class="gc-wx">${window.AgroIcons ? AgroIcons.weather(w.code, true, 22) : ''}<b>${w.max}°</b><small>${w.min}°</small>${w.rain >= 0.5 ? `<small>${w.rain.toFixed(1)} мм</small>` : ''}</span>` : '';
+        let html = `<div class="gc-day-head"><div><h4>${esc(dayName(date))}</h4><span>${date.toLocaleDateString('bg-BG', { day: 'numeric', month: 'long' })}${count ? ` · ${count} ${count === 1 ? 'задача' : 'задачи'}` : ''}</span></div>${wchip}</div>`;
+        if (!S.crops.length) return html + '<p class="gc-empty">Добави култура в градината и календарът ще се попълни с точен график за грижите, огледа и беритбата.</p>';
+        if (!groups.length) {
+            const idle = S.crops.filter(c => ageOf(c, date) >= 0 && !activeOn(c, date)).length;
+            return html + `<p class="gc-empty">Няма планирани задачи за този ден.${idle === S.crops.filter(c => ageOf(c, date) >= 0).length && idle ? ' Всички засадени култури са прибрани или в покой.' : ' Растенията се справят и сами.'}</p>`;
+        }
+        html += groups.map(g => {
+            const st = g.crop ? stageOf(g.crop, date) : '';
+            const head = g.crop
+                ? `<div class="gc-crop">${window.AgroIcons ? AgroIcons.crop(g.crop.icon, 24) : ''}<b>${esc(g.crop.label)}</b><span class="gc-chip st-${st}">${STAGES[st].label}</span><small>ден ${Math.max(0, ageOf(g.crop, date))}</small></div>`
+                : `<div class="gc-crop">${icon('thermometer', 20)}<b>Времето</b></div>`;
+            const items = g.tasks.map(t => {
+                const T = TYPES[t.t];
+                return `<li class="gc-task t-${T.cls}"><span class="gc-ico" title="${T.label}">${icon(T.icon, 16)}</span><span class="gc-txt"><small>${T.label}</small>${esc(t.x)}</span>${t.src === 'ai' ? '<span class="gc-ai" title="Съвет от AI">AI</span>' : ''}</li>`;
+            }).join('');
+            return `<section class="gc-group">${head}<ul>${items}</ul></section>`;
+        }).join('');
+        return html;
+    }
+
+    /* Днешните задачи се записват за началната страница (известията под иконата на профила). */
+    function publishToday() {
+        if (!S.gardenId || !S.cropsLoaded) return;
+        try {
+            const d = iso(startOfToday()), items = [];
+            tasksFor(d).forEach(g => g.tasks.forEach(t => items.push({ c: g.crop ? g.crop.label : 'Времето', i: g.crop ? g.crop.icon : '', k: TYPES[t.t] ? TYPES[t.t].label : '', x: t.x })));
+            localStorage.setItem('agronav-today-tasks', JSON.stringify({ date: d, user: S.userId, garden: S.gardenId, items: items.slice(0, 40) }));
+        } catch (e) { /* не е критично */ }
+    }
+
+    /* Едноредово резюме за днес: време + брой задачи по вид */
+    function daySummary() {
+        const today = startOfToday(), tISO = iso(today), w = dayWeather(tISO);
+        const cnt = { w: 0, f: 0, p: 0, c: 0, h: 0 };
+        tasksFor(tISO).forEach(g => { if (!g.crop) return; const seen = new Set(); g.tasks.forEach(t => { if (t.t in cnt && !seen.has(t.t)) { seen.add(t.t); cnt[t.t]++; } }); });
+        const pl = (n, one, many) => `${n} ${n === 1 ? one : many}`;
+        const parts = [];
+        if (cnt.h) parts.push(pl(cnt.h, 'задача за беритба', 'задачи за беритба'));
+        if (cnt.w) parts.push(pl(cnt.w, 'задача за поливане', 'задачи за поливане'));
+        if (cnt.f) parts.push(pl(cnt.f, 'напомняне за подхранване', 'напомняния за подхранване'));
+        if (cnt.p) parts.push(pl(cnt.p, 'проверка за болести и вредители', 'проверки за болести и вредители'));
+        if (cnt.c) parts.push(pl(cnt.c, 'друга грижа', 'други грижи'));
+        const wx = w ? `${Math.round(w.max)}°C, ${w.rain >= 1 ? 'дъжд ' + Math.round(w.rain) + ' мм' : 'без валежи'}` : '';
+        let tasks;
+        if (!S.crops.length) tasks = 'Добави култура и ще видиш задачите си тук.';
+        else if (!parts.length) tasks = 'Нямаш планирани задачи.';
+        else tasks = 'Имаш ' + (parts.length > 1 ? parts.slice(0, -1).join(', ') + ' и ' + parts[parts.length - 1] : parts[0]) + '.';
+        return `<b>Днес:</b> ${wx ? wx + '. ' : ''}${tasks}`;
+    }
+
+    function renderCalendar() {
+        publishToday();
+        const el = document.getElementById('garden-calendar'); if (!el) return;
+        if (!S.cropsLoaded) { el.hidden = true; return; }
+        el.hidden = false; ensureView();
+        const { y, m } = S.view, first = new Date(y, m, 1), days = new Date(y, m + 1, 0).getDate();
+        const lead = (first.getDay() + 6) % 7, todayISO = iso(startOfToday());
+        let cells = '';
+        for (let i = 0; i < lead; i++) cells += '<span class="gc-cell is-blank" aria-hidden="true"></span>';
+        for (let d = 1; d <= days; d++) {
+            const dISO = `${y}-${pad(m + 1)}-${pad(d)}`, groups = tasksFor(dISO), dots = dotClasses(groups);
+            const n = groups.reduce((a, g) => a + g.tasks.length, 0);
+            cells += `<button type="button" class="gc-cell${dISO === todayISO ? ' is-today' : ''}${dISO === S.sel ? ' is-selected' : ''}${dISO < todayISO ? ' is-past' : ''}${n ? ' has-tasks' : ''}" data-iso="${dISO}" aria-pressed="${dISO === S.sel}" aria-label="${d} ${first.toLocaleDateString('bg-BG', { month: 'long' })}${n ? ', ' + n + (n === 1 ? ' задача' : ' задачи') : ', без задачи'}"><span class="gc-num">${d}</span><span class="gc-dots">${dots.map(c => `<i class="d-${c}"></i>`).join('')}</span></button>`;
+        }
+        const legend = ['water', 'feed', 'care', 'harvest', 'weather'].map(c => {
+            const label = { water: 'Поливане', feed: 'Торене', care: 'Грижи и оглед', harvest: 'Беритба', weather: 'Време' }[c];
+            return `<span><i class="d-${c}"></i>${label}</span>`;
+        }).join('');
+        const focusIso = document.activeElement && document.activeElement.dataset ? document.activeElement.dataset.iso : null;
+        const wasOpen = (el.querySelector('.gc-crops') || {}).open;
+        el.innerHTML = `<div class="gc-layout">
+            <p class="gc-summary">${daySummary()}</p>
+            <div class="gc-top"><h3>${icon('calendar', 20)}Календар на грижите</h3>
+                <button type="button" class="gc-refresh" data-act="regen" aria-label="Обнови AI съветите" title="Обнови AI съветите" ${S.aiStatus === 'working' || !S.crops.filter(needsAi).length ? 'disabled' : ''}>${icon('history', 15)}</button></div>
+            <div class="gc-meta">${aiStatusText()}</div>
+            ${cropsOverview()}
+            <div class="gc-nav"><button type="button" data-act="prev" aria-label="Предишен месец">${icon('chev-left', 18)}</button>
+                <strong>${cap(first.toLocaleDateString('bg-BG', { month: 'long' }))} ${y}</strong>
+                <button type="button" data-act="next" aria-label="Следващ месец">${icon('chev-right', 18)}</button>
+                <button type="button" class="gc-today" data-act="today">Днес</button></div>
+            <div class="gc-grid" role="group" aria-label="Дни от месеца">${WEEKDAYS.map(w => `<span class="gc-wd">${w}</span>`).join('')}${cells}</div>
+            <div class="gc-legend" aria-hidden="true">${legend}</div>
+            <div class="gc-day" aria-live="polite">${dayPanel(S.sel)}</div></div>`;
+        if (wasOpen !== undefined) { const dt = el.querySelector('.gc-crops'); if (dt) dt.open = wasOpen; }
+        if (focusIso) { const b = el.querySelector(`[data-iso="${focusIso}"]`); if (b) b.focus({ preventScroll: true }); }
+    }
+
+    function onCalendarClick(e) {
+        const cell = e.target.closest('.gc-cell[data-iso]');
+        if (cell) { S.sel = cell.dataset.iso; renderCalendar(); return; }
+        const btn = e.target.closest('[data-act]'); if (!btn) return;
+        ensureView();
+        const act = btn.dataset.act;
+        if (act === 'prev' || act === 'next') { const d = new Date(S.view.y, S.view.m + (act === 'next' ? 1 : -1), 1); S.view = { y: d.getFullYear(), m: d.getMonth() }; }
+        if (act === 'today') { S.sel = iso(startOfToday()); const t = startOfToday(); S.view = { y: t.getFullYear(), m: t.getMonth() }; }
+        if (act === 'regen') { S.failed.clear(); enqueuePlans(true); return; }
+        renderCalendar();
+    }
+
+    /* =========================================================
+       ОРКЕСТРАЦИЯ
+       ========================================================= */
+    let timer = null;
+    function schedulePlanner() { clearTimeout(timer); timer = setTimeout(refresh, 180); }
+
+    function refresh() {
+        const B = bridge(); if (!B) return;
+        const st = B.state();
+        S.userId = st.userId; S.gardenId = st.gardenId; S.cropsLoaded = st.cropsLoaded;
+        S.forecast = st.forecast;
+        S.cityName = (st.garden && st.garden.city) || st.profileLocation || '';
+        const gardenKey = `${S.userId}:${S.gardenId}`;
+        const gardenChanged = gardenKey !== S.gardenKey;
+        if (gardenChanged) {
+            S.gardenKey = gardenKey; S.queue = []; S.failed.clear(); S.aiStatus = 'idle'; S.baseCache.clear();
+            S.sel = iso(startOfToday()); S.view = null; S.outlook = { state: 'idle', data: null, source: null }; S.outlookSig = '';
+        }
+        S.crops = buildCrops(st);
+        if (!S.gardenId) return;
+        loadAiFromCache();
+        renderCalendar();
+        renderOutlook();
+        if (!S.cropsLoaded || !fx()) return;
+        if (S.crops.some(c => needsAi(c) && !isFresh(c) && !S.failed.has(c.id))) enqueuePlans(false);
+        else if (!S.running) S.aiStatus = S.crops.some(needsAi) ? 'done' : 'idle';
+        renderCalendar();
+        // резюмето се обновява при нова градина или промяна в активните култури; иначе се ползва кешът за деня
+        const sig = outlookSigNow();
+        if (gardenChanged || S.outlookSig !== sig) { S.outlookSig = sig; loadOutlook(false); }
+    }
+
+    function init() {
+        const cal = document.getElementById('garden-calendar');
+        if (cal) cal.addEventListener('click', onCalendarClick);
+        const out = document.getElementById('weather-outlook');
+        if (out) out.addEventListener('click', e => { if (e.target.closest('.wo-refresh')) loadOutlook(true); });
+        document.addEventListener('agronav:planner-refresh', schedulePlanner);
+        window.addEventListener('online', schedulePlanner);
+        schedulePlanner();
+    }
+
+
+    /* =========================================================
+       КОНТЕКСТ ЗА AI ЧАТА – компактно резюме на градината и графика
+       Чатът го получава с всеки въпрос (в лимита на ask-ai) и го ползва само ако помага.
+       Подробности (етап, график, среда) се дават за култури, които потребителят споменава
+       или които са отворени в момента; за останалите – един ред.
+       ========================================================= */
+    const CTX_SUFFIX = ['', 'то', 'та', 'ът', 'ят', 'те', 'ите', 'и', 'а', 'я', 'ове', 'овете'];
+    const CTX_STOP = new Set(['късни', 'късен', 'късна', 'късно', 'ранни', 'ранен', 'ранна', 'ранно', 'зимен', 'зимна', 'зимно', 'есенен', 'есенна', 'пролетен', 'пролетна', 'червен', 'червено', 'червена', 'зелен', 'листна', 'главеста', 'сладка', 'корен', 'декоративен', 'декоративна', 'люти', 'за', 'на', 'и']);
+    const wordsOf = s => (String(s || '').toLowerCase().match(/[а-яa-z]{3,}/g) || []);
+    function tokenHitsWord(t, w) {
+        if (w.length < 3) return false;
+        if (t.length >= 4 && w.length >= 4 && w.startsWith(t) && w.length - t.length <= 2) return true;
+        return CTX_SUFFIX.some(s => t === w + s);
+    }
+    function nameHit(tokens, name) {
+        return String(name).split(/\s+/).some(w => !CTX_STOP.has(w) && tokens.some(t => tokenHitsWord(t, w)));
+    }
+
+    function digest(question, budget, focusKey) {
+        if (!S.cropsLoaded || !S.gardenId) return '';
+        const today = startOfToday(), tokens = wordsOf(question);
+        const out = []; let len = 0;
+        const push = (s, must) => {
+            if (!s) return;
+            const add = (out.length ? 1 : 0) + s.length;
+            if (len + add > budget) {
+                const room = budget - len - (out.length ? 1 : 0);
+                if (must && room > 20) { out.push(s.slice(0, room)); len = budget; }
+                return;
+            }
+            out.push(s); len += add;
+        };
+        const sh = d => `${pad(d.getDate())}.${pad(d.getMonth() + 1)}`;
+
+        // 1) дата, място и време
+        const w = dayWeather(iso(today)), days = outlookDays();
+        let base = `Днес ${sh(today)}.${today.getFullYear()}${S.cityName ? ', ' + S.cityName : ''}`;
+        if (w) {
+            base += `; сега ${w.max}°/${w.min}°${w.rain >= 1 ? ', дъжд ' + Math.round(w.rain) + 'мм' : ''}${w.wind >= 30 ? ', вятър ' + w.wind + 'км/ч' : ''}`;
+            if (days.length) base += `; 7 дни: ${Math.min(...days.map(d => d.min))}..${Math.max(...days.map(d => d.max))}°, валеж ${Math.round(days.reduce((a, d) => a + d.rain, 0))}мм`;
+        }
+        push(base + '.', true);
+        if (!S.crops.length) { push('Няма засадени култури.'); return out.join(' '); }
+
+        // 2) култури, които потребителят споменава (или е отворил) – с подробен график
+        const hit = S.crops.filter(c => c.key === focusKey || nameHit(tokens, c.key));
+        hit.slice(0, 3).forEach(c => {
+            const st = stageOf(c, today), plant = parseISO(c.planting);
+            push(`${c.label} (засадена ${sh(plant)}.${plant.getFullYear()}, ден ${Math.max(0, ageOf(c, today))}, ${ENV[c.meta.environment] || 'открито'}, ${SOIL[c.meta.soil] || 'чернозем'}${c.meta.area ? ', ' + c.meta.area + ' м²' : ''}${c.meta.plants ? ', ' + c.meta.plants + ' раст.' : ''}${c.meta.kg ? ', цел ' + c.meta.kg + ' кг' : ''}${c.meta.irrigation && c.meta.irrigation !== 'hand' ? ', ' + IRR[c.meta.irrigation] : ''}): ${STAGES[st].label.toLowerCase()}. ${scheduleLine(c)}.`);
+        });
+
+        // 2б) календарът – за дните, за които пита потребителят (или следващите 7 дни при въпрос за график)
+        const calQ = resolveCalendarQuery(question);
+        let calText = '';
+        if (calQ.dates.length) {
+            const focusIds = hit.length ? new Set(hit.map(c => c.id)) : null;
+            calText = agendaText(calQ.dates, focusIds, Math.round(budget * 0.6));
+            if (calText) push('Календар: ' + calText + '.', true);
+        }
+
+        // 3) каталог: всички сортове/сезони на споменатата култура (напр. зеле + късно зеле)
+        if (tokens.length && typeof allCropsData !== 'undefined') {
+            const rel = allCropsData.filter(c => nameHit(tokens, c.name)).slice(0, 6);
+            if (rel.length) {
+                const B = bridge();
+                push('Каталог: ' + rel.map(c => `${c.label} – ${String(B.guidance(c.name).plantingPeriod).split(/[;(]/)[0].trim()}, ~${B.guidance(c.name).harvestDays} дни`).join('; ') + '.');
+            }
+        }
+
+        // 4) най-близки задачи по графика (само ако няма по-точен календарен отговор)
+        if (!calText) {
+            const soon = [];
+            for (let i = 0; i < 3 && soon.length < 4; i++) {
+                tasksFor(iso(addDays(today, i))).forEach(g => {
+                    if (!g.crop) return;
+                    const kinds = [...new Set(g.tasks.filter(t => t.src !== 'ai').map(t => TYPES[t.t].label.toLowerCase()))];
+                    if (kinds.length && soon.length < 4) soon.push(`${i === 0 ? 'днес' : i === 1 ? 'утре' : 'вдругиден'} ${g.crop.label} (${kinds.join(', ')})`);
+                });
+            }
+            push(soon.length ? 'По график: ' + soon.join('; ') + '.' : 'По график: няма задачи в следващите 3 дни.');
+        }
+
+        // 5) останалите култури – по един ред
+        const rest = S.crops.filter(c => !hit.includes(c)).sort((a, b) => Number(STAGES[stageOf(b, today)].active) - Number(STAGES[stageOf(a, today)].active));
+        if (rest.length) {
+            const items = rest.slice(0, 10).map(c => { const st = stageOf(c, today); return `${c.label} [${STAGES[st].label.toLowerCase()}${st === 'harvest' || st === 'bloom' ? ' до ' + sh(windowOf(c).end) : ''}]`; });
+            push('Други култури: ' + items.join(', ') + (rest.length > 10 ? ' и още ' + (rest.length - 10) : '') + '.');
+        }
+        return out.join(' ');
+    }
+
+
+    /* =========================================================
+       ДОСТЪП НА AI ДО КАЛЕНДАРА
+       Въпросът на потребителя се разчита за дати („утре“, „в събота“, „на 15 декември“, „следващата седмица“,
+       „след 10 дни“, „през януари“…) и към контекста се добавят задачите от календара за точно тези дни.
+       Ако въпросът е за график/задачи без дата – показват се следващите 7 дни. Като се спомене култура,
+       задачите се филтрират само за нея.
+       ========================================================= */
+    const BG_MON = ['яну', 'фев', 'мар', 'апр', 'май', 'юни', 'юли', 'авг', 'сеп', 'окт', 'ное', 'дек'];
+    const BG_WEEKDAYS = { 'неделя': 0, 'понеделник': 1, 'вторник': 2, 'сряда': 3, 'четвъртък': 4, 'петък': 5, 'събота': 6 };
+    const WD_SHORT = ['нд', 'пн', 'вт', 'ср', 'чт', 'пт', 'сб'];
+    const NUM_WORDS = { един: 1, една: 1, два: 2, две: 2, три: 3, четири: 4, пет: 5, шест: 6, седем: 7, осем: 8, девет: 9, десет: 10 };
+    const KIND_ABBR = { w: 'полив.', f: 'торене', p: 'оглед', c: 'грижа', h: 'БЕРИТБА', s: 'време' };
+    const CAL_INTENT = /календар|график|задач|\bплан(а|ът)?\b|какво (ми )?(трябва |предстои )?(да )?(правя|направя|върша|работя)|кога (трябва )?(да )?(полея|полив|подхран|тор|бер|прибер|огледам|сея|засад)|предстои/;
+
+    function resolveCalendarQuery(question) {
+        const q = String(question || '').toLowerCase(), today = startOfToday(), set = new Set();
+        let wide = false;
+        const add = d => { if (d && !isNaN(d)) set.add(iso(d)); };
+        const range = (a, b) => { wide = true; for (let d = new Date(a); d <= b && set.size < 62; d = addDays(d, 1)) add(d); };
+        const mkDate = (d, mo, y) => {
+            if (d < 1 || d > 31 || mo < 0 || mo > 11) return null;
+            const yr = y ? (y < 100 ? 2000 + y : y) : today.getFullYear();
+            let dt = new Date(yr, mo, d);
+            if (dt.getMonth() !== mo) return null;
+            if (!y && dt < addDays(today, -30)) dt = new Date(yr + 1, mo, d);     // без година → най-близката дата напред
+            return dt;
+        };
+        const num = w => (/^\d+$/.test(w) ? +w : NUM_WORDS[w]);
+
+        if (/(^|[^а-я])днес([^а-я]|$)/.test(q)) add(today);
+        if (/(^|[^а-я])утре([^а-я]|$)/.test(q)) add(addDays(today, 1));
+        if (/вдругиден/.test(q)) add(addDays(today, 2));
+        if (/(^|[^а-я])вчера([^а-я]|$)/.test(q)) add(addDays(today, -1));
+
+        for (const m of q.matchAll(/след\s+(\d{1,3}|[а-я]+)?\s*(ден|дни|дена|седмица|седмици|месец|месеца)(?![а-я])/g)) {
+            const n = m[1] ? num(m[1]) : 1; if (!n) continue;
+            add(addDays(today, m[2].startsWith('д') ? n : m[2].startsWith('с') ? n * 7 : n * 30));
+        }
+        for (const m of q.matchAll(/(понеделник|вторник|сряда|четвъртък|петък|събота|неделя)/g)) {
+            let off = (BG_WEEKDAYS[m[1]] - today.getDay() + 7) % 7; if (off === 0) off = 7;      // най-близкият следващ такъв ден
+            add(addDays(today, off));
+        }
+        for (const m of q.matchAll(/(\d{1,2})\s*(?:-?(?:ти|ви|ри|ми|во|ро))?\s*(яну|фев|мар|апр|май|юни|юли|авг|сеп|окт|ное|дек)[а-я]*(?:\s+(\d{4}))?/g)) add(mkDate(+m[1], BG_MON.indexOf(m[2]), m[3] ? +m[3] : 0));
+        for (const m of q.matchAll(/(\d{4})-(\d{2})-(\d{2})/g)) add(new Date(+m[1], +m[2] - 1, +m[3]));
+        for (const m of q.matchAll(/(^|[^\d.,])(\d{1,2})[./](\d{1,2})(?:[./](\d{2,4}))?(?!\d)(\s*(?:кг|мл|мм|см|гр|л|м|г|%|°|литр|грам|градус)(?![а-я]))?/g)) { if (!m[5]) add(mkDate(+m[2], +m[3] - 1, m[4] ? +m[4] : 0)); }   // „2.5 кг“ не е дата
+
+        if (/тази седмица|през седмицата|до края на седмицата/.test(q)) range(today, addDays(today, (7 - today.getDay()) % 7));
+        if (/следващата седмица|другата седмица|идната седмица/.test(q)) { const mon = addDays(today, ((8 - today.getDay()) % 7) || 7); range(mon, addDays(mon, 6)); }
+        if (/уикенд|събота и неделя/.test(q)) { const sat = addDays(today, (6 - today.getDay() + 7) % 7); add(sat); add(addDays(sat, 1)); }
+        for (const m of q.matchAll(/следващите\s+(\d{1,2}|[а-я]+)\s*(дни|дена)/g)) { const n = num(m[1]); if (n) range(today, addDays(today, Math.min(n, 31) - 1)); }
+        if (/седмица напред|за седмица|7 дни/.test(q)) range(today, addDays(today, 6));
+        if (/този месец|до края на месеца/.test(q)) range(today, new Date(today.getFullYear(), today.getMonth() + 1, 0));
+        if (/следващия месец|идния месец|другия месец/.test(q)) range(new Date(today.getFullYear(), today.getMonth() + 1, 1), new Date(today.getFullYear(), today.getMonth() + 2, 0));
+        for (const m of q.matchAll(/(?:през|в|за|до)\s+(яну|фев|мар|апр|май|юни|юли|авг|сеп|окт|ное|дек)[а-я]*(?![а-я])/g)) {
+            const mo = BG_MON.indexOf(m[1]), yr = mo >= today.getMonth() ? today.getFullYear() : today.getFullYear() + 1;
+            range(new Date(yr, mo, 1), new Date(yr, mo + 1, 0));
+        }
+        const intent = CAL_INTENT.test(q);
+        if (!set.size && intent) range(today, addDays(today, 6));
+        const dates = [...set].sort();
+        return { dates, wide: wide || dates.length > 3, intent };
+    }
+    const wantsCalendar = question => { const r = resolveCalendarQuery(question); return r.dates.length > 0 || r.intent; };
+
+    /* Задачите по дни като компактен текст (подробен за ≤3 дни, съкратен за по-дълги периоди) */
+    function agendaText(dates, focusIds, budget) {
+        const detailed = dates.length <= 3, out = []; let len = 0;
+        for (const k of dates) {
+            const d = parseISO(k), diff = diffDays(d, startOfToday());
+            const head = `${WD_SHORT[d.getDay()]} ${pad(d.getDate())}.${pad(d.getMonth() + 1)}${diff === 0 ? ' (днес)' : diff === 1 ? ' (утре)' : ''}`;
+            const w = detailed ? dayWeather(k) : null, parts = [];
+            tasksFor(k).forEach(g => {
+                if (!g.crop) { parts.push('време: ' + g.tasks.slice(0, 2).map(t => String(t.x).split(':')[0]).join(', ')); return; }
+                if (focusIds && !focusIds.has(g.crop.id)) return;
+                const seen = new Set(), items = [];
+                g.tasks.forEach(t => {
+                    if (seen.has(t.t)) return; seen.add(t.t);
+                    if (!detailed) { items.push(KIND_ABBR[t.t] || t.t); return; }
+                    const qm = String(t.x).match(/\(≈ ([^)]+)\)/), q = qm ? ' ≈ ' + qm[1] : '';
+                    items.push(t.t === 'w' || t.t === 'p' || (t.t === 'f' && q) ? TYPES[t.t].label.toLowerCase() + q : `${TYPES[t.t].label.toLowerCase()}: ${String(t.x).replace(/\s+/g, ' ').replace(/\(≈ [^)]+\)/, '').slice(0, 60)}`);
+                });
+                parts.push(`${g.crop.label} (${items.join(', ')})`);
+            });
+            if (!parts.length) { if (detailed) parts.push('няма задачи'); else continue; }
+            const line = `${head}${w ? ` [${w.max}°/${w.min}°${w.rain >= 1 ? ', дъжд ' + Math.round(w.rain) + 'мм' : ''}]` : ''}: ${parts.join('; ')}`;
+            if (len + line.length + 3 > budget) { out.push('…'); break; }
+            out.push(line); len += line.length + 3;
+        }
+        return out.join(' | ');
+    }
+
+    /* Разширен контекст (изпраща се като `context`, ако сървърната функция го поддържа) */
+    function fullContext(question) {
+        if (!S.cropsLoaded || !S.gardenId) return '';
+        const today = startOfToday(), st = bridge().state(), lines = [];
+        lines.push(`Дата: ${today.toLocaleDateString('bg-BG', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })} Градина: ${(st.garden && st.garden.name) || ''}${S.cityName ? ', ' + S.cityName : ''}.`);
+        if (!S.crops.length) { lines.push('В градината няма засадени култури.'); return lines.join('\n'); }
+        lines.push('Култури:');
+        S.crops.forEach(c => lines.push(`- ${c.label}: засадена ${iso(parseISO(c.planting))}; ${METHOD[c.meta.method] || 'разсад'}; ${ENV[c.meta.environment] || 'открито'}; почва ${SOIL[c.meta.soil] || 'чернозем'}${detailBits(c)}; ${scheduleLine(c)}`));
+        const cq = resolveCalendarQuery(question), asked = cq.dates.length ? cq.dates.slice(0, 31) : [];
+        lines.push('Календар на задачите – следващите 14 дни:');
+        for (let i = 0; i < 14; i++) { const k = iso(addDays(today, i)), t = agendaText([k], null, 420); if (t && !/няма задачи$/.test(t)) lines.push('- ' + t); }
+        const extra = asked.filter(k => diffDays(parseISO(k), today) >= 14 || diffDays(parseISO(k), today) < 0);
+        if (extra.length) { lines.push('Календар за поисканите дати:'); extra.forEach(k => { const t = agendaText([k], null, 420); if (t) lines.push('- ' + t); }); }
+        const keyDates = [];
+        S.crops.forEach(c => { const W = windowOf(c); if (diffDays(W.end, today) >= 0 && diffDays(W.start, today) <= 120) keyDates.push(`${c.label}: беритба ${iso(W.start)} – ${iso(W.end)}`); });
+        if (keyDates.length) { lines.push('Ключови дати (до 120 дни):'); keyDates.forEach(k => lines.push('- ' + k)); }
+        try {
+            const notes = JSON.parse(localStorage.getItem('agronav-notes') || '{}').items || [];
+            if (notes.length) { lines.push('Бележки на потребителя:'); notes.slice(0, 4).forEach(n => lines.push('- ' + String(n.text).replace(/\s+/g, ' ').slice(0, 140))); }
+        } catch (e) { /* няма бележки */ }
+        return lines.join('\n').slice(0, 3200);
+    }
+
+    window.GardenPlanner = { refresh: schedulePlanner, _state: S, _tasksFor: tasksFor, _parseTasks: parseTasks, _schedule: schedule, _stage: stageOf, _window: windowOf, _line: scheduleLine, digest: digest, wantsCalendar: wantsCalendar, fullContext: fullContext, _resolveDates: resolveCalendarQuery, _agenda: agendaText };
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
+})();
+    </script>
+    <script>
+        /* Бележки, интереси от чата – локално (localStorage) и в профила (user_metadata), без промяна в базата */
+        (function () {
+            const NOTES_KEY = "agronav-notes";
+            const sb = () => (typeof supabaseClient !== "undefined" ? supabaseClient : null);
+            const read = (k, d) => { try { const v = JSON.parse(localStorage.getItem(k)); return v == null ? d : v; } catch (e) { return d; } };
+            const write = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* пълно хранилище */ } };
+
+            /* Групово и забавено записване в user_metadata */
+            let pending = {}, timer = null;
+            function remoteSet(key, value) {
+                pending[key] = value; clearTimeout(timer);
+                timer = setTimeout(async () => {
+                    const data = pending; pending = {};
+                    try { if (sb() && navigator.onLine) await sb().auth.updateUser({ data }); } catch (e) { console.warn("Профилът не се синхронизира:", e); }
+                }, 900);
+            }
+
+            let notes = read(NOTES_KEY, { ts: 0, items: [] });
+            if (!notes || !Array.isArray(notes.items)) notes = { ts: 0, items: [] };
+            const form = document.getElementById("notes-form"), input = document.getElementById("notes-input");
+            const list = document.getElementById("notes-list"), empty = document.getElementById("notes-empty"), hint = document.getElementById("notes-hint");
+
+            function render() {
+                if (!list) return;
+                list.innerHTML = "";
+                notes.items.forEach(n => {
+                    const li = document.createElement("li"); li.className = "note-item"; li.dataset.id = n.id;
+                    const p = document.createElement("p"); p.textContent = n.text;
+                    const t = document.createElement("time"); t.textContent = new Date(n.ts).toLocaleString("bg-BG", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
+                    const b = document.createElement("button"); b.type = "button"; b.className = "note-del"; b.setAttribute("aria-label", "Изтрий бележката"); b.title = "Изтрий"; b.textContent = "×";
+                    li.append(p, t, b); list.appendChild(li);
+                });
+                if (empty) empty.hidden = notes.items.length > 0;
+            }
+            function commit() {
+                notes.ts = Date.now(); notes.items = notes.items.slice(0, 50);
+                write(NOTES_KEY, notes); remoteSet("agro_notes", notes); render();
+            }
+            if (form) form.addEventListener("submit", e => {
+                e.preventDefault();
+                const text = input.value.trim(); if (!text) { input.focus(); return; }
+                notes.items.unshift({ id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6), text, ts: Date.now() });
+                input.value = ""; commit();
+                if (hint) { hint.textContent = "Бележката е запазена"; setTimeout(() => { hint.textContent = "Максимум 600 знака"; }, 1600); }
+            });
+            if (input) input.addEventListener("keydown", e => { if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) form.requestSubmit(); });
+            if (list) list.addEventListener("click", e => {
+                const btn = e.target.closest(".note-del"); if (!btn) return;
+                const id = btn.closest(".note-item").dataset.id;
+                notes.items = notes.items.filter(n => n.id !== id); commit();
+            });
+            render();
+
+            /* При вход – вземаме по-новото между локалното и профилното */
+            (async function pull() {
+                try {
+                    if (!sb()) return;
+                    const { data } = await sb().auth.getSession();
+                    const meta = data && data.session && data.session.user && data.session.user.user_metadata;
+                    if (!meta) return;
+                    if (meta.agro_notes && Array.isArray(meta.agro_notes.items) && (meta.agro_notes.ts || 0) > (notes.ts || 0)) { notes = meta.agro_notes; write(NOTES_KEY, notes); render(); }
+                } catch (e) { /* офлайн */ }
+            })();
+        })();
+    </script>
+    <script>
+        /* Разположение на календара: под „Добави нова култура“, а при отворена култура – под 7-дневната прогноза. Бележките са винаги в дясната колона – най-отдолу.
+           Следи се видимостта на #crop-details (отваря/затваря се от openCropDetails и бутона „Затвори“). */
+        (function () {
+            const cal = document.getElementById("garden-calendar");
+            const details = document.getElementById("crop-details");
+            const rightCol = document.querySelector(".right-col");
+            const notes = document.getElementById("garden-notes");
+            const leftCol = document.querySelector(".left-col");
+            if (!cal || !details || !rightCol || !leftCol) return;
+            let current = "main", first = true;
+            function place() {
+                const target = getComputedStyle(details).display !== "none" ? "side" : "main";
+                if (target === current && !first) return;
+                const moved = target !== current;
+                current = target; first = false;
+                if (target === "side") { rightCol.appendChild(cal); if (notes) rightCol.appendChild(notes); }   // календар, а под него бележките
+                else { details.insertAdjacentElement("beforebegin", cal); if (notes) rightCol.appendChild(notes); }   // бележките са винаги най-отдолу в дясната колона
+                cal.dataset.place = target;
+                if (notes) notes.dataset.place = target;
+                if (moved && !cal.hidden && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+                    cal.classList.remove("is-moving"); void cal.offsetWidth; cal.classList.add("is-moving");
+                }
+            }
+            new MutationObserver(place).observe(details, { attributes: true, attributeFilter: ["style", "class"] });
+            place();
+        })();
+    </script>
+    <script>
         function updateOnlineStatus() {
             const banner = document.getElementById('offline-banner');
             if (banner) {
@@ -4986,5 +7840,5 @@ const list = document.querySelector("#forecast-list"); list.innerHTML = "";
     </script>
 	
 
-</body>
+</body> э
 </html>

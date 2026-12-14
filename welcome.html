@@ -11,6 +11,151 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="style.css?v=7">
+    <style>
+        /* Плаващите чипове („Поливане“, „Беритба“) стоят изцяло извън прозореца и не закриват съдържанието му.
+           Широк екран  (≥1280px): отстрани на прозореца, с хлабина; прозорецът се стеснява само колкото е нужно.
+           Среден екран (769–1279px): над горните ъгли на прозореца.
+           Телефон (≤768px): скрити – правилото `.float-chip { display:none }` в style.css остава непроменено. */
+        .hero-preview {
+            --chip-w: 204px;
+            --chip-gap: 24px;
+        }
+
+        .hero-preview .float-chip {
+            box-sizing: border-box;
+            width: var(--chip-w);
+        }
+
+        .hero-preview .float-chip>div {
+            min-width: 0;
+        }
+
+        .hero-preview .float-chip small {
+            white-space: normal;
+            line-height: 1.3;
+        }
+
+        @media (min-width: 1280px) {
+            .hero-preview {
+                width: min(1040px, calc(100% - 2 * (var(--chip-w) + var(--chip-gap))));
+            }
+
+            .hero-preview .chip-a {
+                top: 58%;
+                left: auto;
+                right: calc(100% + var(--chip-gap));
+            }
+
+            .hero-preview .chip-b {
+                bottom: 14%;
+                right: auto;
+                left: calc(100% + var(--chip-gap));
+            }
+        }
+
+        @media (min-width: 769px) and (max-width: 1279px) {
+            .hero-preview {
+                margin-top: 118px;
+            }
+
+            .hero-preview .float-chip {
+                width: auto;
+                max-width: calc(50% - 8px);
+            }
+
+            .hero-preview .float-chip small {
+                white-space: nowrap;
+                overflow: hidden;
+                text-overflow: ellipsis;
+            }
+
+            .hero-preview .chip-a {
+                top: -84px;
+                bottom: auto;
+                left: 0;
+                right: auto;
+            }
+
+            .hero-preview .chip-b {
+                top: -84px;
+                bottom: auto;
+                right: 0;
+                left: auto;
+            }
+        }
+
+        /* Известия за днешните задачи – под иконата на профила */
+        .today-notif {
+            position: fixed;
+            top: 76px;
+            right: 32px;
+            z-index: 999;
+            width: min(320px, calc(100vw - 28px));
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            gap: 8px;
+        }
+
+        .today-notif[hidden] { display: none; }
+
+        .tn-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 14px 8px 10px;
+            font: inherit;
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--text-main);
+            background: var(--bg-card);
+            border: 1px solid var(--border-glass);
+            border-radius: 999px;
+            box-shadow: var(--shadow-glass);
+            cursor: pointer;
+            transition: transform .2s, border-color .2s;
+        }
+
+        .tn-pill:hover { transform: translateY(-1px); border-color: var(--accent); }
+        .tn-pill svg { width: 18px; height: 18px; }
+        .tn-pill .tn-count { display: grid; place-items: center; min-width: 22px; height: 22px; padding: 0 6px; color: var(--btn-text-color, #fff); background: var(--accent); border-radius: 999px; font-size: 12px; }
+        .today-notif.is-new .tn-pill svg { animation: tnRing 1.6s ease-in-out 2; transform-origin: 50% 10%; }
+
+        @keyframes tnRing { 0%, 100% { transform: rotate(0); } 15% { transform: rotate(14deg); } 30% { transform: rotate(-12deg); } 45% { transform: rotate(8deg); } 60% { transform: rotate(-5deg); } }
+
+        .tn-card {
+            width: 100%;
+            padding: 14px;
+            background: var(--bg-card);
+            border: 1px solid var(--border-glass);
+            border-radius: 18px;
+            box-shadow: var(--shadow-pop);
+            animation: tnIn .35s var(--ease, ease) both;
+        }
+
+        .tn-card[hidden] { display: none; }
+        @keyframes tnIn { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: none; } }
+
+        .tn-head { display: flex; align-items: baseline; gap: 8px; margin-bottom: 10px; }
+        .tn-head b { font-size: 15px; }
+        .tn-head small { color: var(--text-muted); font-size: 12px; margin-right: auto; }
+        .tn-close { width: 26px; height: 26px; display: grid; place-items: center; color: var(--text-muted); background: transparent; border: 0; border-radius: 50%; cursor: pointer; }
+        .tn-close:hover { background: var(--hover-tint); color: var(--text-main); }
+        .tn-close svg { width: 15px; height: 15px; }
+
+        .tn-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; max-height: 280px; overflow-y: auto; }
+        .tn-list li { display: grid; grid-template-columns: 26px 1fr; gap: 10px; align-items: start; font-size: 13px; line-height: 1.35; }
+        .tn-list li > span:first-child { display: grid; place-items: center; width: 26px; height: 26px; }
+        .tn-list small { display: block; color: var(--text-muted); font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; }
+        .tn-more { margin: 8px 0 0; font-size: 12px; color: var(--text-muted); }
+        .tn-foot { display: flex; align-items: center; gap: 10px; margin-top: 12px; }
+        .tn-foot a { font-size: 13px; font-weight: 700; color: var(--accent); text-decoration: none; }
+        .tn-foot a:hover { text-decoration: underline; }
+        .tn-foot button { margin-left: auto; padding: 5px 10px; font: inherit; font-size: 12px; font-weight: 700; color: var(--text-main); background: transparent; border: 1px solid var(--border-glass); border-radius: 999px; cursor: pointer; }
+        .tn-foot button:hover { border-color: var(--accent); }
+
+        @media (max-width: 768px) { .today-notif { top: 66px; right: 14px; } }
+    </style>
 </head>
 
 <body>
@@ -46,6 +191,21 @@
             </div>
         </div>
     </div>
+
+    <aside class="today-notif" id="today-notif" hidden aria-live="polite">
+        <button type="button" class="tn-pill" id="tn-pill" aria-expanded="false" aria-controls="tn-card">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
+            <span>Днес</span><span class="tn-count" id="tn-count">0</span>
+        </button>
+        <div class="tn-card" id="tn-card" hidden>
+            <div class="tn-head"><b>За днес</b><small id="tn-date"></small>
+                <button type="button" class="tn-close" id="tn-close" aria-label="Скрий известията"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+            </div>
+            <ul class="tn-list" id="tn-list"></ul>
+            <p class="tn-more" id="tn-more" hidden></p>
+            <div class="tn-foot"><a href="pages/dashboard.html">Отвори календара →</a><button type="button" id="tn-allow" hidden>Известия в браузъра</button></div>
+        </div>
+    </aside>
 
     <nav class="top-nav" aria-label="Основна навигация">
         <a href="welcome.html" class="nav-link active">Начало</a>
@@ -475,8 +635,8 @@
             <polyline points="22,6 12,13 2,6"></polyline>
         </svg>
         <span>
-            koko.kirilov.11@gmail.com - Калоян Кирилов<br>
-            venelin2805@gmail.com - Венелин Ангелов
+            <span style="white-space: nowrap;">venelin_angelov@icloud.com - Венелин Ангелов</span><br>
+            <span style="white-space: nowrap;">koko.kirilov.11@gmail.com - Калоян Кирилов</span>
         </span>
     </p>
     <p style="display: flex; align-items: center; gap: 8px;">
@@ -561,22 +721,43 @@
             }
             const stageOf = (age, p) => age === null ? 'Без дата' : age < 0 ? 'Предстои' : p < .12 ? 'Покълване' : p < .4 ? 'Вегетация' : p < .65 ? 'Цъфтеж' : p < .9 ? 'Плододаване' : p < 1 ? 'Скоро готова' : 'Готова за беритба';
 
+            // Връща { ok:true, place, cur, daily } или { ok:false, reason: 'nocity' | 'notfound' | 'error' },
+            // за да не показваме „добави населено място“, когато проблемът е друг (напр. няма връзка).
             async function getWeather(city) {
-                if (!city) return null;
+                if (!city) return { ok: false, reason: 'nocity' };
                 try {
-                    const geo = await (await fetch('https://geocoding-api.open-meteo.com/v1/search?name=' + encodeURIComponent(city) + '&count=1&language=bg&format=json')).json();
+                    const geoRes = await fetch('https://geocoding-api.open-meteo.com/v1/search?name=' + encodeURIComponent(city) + '&count=1&language=bg&format=json');
+                    if (!geoRes.ok) return { ok: false, reason: 'error' };
+                    const geo = await geoRes.json();
                     const p = geo.results && geo.results[0];
-                    if (!p) return null;
+                    if (!p) return { ok: false, reason: 'notfound' };
                     const r = await fetch('https://api.open-meteo.com/v1/forecast?latitude=' + p.latitude + '&longitude=' + p.longitude + '&current=temperature_2m,weather_code,is_day&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_sum&timezone=auto&forecast_days=5');
-                    if (!r.ok) return null;
+                    if (!r.ok) return { ok: false, reason: 'error' };
                     const d = await r.json();
-                    return { place: p.name, cur: d.current, daily: d.daily };
-                } catch (e) { return null; }
+                    return { ok: true, place: p.name, cur: d.current, daily: d.daily };
+                } catch (e) { return { ok: false, reason: 'error' }; }
             }
+
+            /* Името на активната градина – в „адресната лента“ и в заглавието на макета.
+               Пази се и в localStorage, за да е правилно още при първото рисуване (и без връзка). */
+            const ACTIVE_KEY = 'agronav_active_garden';
+            function paintGardenName(name) {
+                const bar = document.querySelector('.hero-preview .preview-url');
+                if (bar && name) bar.textContent = 'agronav · ' + name;
+                const head = document.querySelector('.hero-preview .preview-head b');
+                if (head && name) head.textContent = name;
+            }
+            function readCachedGarden() { try { return JSON.parse(localStorage.getItem(ACTIVE_KEY)); } catch (e) { return null; } }
+            function cacheGarden(g) { try { g ? localStorage.setItem(ACTIVE_KEY, JSON.stringify({ id: g.id, name: g.name, city: g.city || '' })) : localStorage.removeItem(ACTIVE_KEY); } catch (e) { } }
+            const cachedGarden = readCachedGarden();
+            if (cachedGarden && cachedGarden.name) paintGardenName(cachedGarden.name);
+
+            let runId = 0;   // последната заявка печели – предпазва от „надбягване“ при бързи презареждания
 
             async function initPreview() {
                 const root = document.querySelector('.hero-preview');
                 if (!root) return;
+                const myRun = ++runId;
                 for (let n = 0; n < 50 && typeof supabaseClient === 'undefined'; n++) await new Promise(r => setTimeout(r, 100));
                 if (typeof supabaseClient === 'undefined') return;
                 const { data: { session } } = await supabaseClient.auth.getSession();
@@ -593,7 +774,11 @@
                     }
                     let city = garden && garden.city;
                     if (!city) { const { data: pr } = await supabaseClient.from('profiles').select('location').eq('id', session.user.id).maybeSingle(); city = pr && pr.location; }
-                    const wx = await getWeather(city);
+                    const wxRes = await getWeather(city);
+                    if (myRun !== runId) return;
+                    const wx = wxRes.ok ? wxRes : null;
+                    paintGardenName(garden ? garden.name : 'Твоята градина');
+                    cacheGarden(garden);
 
                     const items = crops.map(c => {
                         const info = cropInfo(c.crop_name);
@@ -634,7 +819,10 @@
                         }).join('');
                         w$.innerHTML = '<small>Днес · ' + esc(wx.place) + '</small><div class="pw-temp"><span>' + Math.round(wx.cur.temperature_2m) + '°</span>' + AgroIcons.weather(wx.cur.weather_code, wx.cur.is_day === 1, 52) + '</div><div class="pw-cond">' + WC(wx.cur.weather_code) + '</div><div class="pw-days">' + days + '</div>';
                     } else {
-                        w$.innerHTML = '<small>Днес</small><div class="pw-temp"><span>—</span></div><div class="pw-cond">Добави населено място в градината, за да виждаш времето.</div>';
+                        const why = wxRes.reason === 'nocity' ? 'Добави населено място в градината, за да виждаш времето.'
+                            : wxRes.reason === 'notfound' ? 'Не намираме „' + esc(city) + '“. Провери името на населеното място.'
+                                : 'Прогнозата за ' + esc(city) + ' временно не е налична.';
+                        w$.innerHTML = '<small>Днес</small><div class="pw-temp"><span>—</span></div><div class="pw-cond">' + why + '</div>';
                     }
 
                     // Чипове
@@ -649,6 +837,54 @@
                 } catch (e) { console.error('Макет:', e); }
             }
             initPreview();
+            // Връщане с „Назад“ (кеширана страница) или смяна на градината в друг прозорец → опресняваме макета.
+            window.addEventListener('pageshow', e => { if (e.persisted) initPreview(); });
+            window.addEventListener('storage', e => { if (e.key === 'selectedGardenId') initPreview(); });
+        })();
+
+        /* ===== Известия за днешните задачи (записват се от календара в „Градина“) ===== */
+        (function () {
+            const box = document.getElementById('today-notif'); if (!box) return;
+            const pill = document.getElementById('tn-pill'), card = document.getElementById('tn-card');
+            const esc = t => String(t ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+            const d = new Date(), today = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+            const CLOSED = 'agronav-notif-closed', NOTIFIED = 'agronav-notif-sent';
+            const get = k => { try { return localStorage.getItem(k); } catch (e) { return null; } };
+            const set = (k, v) => { try { localStorage.setItem(k, v); } catch (e) { } };
+
+            let snap = null;
+            try { snap = JSON.parse(localStorage.getItem('agronav-today-tasks')); } catch (e) { }
+            if (!snap || snap.date !== today || !Array.isArray(snap.items) || !snap.items.length) return;   // няма задачи за днес
+
+            const items = snap.items;
+            document.getElementById('tn-count').textContent = items.length;
+            document.getElementById('tn-date').textContent = d.toLocaleDateString('bg-BG', { weekday: 'long', day: 'numeric', month: 'long' });
+            const shown = items.slice(0, 6);
+            document.getElementById('tn-list').innerHTML = shown.map(it => '<li><span>' + (it.i && window.AgroIcons ? AgroIcons.crop(it.i, 22) : '') + '</span><div><small>' + esc(it.k) + ' · ' + esc(it.c) + '</small>' + esc(it.x) + '</div></li>').join('');
+            const more = document.getElementById('tn-more');
+            if (items.length > shown.length) { more.hidden = false; more.textContent = 'и още ' + (items.length - shown.length) + ' в календара'; }
+
+            function open(v) { card.hidden = !v; pill.setAttribute('aria-expanded', v); }
+            pill.addEventListener('click', () => { const v = card.hidden; open(v); set(CLOSED, v ? '' : today); });
+            document.getElementById('tn-close').addEventListener('click', () => { open(false); set(CLOSED, today); });
+            box.hidden = false;
+            const wasClosed = get(CLOSED) === today;
+            open(!wasClosed);
+            if (!wasClosed) box.classList.add('is-new');
+
+            // Системно известие (по желание) – веднъж на ден
+            const allow = document.getElementById('tn-allow');
+            if ('Notification' in window) {
+                const send = () => {
+                    if (Notification.permission !== 'granted' || get(NOTIFIED) === today) return;
+                    set(NOTIFIED, today);
+                    try { new Notification('AgroNav · задачи за днес (' + items.length + ')', { body: items.slice(0, 3).map(i => i.c + ': ' + i.x).join('\n') }); } catch (e) { }
+                };
+                if (Notification.permission === 'default') {
+                    allow.hidden = false;
+                    allow.addEventListener('click', async () => { try { await Notification.requestPermission(); } catch (e) { } allow.hidden = true; send(); });
+                } else send();
+            }
         })();
 
         document.getElementById('logout-btn').addEventListener('click', async () => {

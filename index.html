@@ -12,6 +12,79 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="style.css">
+    <style>
+        /* Плаващите чипове („Поливане“, „Беритба“) стоят изцяло извън прозореца и не закриват съдържанието му.
+           Широк екран  (≥1280px): отстрани на прозореца, с хлабина; прозорецът се стеснява само колкото е нужно.
+           Среден екран (769–1279px): над горните ъгли на прозореца.
+           Телефон (≤768px): скрити – правилото `.float-chip { display:none }` в style.css остава непроменено. */
+        .hero-preview {
+            --chip-w: 204px;
+            --chip-gap: 24px;
+        }
+
+        .hero-preview .float-chip {
+            box-sizing: border-box;
+            width: var(--chip-w);
+        }
+
+        .hero-preview .float-chip>div {
+            min-width: 0;
+        }
+
+        .hero-preview .float-chip small {
+            white-space: normal;
+            line-height: 1.3;
+        }
+
+        @media (min-width: 1280px) {
+            .hero-preview {
+                width: min(1040px, calc(100% - 2 * (var(--chip-w) + var(--chip-gap))));
+            }
+
+            .hero-preview .chip-a {
+                top: 58%;
+                left: auto;
+                right: calc(100% + var(--chip-gap));
+            }
+
+            .hero-preview .chip-b {
+                bottom: 14%;
+                right: auto;
+                left: calc(100% + var(--chip-gap));
+            }
+        }
+
+        @media (min-width: 769px) and (max-width: 1279px) {
+            .hero-preview {
+                margin-top: 118px;
+            }
+
+            .hero-preview .float-chip {
+                width: auto;
+                max-width: calc(50% - 8px);
+            }
+
+            .hero-preview .float-chip small {
+                white-space: nowrap;
+                overflow: hidden;
+                text-overflow: ellipsis;
+            }
+
+            .hero-preview .chip-a {
+                top: -84px;
+                bottom: auto;
+                left: 0;
+                right: auto;
+            }
+
+            .hero-preview .chip-b {
+                top: -84px;
+                bottom: auto;
+                right: 0;
+                left: auto;
+            }
+        }
+    </style>
 </head>
 
 <body>
@@ -402,8 +475,8 @@
             <polyline points="22,6 12,13 2,6"></polyline>
         </svg>
         <span>
-            koko.kirilov.11@gmail.com - Калоян Кирилов<br>
-            venelin2805@gmail.com - Венелин Ангелов
+            <span style="white-space: nowrap;">venelin_angelov@icloud.com - Венелин Ангелов</span><br>
+            <span style="white-space: nowrap;">koko.kirilov.11@gmail.com - Калоян Кирилов</span>
         </span>
     </p>
     <p style="display: flex; align-items: center; gap: 8px;">
