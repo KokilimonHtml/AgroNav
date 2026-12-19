@@ -7839,6 +7839,199 @@ const list = document.querySelector("#forecast-list"); list.innerHTML = "";
         updateOnlineStatus();
     </script>
 	
+    <script>
+(() => {
+  "use strict";
 
-</body> э
+  const AgroNavPatch = {
+    isSyncingCrops: false,
+    activeDetailController: null,
+    lastDetailKey: "",
+
+    escapeHtml(value = "") {
+      return String(value)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    },
+
+    safeIcon(name, fallback = "") {
+      const icons = window.AgroIcons;
+      if (icons && typeof icons[name] === "function") {
+        try {
+          return icons[name]();
+        } catch (_) {
+          return fallback;
+        }
+      }
+      return fallback;
+    },
+
+    getUserKey() {
+      const user = window.currentUser;
+      const uid = user?.id || user?.email;
+      return uid ? String(uid) : "guest";
+    },
+
+    cropStoreKey() {
+      const uid = window.currentUser?.id || window.currentUser?.email;
+      return uid ? `agronav:${uid}` : "agronav:guest";
+    },
+
+    migrateLocalCache() {
+      const uid = window.currentUser?.id || window.currentUser?.email;
+      if (!uid) return;
+
+      const prefixes = ["agronav-crop-meta:", "agronav-crop-ai:"];
+      for (const prefix of prefixes) {
+        const legacyKey = `${prefix}user`;
+        const targetKey = `${prefix}${uid}`;
+        const legacyValue = localStorage.getItem(legacyKey);
+        if (legacyValue !== null && localStorage.getItem(targetKey) === null) {
+          localStorage.setItem(targetKey, legacyValue);
+        }
+        if (legacyValue !== null) {
+          localStorage.removeItem(legacyKey);
+        }
+      }
+    },
+
+    isValidIsoDate(dateStr) {
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(String(dateStr || ""))) return false;
+      const parsed = new Date(`${dateStr}T00:00:00`);
+      if (Number.isNaN(parsed.getTime())) return false;
+      return parsed.toISOString().slice(0, 10) === dateStr;
+    },
+
+    persistPlanDate(type, isoDate) {
+      if (!this.isValidIsoDate(isoDate)) return false;
+
+      const selector = type === "fert" ? "#plan-fert-date" : "#plan-water-date";
+      const el = document.querySelector(selector);
+      if (el) {
+        el.textContent = isoDate;
+        el.dataset.date = isoDate;
+        el.classList.remove("agronav-fade-in");
+        void el.offsetWidth;
+        el.classList.add("agronav-fade-in");
+      }
+
+      const storageKey = `agronav-plan:${this.getUserKey()}`;
+      let current = {};
+      try {
+        current = JSON.parse(localStorage.getItem(storageKey) || "{}") || {};
+      } catch (_) {
+        current = {};
+      }
+
+      current[type === "fert" ? "fertilizerDate" : "waterDate"] = isoDate;
+      current.updatedAt = new Date().toISOString();
+      localStorage.setItem(storageKey, JSON.stringify(current));
+      return true;
+    },
+
+    renderAttachmentsSafe(containerId, items = []) {
+      const container = document.getElementById(containerId);
+      if (!container) return;
+
+      container.replaceChildren();
+      const fragment = document.createDocumentFragment();
+
+      for (const item of items) {
+        const chip = document.createElement("div");
+        chip.className = "ai-attach-chip agronav-fade-in";
+
+        const nameSpan = document.createElement("span");
+        nameSpan.className = "ai-attach-name";
+        nameSpan.textContent = item?.name || "Файл";
+        nameSpan.title = item?.name || "Файл";
+
+        chip.appendChild(nameSpan);
+        fragment.appendChild(chip);
+      }
+
+      container.appendChild(fragment);
+    },
+
+    async syncPendingCropsSafe() {
+      if (this.isSyncingCrops || !navigator.onLine) return;
+      if (typeof window.syncPendingCropsToSupabase !== "function") return;
+
+      this.isSyncingCrops = true;
+      try {
+        await window.syncPendingCropsToSupabase();
+      } finally {
+        this.isSyncingCrops = false;
+      }
+    },
+
+    beginDetailRequest(cropKey) {
+      if (this.activeDetailController && this.lastDetailKey === cropKey) {
+        this.activeDetailController.abort();
+      }
+      this.lastDetailKey = cropKey;
+      this.activeDetailController = new AbortController();
+      return this.activeDetailController.signal;
+    },
+
+    bindGlobalGuards() {
+      document.addEventListener("click", (event) => {
+        const menu = document.getElementById("gardens-menu");
+        const toggle = document.getElementById("gardens-menu-toggle");
+        if (!menu || !menu.classList.contains("open")) return;
+
+        const clickedInsideMenu = menu.contains(event.target);
+        const clickedToggle = toggle ? toggle.contains(event.target) : false;
+        if (!clickedInsideMenu && !clickedToggle) {
+          menu.classList.remove("open");
+        }
+      });
+
+      let onlineTimer = null;
+      window.addEventListener("online", () => {
+        clearTimeout(onlineTimer);
+        onlineTimer = setTimeout(() => {
+          this.migrateLocalCache();
+          this.syncPendingCropsSafe();
+        }, 250);
+      });
+
+      const scrollBtn = document.querySelector(".scroll-to-top-btn");
+      if (scrollBtn) {
+        const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        scrollBtn.addEventListener("click", (e) => {
+          e.preventDefault();
+          window.scrollTo({
+            top: 0,
+            behavior: prefersReduced ? "auto" : "smooth"
+          });
+        });
+      }
+    }
+  };
+
+  window.AgroNavPatch = AgroNavPatch;
+  window.escapeHtml = AgroNavPatch.escapeHtml.bind(AgroNavPatch);
+  window.safeIcon = AgroNavPatch.safeIcon.bind(AgroNavPatch);
+  window.cropStoreKey = AgroNavPatch.cropStoreKey.bind(AgroNavPatch);
+  window.editPlanDate = function editPlanDate(type, newDate) {
+    return AgroNavPatch.persistPlanDate(type, newDate);
+  };
+  window.renderAiAttachStrip = function renderAiAttachStrip(items) {
+    return AgroNavPatch.renderAttachmentsSafe("ai-attach-strip", items);
+  };
+
+  document.addEventListener("DOMContentLoaded", () => {
+    AgroNavPatch.migrateLocalCache();
+    AgroNavPatch.bindGlobalGuards();
+    if (navigator.onLine) {
+      AgroNavPatch.syncPendingCropsSafe();
+    }
+  });
+})();
+</script>
+
+</body>
 </html>
